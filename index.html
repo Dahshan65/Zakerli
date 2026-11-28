@@ -813,7 +813,7 @@ Object.assign(TR.ar, {
   trialNoAcc: '🔐 أنشئ حساباً مجانياً واحصل على {0} دروس مجانية',
   regOk: '🎉 تم إنشاء حسابك!',
   welT: 'أهلاً بك في ذاكرلي 🎉', welB: 'لديك <b>{0} دروس مجانية</b> صالحة لمدة <b>7 أيام فقط</b> من اليوم.', welS: 'صوّر صفحة من كتابك الآن وجرّب الشرح والأسئلة والبطاقات قبل أن تنتهي المدة ⏳', welOk: '📸 ابدأ أول درس',
-  lgFree: '3 دروس مجانية لكل طالب جديد – صالحة لمدة 7 أيام', lgPay: 'الدفع عبر CliQ أو تحويل بنكي أو PayPal – ويتم التفعيل خلال دقائق',
+  lgFree: '3 دروس مجانية لكل طالب جديد – صالحة لمدة 7 أيام', lgPay: 'الدفع عبر CliQ أو تحويل بنكي – ويتم التفعيل خلال دقائق',
   activeUntil: '✅ فعّال حتى {0}'
 });
 Object.assign(TR.en, {
@@ -843,7 +843,7 @@ Object.assign(TR.en, {
   trialNoAcc: '🔐 Create a free account and get {0} free lessons',
   regOk: '🎉 Account created!',
   welT: 'Welcome to Zakerli 🎉', welB: 'You have <b>{0} free lessons</b> valid for <b>7 days only</b> from today.', welS: 'Snap a page from your book now and try the explanation, quiz and cards before it ends ⏳', welOk: '📸 Start my first lesson',
-  lgFree: '3 free lessons for every new student – valid for 7 days', lgPay: 'Pay by CliQ, bank transfer or PayPal – activated within minutes'
+  lgFree: '3 free lessons for every new student – valid for 7 days', lgPay: 'Pay by CliQ or bank transfer – activated within minutes'
 });
 function t(k, ...a) { let s = (TR[LANG][k] ?? TR.ar[k] ?? k); if (typeof s === 'string') a.forEach((v, i) => { s = s.split('{' + i + '}').join(v); }); return s; }
 const appName = () => CONFIG.APP_NAME[LANG];
@@ -1346,13 +1346,17 @@ let PI_TAB = 'cliq', PI_NEXT = false;   // PI_NEXT: بعد الدخول/التس
 
 /* PayPal sandbox checkout — website only */
 let PP_SDK = null;
+const ppAllowed = () => !!(S.auth && S.auth.token && S.auth.u === 'paypal_test01');
+const paymentTabs = () => ppAllowed() ? ['cliq','bank','paypal'] : ['cliq','bank'];
 const ppText = (ar,en) => LANG === 'ar' ? ar : en;
 function paypalPanel(plan) {
+  if (!ppAllowed()) return ''; 
   if (!['x10','month','q3'].includes(plan.id)) return `<p class="tip">${ppText('الشحن الإضافي غير متاح عبر PayPal حاليًا. اختر كليك أو التحويل البنكي.','PayPal top-up is not available yet. Choose CliQ or bank transfer.')}</p>`;
   if (!S.auth || !S.auth.token) return `<p class="tip">${ppText('سجّل الدخول أولًا باستخدام الخطوة الأولى.','Sign in first using step one.')}</p>`;
   return `<div class="tip">${ppText('دفع تجريبي فقط — لا تستخدم أموالًا حقيقية. لن يتغير رصيدك الحقيقي.','Sandbox only — no real money or real balance changes.')}</div><button class="btn mt" style="background:#FFC439;color:#003087" onclick="startPaypal(this,'${plan.id}')">PayPal · $${plan.usd.toFixed(2)}</button><div class="mt" data-pp-buttons></div><p class="small mt" role="status" data-pp-status></p>`;
 }
 async function startPaypal(btn,plan) {
+  if (!ppAllowed()) return;
   const parent=btn.parentElement, target=parent.querySelector('[data-pp-buttons]'), status=parent.querySelector('[data-pp-status]');
   const token=S.auth && S.auth.token;
   const say=(ar,en)=>{status.textContent=ppText(ar,en);};
@@ -1388,6 +1392,7 @@ async function startPaypal(btn,plan) {
 }
 
 function payInfoView() {
+  if (!paymentTabs().includes(PI_TAB)) PI_TAB = 'cliq';
   const P = CONFIG.PAY, plan = planById(SEL_PLAN) || PLANS.find(x => x.best) || PLANS[0];
   SEL_PLAN = plan.id;
   const m = meNow(), uname = (m && m.u) || (S.auth && S.auth.u) || S.lastU || '';
@@ -1411,7 +1416,7 @@ function payInfoView() {
   </div>
   ${step(1, t('piS1'), `<p class="small" style="line-height:1.9">${t('piS1d')}</p>
     ${S.auth && S.auth.token ? `<div class="tip mt">✅ ${t('piHaveAcc', esc(uname))}</div>` : `<button class="btn btn-p mt" onclick="PI_NEXT=true;ONB_MODE='reg';go('onb')">${t('doReg')}</button><button class="btn btn-o mt" onclick="PI_NEXT=true;ONB_MODE='log';go('onb')">${t('piLogin')}</button>`}`)}
-  ${step(2, t('piS2', price), `<div class="tabs mt pay-tabs">${['cliq', 'bank', 'paypal'].map(k => `<button class="${PI_TAB === k ? 'on' : ''}" onclick="PI_TAB='${k}';payInfoView()">${t('pm_' + k)}</button>`).join('')}</div><div class="mt">${body}</div>`)}
+  ${step(2, t('piS2', price), `<div class="tabs mt pay-tabs">${paymentTabs().map(k => `<button class="${PI_TAB === k ? 'on' : ''}" onclick="PI_TAB='${k}';payInfoView()">${t('pm_' + k)}</button>`).join('')}</div><div class="mt">${body}</div>`)}
   ${PI_TAB === 'paypal' ? '' : step(3, t('piS3'), `<p class="small" style="line-height:1.9">${t('piS3d')}</p>
     <div class="label mt">${t('user')}</div><input type="text" id="piU" dir="ltr" autocapitalize="off" placeholder="${t('userPh')}" value="${esc(uname)}">
     <button class="btn mt" style="background:#25D366;color:#fff" onclick="piSend()">💬 ${t('piSend')}</button>`)}
@@ -1426,9 +1431,9 @@ function piSend() {
   window.open(`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(t('waPaid', appName(), u, planName(plan.id), price, t('pm_' + PI_TAB)))}`, '_blank');
 }
 function payBox() {
-  if (!PAY_TAB) PAY_TAB = LANG === 'ar' ? 'cliq' : 'paypal';
+  if (!PAY_TAB) PAY_TAB = 'cliq';
   const P = CONFIG.PAY, m = meNow(), plan = planById(SEL_PLAN) || PLANS[1];
-  if (!['cliq', 'bank', 'paypal'].includes(PAY_TAB)) PAY_TAB = LANG === 'ar' ? 'cliq' : 'paypal';
+  if (!paymentTabs().includes(PAY_TAB)) PAY_TAB = 'cliq';
   const row = (label, val) => val ? `<div class="pay-row"><span class="muted small">${label}</span><b dir="auto">${esc(val)}</b><button class="btn btn-o btn-s" onclick="copyTxt(${J(val)})">📋</button></div>` : '';
   const askWa = method => `<a class="btn btn-o mt" style="text-decoration:none" target="_blank" href="https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(t('waAsk', appName(), t('pm_' + method), m.u))}">${t('askDetails')}</a>`;
   let body = '';
@@ -1439,12 +1444,13 @@ function payBox() {
   const msg = t('waPaid', appName(), m.u, planName(plan.id), priceTxt(plan), t('pm_' + PAY_TAB));
   return `<div class="card mt pay">
     <div class="h3">${t('payT', planName(plan.id), priceTxt(plan))}</div>
-    <div class="tabs mt pay-tabs">${['cliq', 'bank', 'paypal'].map(k => `<button class="${PAY_TAB === k ? 'on' : ''}" onclick="PAY_TAB='${k}';if('${k}'!=='paypal'&&CUR==='usd'&&LANG==='ar')CUR='jod';activateView()">${t('pm_' + k)}</button>`).join('')}</div>
+    <div class="tabs mt pay-tabs">${paymentTabs().map(k => `<button class="${PAY_TAB === k ? 'on' : ''}" onclick="PAY_TAB='${k}';if('${k}'!=='paypal'&&CUR==='usd'&&LANG==='ar')CUR='jod';activateView()">${t('pm_' + k)}</button>`).join('')}</div>
     <div class="mt">${body}</div>
     ${PAY_TAB === 'paypal' ? '' : `<a class="btn mt" style="background:#25D366;color:#fff;text-decoration:none" href="https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(msg)}" target="_blank">${t('sentPay')}</a><p class="muted small mt" style="text-align:center">${t('afterPay')}</p>`}
   </div>`;
 }
 function activateView() {
+  if (!paymentTabs().includes(PAY_TAB)) PAY_TAB = 'cliq';
   VIEW = 'activate'; renderNav();
   const m = meNow();
   if (!m) { ACC_NEXT = null; return accountView(); }
@@ -1468,7 +1474,7 @@ function activateView() {
     </button>`).join('');
   $('#app').innerHTML = `
   <div class="top"><button class="icon-btn" onclick="go('home')">${back()}</button><div class="h2">${t('subT')}</div>
-    <button class="lang-btn" onclick="CUR=curNow()==='jod'?'usd':'jod';PAY_TAB=CUR==='usd'?'paypal':(PAY_TAB==='paypal'?'cliq':PAY_TAB);activateView()">${curNow() === 'jod' ? '$ USD' : 'د.أ JOD'}</button></div>
+    <button class="lang-btn" onclick="CUR=curNow()==='jod'?'usd':'jod';PAY_TAB=CUR==='usd'&&ppAllowed()?'paypal':(PAY_TAB==='paypal'?'cliq':PAY_TAB);activateView()">${curNow() === 'jod' ? '$ USD' : 'د.أ JOD'}</button></div>
   ${head}
   <div class="h2 mt2">${m.active ? t('renewT') : t('choosePlan')}</div>
   <div class="muted small" style="margin-top:4px">👆 ${t('tapPlan')}</div>

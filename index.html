@@ -1444,7 +1444,6 @@ async function startPaypal(btn,plan) {
 }
 
 function payInfoView() {
-  if (!paymentTabs().includes(PI_TAB)) PI_TAB = 'cliq';
   const P = CONFIG.PAY, plan = planById(SEL_PLAN) || PLANS.find(x => x.best) || PLANS[0];
   SEL_PLAN = plan.id;
   const m = meNow(), uname = (m && m.u) || (S.auth && S.auth.u) || S.lastU || '';
@@ -1453,7 +1452,8 @@ function payInfoView() {
   let body = '';
   if (PI_TAB === 'cliq') body = P.cliq.alias ? row(t('cliqAlias'), P.cliq.alias) + row(t('accName'), P.cliq.name) + row(t('bankName'), P.cliq.bank) + `<p class="small mt" style="line-height:1.9">${t('cliqHow')}</p>` : askWa('cliq');
   else if (PI_TAB === 'bank') body = P.bank.iban ? row(t('bankName'), P.bank.bank) + row(t('accName'), P.bank.name) + row(t('accNo'), P.bank.acc) + row('IBAN', P.bank.iban) + row('SWIFT', P.bank.swift) : askWa('bank');
-  else body = paypalPanel(plan);
+  else if (ppAllowed()) body = paypalPanel(plan);
+  else body = `<p class="tip">${ppText('سجّل الدخول أو أنشئ حسابًا في الخطوة الأولى لإكمال الدفع عبر PayPal.','Sign in or create an account in step 1 to pay with PayPal.')}</p>`;
   const price = PI_TAB === 'paypal' ? t('usd', plan.usd) : t('jod', plan.jod);
   const step = (n, title, inner) => `<div class="card mt pi-step"><div class="pi-h"><span class="pi-n">${n}</span><b>${title}</b></div>${inner}</div>`;
   $('#app').innerHTML = `
@@ -1468,7 +1468,7 @@ function payInfoView() {
   </div>
   ${step(1, t('piS1'), `<p class="small" style="line-height:1.9">${t('piS1d')}</p>
     ${S.auth && S.auth.token ? `<div class="tip mt">✅ ${t('piHaveAcc', esc(uname))}</div>` : `<button class="btn btn-p mt" onclick="PI_NEXT=true;ONB_MODE='reg';go('onb')">${t('doReg')}</button><button class="btn btn-o mt" onclick="PI_NEXT=true;ONB_MODE='log';go('onb')">${t('piLogin')}</button>`}`)}
-  ${step(2, t('piS2', price), `<div class="tabs mt pay-tabs">${paymentTabs().map(k => `<button data-payment-method="${k}" aria-pressed="${PI_TAB === k}" class="${PI_TAB === k ? 'on' : ''}" onclick="PI_TAB='${k}';payInfoView()">${t('pm_' + k)}</button>`).join('')}</div><div class="mt">${body}</div>`)}
+  ${step(2, t('piS2', price), `<div class="tabs mt pay-tabs">${['cliq','bank','paypal'].map(k => `<button data-payment-method="${k}" aria-pressed="${PI_TAB === k}" class="${PI_TAB === k ? 'on' : ''}" onclick="PI_TAB='${k}';payInfoView()">${t('pm_' + k)}</button>`).join('')}</div><div class="mt">${body}</div>`)}
   ${PI_TAB === 'paypal' ? '' : step(3, t('piS3'), `<p class="small" style="line-height:1.9">${t('piS3d')}</p>
     <div class="label mt">${t('user')}</div><input type="text" id="piU" dir="ltr" autocapitalize="off" placeholder="${t('userPh')}" value="${esc(uname)}">
     <button class="btn mt" style="background:#25D366;color:#fff" onclick="piSend()">💬 ${t('piSend')}</button>`)}

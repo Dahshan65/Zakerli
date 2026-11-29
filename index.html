@@ -1346,14 +1346,14 @@ let PI_TAB = 'cliq', PI_NEXT = false;   // PI_NEXT: بعد الدخول/التس
 
 /* PayPal sandbox checkout — website only */
 let PP_SDK = null;
-const ppAllowed = () => !!(S.auth && S.auth.token && S.auth.u === 'paypal_test01');
+const ppAllowed = () => !!(S.auth && S.auth.token);
 const paymentTabs = () => ppAllowed() ? ['cliq','bank','paypal'] : ['cliq','bank'];
 const ppText = (ar,en) => LANG === 'ar' ? ar : en;
 function paypalPanel(plan) {
   if (!ppAllowed()) return ''; 
   if (!['x10','month','q3'].includes(plan.id)) return `<p class="tip">${ppText('الشحن الإضافي غير متاح عبر PayPal حاليًا. اختر كليك أو التحويل البنكي.','PayPal top-up is not available yet. Choose CliQ or bank transfer.')}</p>`;
   if (!S.auth || !S.auth.token) return `<p class="tip">${ppText('سجّل الدخول أولًا باستخدام الخطوة الأولى.','Sign in first using step one.')}</p>`;
-  return `<div class="tip">${ppText('دفع تجريبي فقط — لا تستخدم أموالًا حقيقية. لن يتغير رصيدك الحقيقي.','Sandbox only — no real money or real balance changes.')}</div><button class="btn mt" style="background:#FFC439;color:#003087" onclick="startPaypal(this,'${plan.id}')">PayPal · $${plan.usd.toFixed(2)}</button><div class="mt" data-pp-buttons></div><p class="small mt" role="status" data-pp-status></p>`;
+  return `<div class="tip">${ppText('الدفع عبر PayPal؛ تُفعّل الباقة بعد مراجعة الدفع.','PayPal payment; your package is activated after payment review.')}</div><button class="btn mt" style="background:#FFC439;color:#003087" onclick="startPaypal(this,'${plan.id}')">PayPal · $${plan.usd.toFixed(2)}</button><div class="mt" data-pp-buttons></div><p class="small mt" role="status" data-pp-status></p>`;
 }
 async function startPaypal(btn,plan) {
   if (!ppAllowed()) return;
@@ -1363,7 +1363,7 @@ async function startPaypal(btn,plan) {
   btn.disabled=true;
   try {
     const cfg=await callApi({action:'paypal_config',token});
-    if(cfg.environment!=='sandbox'||!cfg.clientId||!cfg.prices||cfg.prices[plan]!==Math.round(planById(plan).usd*100)) throw Error('config');
+    if(cfg.environment!=='live'||!cfg.clientId||!cfg.prices||cfg.prices[plan]!==Math.round(planById(plan).usd*100)) throw Error('config');
     if(!PP_SDK) PP_SDK=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
       script.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(cfg.clientId)+'&currency=USD&intent=capture&components=buttons';
@@ -1379,16 +1379,16 @@ async function startPaypal(btn,plan) {
         if(busy)return;busy=true;
         say('جارٍ التحقق من الدفع…','Verifying payment…');
         const verify=async()=>{
-          try {const r=await request('paypal_capture',{orderID:data.orderID});if(!r.ok||!r.sandbox)throw Error('verify');target.replaceChildren();say('نجح الدفع التجريبي وتسجيل الباقة. لم يتغير الرصيد الحقيقي. رقم العملية: '+r.paymentId,'Sandbox payment recorded. Real balance unchanged. Payment ID: '+r.paymentId);}
+          try {const r=await request('paypal_capture',{orderID:data.orderID});if(!r.ok||r.sandbox!==false)throw Error('verify');target.replaceChildren();say('تم تسجيل الدفع. الباقة بانتظار التفعيل. رقم العملية: '+r.paymentId,'Payment recorded. Activation pending. Payment ID: '+r.paymentId);}
           catch(e){target.replaceChildren();say('تعذر تأكيد العملية. أعد التحقق دون دفع جديد.','Verification failed. Retry without paying again.');const retry=document.createElement('button');retry.className='btn btn-o';retry.textContent=ppText('إعادة التحقق','Retry verification');retry.onclick=()=>{retry.disabled=true;verify();};target.appendChild(retry);}
         };await verify();
       },
       onCancel:()=>say('أُلغي الدفع.','Payment cancelled.'),
-      onError:()=>say('تعذر إكمال الدفع التجريبي.','Sandbox checkout failed.')
+      onError:()=>say('تعذر إكمال الدفع.','Checkout failed.')
     });
     if(!buttons.isEligible())throw Error('ineligible');
     await buttons.render(target);btn.hidden=true;
-  }catch(e){say('تعذر فتح الدفع التجريبي. حاول مرة أخرى.','Unable to open sandbox checkout. Try again.');btn.disabled=false;}
+  }catch(e){say('الدفع غير متاح حاليًا. حاول لاحقًا.','Checkout unavailable. Try again later.');btn.disabled=false;}
 }
 
 function payInfoView() {

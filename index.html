@@ -508,6 +508,7 @@ body.dark .plan-p{color:#9DB8FF}
 .pay-tabs [data-payment-method="cliq"]{--pay-bg:#F0E7FF;--pay-accent:#6D28D9;--pay-text:#4C1D95;--pay-selected:#FFF}
 .pay-tabs [data-payment-method="bank"]{--pay-bg:#DDF6EC;--pay-accent:#087251;--pay-text:#064D39;--pay-selected:#FFF}
 .pay-tabs [data-payment-method="paypal"]{--pay-bg:#FFF2C4;--pay-accent:#FFC439;--pay-text:#003087;--pay-selected:#003087}
+.pay-tabs [data-payment-method="card"]{--pay-bg:#E3EAFB;--pay-accent:#1E3A8A;--pay-text:#1E3A8A;--pay-selected:#FFF}
 .tabs.pay-tabs button[data-payment-method].on{
   background:var(--pay-accent);color:var(--pay-selected);
   box-shadow:inset 0 0 0 2px var(--pay-text)
@@ -602,7 +603,7 @@ const TR = {
   ar: {
     tag: 'ادرس بذكاء', welcome: 'أهلاً بك في {0}',
     onbDesc: 'صوّر درسك أو الصق ملخصك، وأنا أصنع لك أسئلة وبطاقات حفظ وامتحانات وتحديات مع أصحابك 🚀',
-    yourName: 'شو اسمك؟', namePh: 'اكتب اسمك', stageL: 'مرحلتك الدراسية', langL: 'اللغة', start: 'يلّا نبدأ 🚀', fbL1: 'دروس', fbL2: 'مجانية', lgTag: 'ادرس بالذكاء الاصطناعي – من المدرسة إلى الجامعة', lgVidT: 'شاهد كيف يعمل ذاكرلي', lgS1: '📸 صوّر صفحة أو ارفع ملف PDF', lgS2: '⚡ خلال دقيقة يجهّز لك الشرح والأسئلة', lgS3: '🎯 ذاكر واختبر نفسك وتابع تقدّمك', lgPrT: 'الباقات والأسعار', lgFree: '3 دروس مجانية لكل طالب جديد – بدون دفع', lgYear: '12 شهراً بسعر 5', lgTu: 'نفدت دروسك؟ اشحن 10 دروس إضافية لا تنتهي:', lgPay: 'الدفع عبر CliQ أو تحويل بنكي أو PayPal أو ويسترن يونيون – ويتم التفعيل خلال دقائق', lgCatT: 'ماذا يقدّم لك ذاكرلي؟', ct_lesson: 'شرح تفصيلي', cd_lesson: 'شرح مرتّب بعناوين وأمثلة محلولة، ويقرؤه لك بصوت', ct_quiz: 'أسئلة واختبارات', cd_quiz: 'أسئلة كثيرة بمستويات مختلفة مع شرح كل إجابة', ct_cards: 'بطاقات حفظ', cd_cards: 'بطاقات ذكية تكرّر عليك ما تنساه حتى تحفظه', ct_mindmap: 'خريطة ذهنية', cd_mindmap: 'الدرس كله في خريطة واحدة تراجعه في دقيقة', ct_written: 'أسئلة مقالية', cd_written: 'اكتب إجابتك ويصحّحها لك ويعطيك علامة من 10', ct_tutor: 'المعلّم الذكي', cd_tutor: 'اسأله أي سؤال عن درسك في أي وقت', lgCtaT: 'ابدأ الآن – أول 3 دروس مجاناً 🎁', lgApk: 'تحميل للأندرويد', lgIosBtn: 'تطبيق الآيفون', lgGet: '📲 حمّل التطبيق:', lgAnd: 'أندرويد', lgIos: 'آيفون', iosT: '🍎 ذاكرلي على الآيفون', iosOk: 'فهمت 👍', iosSub: 'ثبّته على شاشتك الرئيسية خلال 10 ثوانٍ – بدون App Store', iosOpen: 'افتح الرابط zakerlee.com من الآيفون في متصفح Safari', iosS1: 'افتح zakerlee.com في متصفح Safari 🧭', iosS2: 'اضغط زر المشاركة ⬆️ أسفل الشاشة', iosS3: 'اختر «إضافة إلى الشاشة الرئيسية» ➕', iosS4: 'اضغط «إضافة» في الأعلى', iosNote: 'ستظهر أيقونة ذاكرلي على شاشتك مثل أي تطبيق، وتفتح بشاشة كاملة مثل تطبيق الأندرويد', lgWa: 'تواصل معنا على واتساب', lgF1: '📸 صوّر درسك', lgF2: '📝 أسئلة وامتحانات', lgF3: '🧠 خرائط ذهنية', lgF4: '🤖 معلّم ذكي', lgTitle: 'أهلاً بك 👋', lgSub: 'سجّل دخولك لتكمل دراستك', onbLogBtn: '🔑 تسجيل الدخول', onbReg: 'إنشاء حساب جديد', onbLog: 'عندي حساب – تسجيل الدخول', onbOr: 'أو', onbGuest: 'تصفّح التطبيق أولاً بدون حساب ←', enterName: 'اكتب اسمك أولاً 😊',
+    yourName: 'شو اسمك؟', namePh: 'اكتب اسمك', stageL: 'مرحلتك الدراسية', langL: 'اللغة', start: 'يلّا نبدأ 🚀', fbL1: 'دروس', fbL2: 'مجانية', lgTag: 'ادرس بالذكاء الاصطناعي – من المدرسة إلى الجامعة', lgVidT: 'شاهد كيف يعمل ذاكرلي', lgS1: '📸 صوّر صفحة أو ارفع ملف PDF', lgS2: '⚡ خلال دقيقة يجهّز لك الشرح والأسئلة', lgS3: '🎯 ذاكر واختبر نفسك وتابع تقدّمك', lgPrT: 'الباقات والأسعار', lgFree: '3 دروس مجانية لكل طالب جديد – بدون دفع', lgYear: '12 شهراً بسعر 5', lgTu: 'نفدت دروسك؟ اشحن 10 دروس إضافية لا تنتهي:', lgPay: 'الدفع بالبطاقة أو CliQ أو تحويل بنكي أو PayPal أو ويسترن يونيون – ويتم التفعيل خلال دقائق', lgCatT: 'ماذا يقدّم لك ذاكرلي؟', ct_lesson: 'شرح تفصيلي', cd_lesson: 'شرح مرتّب بعناوين وأمثلة محلولة، ويقرؤه لك بصوت', ct_quiz: 'أسئلة واختبارات', cd_quiz: 'أسئلة كثيرة بمستويات مختلفة مع شرح كل إجابة', ct_cards: 'بطاقات حفظ', cd_cards: 'بطاقات ذكية تكرّر عليك ما تنساه حتى تحفظه', ct_mindmap: 'خريطة ذهنية', cd_mindmap: 'الدرس كله في خريطة واحدة تراجعه في دقيقة', ct_written: 'أسئلة مقالية', cd_written: 'اكتب إجابتك ويصحّحها لك ويعطيك علامة من 10', ct_tutor: 'المعلّم الذكي', cd_tutor: 'اسأله أي سؤال عن درسك في أي وقت', lgCtaT: 'ابدأ الآن – أول 3 دروس مجاناً 🎁', lgApk: 'تحميل للأندرويد', lgIosBtn: 'تطبيق الآيفون', lgGet: '📲 حمّل التطبيق:', lgAnd: 'أندرويد', lgIos: 'آيفون', iosT: '🍎 ذاكرلي على الآيفون', iosOk: 'فهمت 👍', iosSub: 'ثبّته على شاشتك الرئيسية خلال 10 ثوانٍ – بدون App Store', iosOpen: 'افتح الرابط zakerlee.com من الآيفون في متصفح Safari', iosS1: 'افتح zakerlee.com في متصفح Safari 🧭', iosS2: 'اضغط زر المشاركة ⬆️ أسفل الشاشة', iosS3: 'اختر «إضافة إلى الشاشة الرئيسية» ➕', iosS4: 'اضغط «إضافة» في الأعلى', iosNote: 'ستظهر أيقونة ذاكرلي على شاشتك مثل أي تطبيق، وتفتح بشاشة كاملة مثل تطبيق الأندرويد', lgWa: 'تواصل معنا على واتساب', lgF1: '📸 صوّر درسك', lgF2: '📝 أسئلة وامتحانات', lgF3: '🧠 خرائط ذهنية', lgF4: '🤖 معلّم ذكي', lgTitle: 'أهلاً بك 👋', lgSub: 'سجّل دخولك لتكمل دراستك', onbLogBtn: '🔑 تسجيل الدخول', onbReg: 'إنشاء حساب جديد', onbLog: 'عندي حساب – تسجيل الدخول', onbOr: 'أو', onbGuest: 'تصفّح التطبيق أولاً بدون حساب ←', enterName: 'اكتب اسمك أولاً 😊',
     st_tawjihi: 'توجيهي', st_school: 'مدرسة', st_uni: 'جامعة',
     gm: 'صباح الخير', ga: 'مساء النور', ge: 'مساء الخير',
     level: 'المستوى {0}', toNext: '{0} / {1} XP للمستوى التالي', today: 'اليوم {0}/{1}',
@@ -637,7 +638,7 @@ const TR = {
     planLine: '{4} {0} · بقي {1} من {2} درساً هذا الشهر · يتجدد بعد {3} يوم', chatLeftL: '🤖 بقي {0} رسالة للمعلّم',
     bigRule: '📚 الملف الكبير (أكثر من 20 صفحة) يُحسب 3 دروس. والمراجعة والاختبارات على دروسك المحفوظة مجانية دائماً.', costs3: '📚 ملف كبير: يُحسب 3 دروس',
     planOver: 'انتهت دروس باقتك لهذا الشهر 📚 تتجدد بعد {0} يوم، أو اشحن 10 دروس إضافية الآن ➕', tuT: 'شحن إضافي – {0} دروس', tuD: 'تُضاف لرصيدك فوراً ولا تنتهي مع نهاية الشهر', tuH: '➕ نفدت دروسك قبل نهاية الشهر؟', tuBal: 'رصيد الشحن الإضافي: {0} دروس (لا ينتهي)', tuShort: '➕ {0} دروس إضافية', pl_topup: 'شحن إضافي 10 دروس', planNeed3: 'هذا ملف كبير ويحتاج 3 دروس، وبقي لك {0}. قسّمه أو رقِّ باقتك', planChatOver: 'انتهت رسائل المعلّم لهذا الشهر',
-    payT: '💳 ادفع {0} – {1}', pm_cliq: '🇯🇴 كليك / محفظة', pm_bank: '🏦 بنكي', pm_paypal: '🅿️ PayPal', pm_wu: '🌍 حوالة', accNo: 'رقم الحساب', ppEmail: 'البريد', ppUser: 'اسم المستخدم', ppOpen: '🅿️ افتح PayPal', ppHow: 'أرسل {0} عبر PayPal إلى البريد أعلاه.',
+    payT: '💳 ادفع {0} – {1}', pm_cliq: '🇯🇴 كليك / محفظة', pm_bank: '🏦 بنكي', pm_paypal: '🅿️ PayPal', pm_card: '💳 بطاقة', pm_wu: '🌍 حوالة', accNo: 'رقم الحساب', ppEmail: 'البريد', ppUser: 'اسم المستخدم', ppOpen: '🅿️ افتح PayPal', ppHow: 'أرسل {0} عبر PayPal إلى البريد أعلاه.',
     cliqAlias: 'الاسم المستعار (CliQ Alias)', cliqHow: '📱 ادفع من <b>أي بنك أو محفظة</b> (أورنج موني، زين كاش…):<br>1) افتح تطبيق بنكك أو محفظتك<br>2) اختر «تحويل أموال» ← <b>CliQ</b> ← تحويل إلى اسم مستعار<br>3) الصق الاسم المستعار أعلاه واكتب المبلغ<br>4) صوّر الإيصال وأرسله لنا على واتساب', bankName: 'البنك', accName: 'اسم صاحب الحساب',
     wuName: 'اسم المستلم', wuCountry: 'الدولة', wuCity: 'المدينة', wuHow: 'عبر Western Union أو MoneyGram. بعد التحويل أرسل رقم الحوالة (MTCN) مع صورة الإيصال.',
     askDetails: '💬 اطلب بيانات التحويل عبر واتساب', sentPay: '💬 أرسلت التحويل – أبلغ المطوّر', afterPay: 'أرفق صورة التحويل في واتساب، وبعد التفعيل اضغط «تحديث الحالة» 👇', copiedX: '📋 تم النسخ',
@@ -701,7 +702,7 @@ const TR = {
   en: {
     tag: 'Study smarter', welcome: 'Welcome to {0}',
     onbDesc: 'Snap your lesson or paste your notes, and I\'ll turn them into questions, flashcards, exams and challenges with your friends 🚀',
-    yourName: "What's your name?", namePh: 'Your name', stageL: 'Your level', langL: 'Language', start: "Let's go 🚀", fbL1: 'free', fbL2: 'lessons', lgTag: 'Study with AI – from school to university', lgVidT: 'See how Zakerlee works', lgS1: '📸 Snap a page or upload a PDF', lgS2: '⚡ In a minute you get the lesson and questions', lgS3: '🎯 Study, test yourself and track progress', lgPrT: 'Plans & prices', lgFree: '3 free lessons for every new student – no payment', lgYear: '12 months for the price of 5', lgTu: 'Out of lessons? Top up 10 extra lessons that never expire:', lgPay: 'Pay by CliQ, bank transfer, PayPal or Western Union – activated within minutes', lgCatT: 'What does Zakerlee give you?', ct_lesson: 'Detailed lesson', cd_lesson: 'Organised explanation with headings and solved examples, read aloud for you', ct_quiz: 'Quizzes & tests', cd_quiz: 'Lots of questions at different levels, each answer explained', ct_cards: 'Flashcards', cd_cards: 'Smart cards that repeat what you forget until you know it', ct_mindmap: 'Mind map', cd_mindmap: 'The whole lesson in one map you can review in a minute', ct_written: 'Written answers', cd_written: 'Write your answer and get it graded out of 10', ct_tutor: 'AI tutor', cd_tutor: 'Ask anything about your lesson, any time', lgCtaT: 'Start now – first 3 lessons free 🎁', lgApk: 'Download for Android', lgIosBtn: 'iPhone app', lgGet: '📲 Get the app:', lgAnd: 'Android', lgIos: 'iPhone', iosT: '🍎 Zakerlee on iPhone', iosOk: 'Got it 👍', iosSub: 'Add it to your home screen in 10 seconds – no App Store needed', iosOpen: 'Open zakerlee.com on your iPhone in Safari', iosS1: 'Open zakerlee.com in Safari 🧭', iosS2: 'Tap the Share button ⬆️ at the bottom', iosS3: 'Choose “Add to Home Screen” ➕', iosS4: 'Tap “Add” at the top', iosNote: 'The Zakerlee icon appears on your screen like any app and opens full-screen just like the Android app', lgWa: 'Contact us on WhatsApp', lgF1: '📸 Snap your lesson', lgF2: '📝 Quizzes & exams', lgF3: '🧠 Mind maps', lgF4: '🤖 AI tutor', lgTitle: 'Welcome 👋', lgSub: 'Log in to continue studying', onbLogBtn: '🔑 Log in', onbReg: 'Create a new account', onbLog: 'I have an account – Log in', onbOr: 'or', onbGuest: 'Look around first without an account →', enterName: 'Please enter your name 😊',
+    yourName: "What's your name?", namePh: 'Your name', stageL: 'Your level', langL: 'Language', start: "Let's go 🚀", fbL1: 'free', fbL2: 'lessons', lgTag: 'Study with AI – from school to university', lgVidT: 'See how Zakerlee works', lgS1: '📸 Snap a page or upload a PDF', lgS2: '⚡ In a minute you get the lesson and questions', lgS3: '🎯 Study, test yourself and track progress', lgPrT: 'Plans & prices', lgFree: '3 free lessons for every new student – no payment', lgYear: '12 months for the price of 5', lgTu: 'Out of lessons? Top up 10 extra lessons that never expire:', lgPay: 'Pay by card, CliQ, bank transfer, PayPal or Western Union – activated within minutes', lgCatT: 'What does Zakerlee give you?', ct_lesson: 'Detailed lesson', cd_lesson: 'Organised explanation with headings and solved examples, read aloud for you', ct_quiz: 'Quizzes & tests', cd_quiz: 'Lots of questions at different levels, each answer explained', ct_cards: 'Flashcards', cd_cards: 'Smart cards that repeat what you forget until you know it', ct_mindmap: 'Mind map', cd_mindmap: 'The whole lesson in one map you can review in a minute', ct_written: 'Written answers', cd_written: 'Write your answer and get it graded out of 10', ct_tutor: 'AI tutor', cd_tutor: 'Ask anything about your lesson, any time', lgCtaT: 'Start now – first 3 lessons free 🎁', lgApk: 'Download for Android', lgIosBtn: 'iPhone app', lgGet: '📲 Get the app:', lgAnd: 'Android', lgIos: 'iPhone', iosT: '🍎 Zakerlee on iPhone', iosOk: 'Got it 👍', iosSub: 'Add it to your home screen in 10 seconds – no App Store needed', iosOpen: 'Open zakerlee.com on your iPhone in Safari', iosS1: 'Open zakerlee.com in Safari 🧭', iosS2: 'Tap the Share button ⬆️ at the bottom', iosS3: 'Choose “Add to Home Screen” ➕', iosS4: 'Tap “Add” at the top', iosNote: 'The Zakerlee icon appears on your screen like any app and opens full-screen just like the Android app', lgWa: 'Contact us on WhatsApp', lgF1: '📸 Snap your lesson', lgF2: '📝 Quizzes & exams', lgF3: '🧠 Mind maps', lgF4: '🤖 AI tutor', lgTitle: 'Welcome 👋', lgSub: 'Log in to continue studying', onbLogBtn: '🔑 Log in', onbReg: 'Create a new account', onbLog: 'I have an account – Log in', onbOr: 'or', onbGuest: 'Look around first without an account →', enterName: 'Please enter your name 😊',
     st_tawjihi: 'Tawjihi', st_school: 'School', st_uni: 'University',
     gm: 'Good morning', ga: 'Good afternoon', ge: 'Good evening',
     level: 'Level {0}', toNext: '{0} / {1} XP to next level', today: 'Today {0}/{1}',
@@ -736,7 +737,7 @@ const TR = {
     planLine: '{4} {0} · {1} of {2} lessons left this month · renews in {3} days', chatLeftL: '🤖 {0} tutor messages left',
     bigRule: '📚 A large file (over 20 pages) counts as 3 lessons. Reviewing and quizzing your saved lessons is always free.', costs3: '📚 Large file: counts as 3 lessons',
     planOver: "You've used this month's lessons 📚 They renew in {0} days, or top up 10 extra lessons now ➕", tuT: 'Top-up – {0} lessons', tuD: 'Added to your balance instantly and never expire at month end', tuH: '➕ Ran out of lessons before month end?', tuBal: 'Top-up balance: {0} lessons (never expire)', tuShort: '➕ {0} extra lessons', pl_topup: 'Top-up 10 lessons', planNeed3: 'This large file needs 3 lessons and you have {0}. Split it or upgrade', planChatOver: "You've used this month's tutor messages",
-    payT: '💳 Pay {0} – {1}', pm_cliq: '🇯🇴 CliQ / Wallet', pm_bank: '🏦 Bank', pm_paypal: '🅿️ PayPal', pm_wu: '🌍 Transfer', accNo: 'Account no.', ppEmail: 'Email', ppUser: 'Username', ppOpen: '🅿️ Open PayPal', ppHow: 'Send {0} via PayPal to the email above.',
+    payT: '💳 Pay {0} – {1}', pm_cliq: '🇯🇴 CliQ / Wallet', pm_bank: '🏦 Bank', pm_paypal: '🅿️ PayPal', pm_card: '💳 Card', pm_wu: '🌍 Transfer', accNo: 'Account no.', ppEmail: 'Email', ppUser: 'Username', ppOpen: '🅿️ Open PayPal', ppHow: 'Send {0} via PayPal to the email above.',
     cliqAlias: 'CliQ alias', cliqHow: '📱 Pay from <b>any bank or wallet</b> (Orange Money, Zain Cash…):<br>1) Open your bank or wallet app<br>2) Choose Transfer → <b>CliQ</b> → send to alias<br>3) Paste the alias above and enter the amount<br>4) Send us the receipt on WhatsApp', bankName: 'Bank', accName: 'Account holder',
     wuName: 'Receiver name', wuCountry: 'Country', wuCity: 'City', wuHow: 'Via Western Union or MoneyGram. After sending, share the MTCN / reference number with a photo of the receipt.',
     askDetails: '💬 Ask for transfer details on WhatsApp', sentPay: "💬 I've paid – notify the developer", afterPay: 'Attach the receipt on WhatsApp, then tap "Refresh status" once activated 👇', copiedX: '📋 Copied',
@@ -829,7 +830,7 @@ Object.assign(TR.ar, {
   trialNoAcc: '🔐 أنشئ حساباً مجانياً واحصل على {0} دروس مجانية',
   regOk: '🎉 تم إنشاء حسابك!',
   welT: 'أهلاً بك في ذاكرلي 🎉', welB: 'لديك <b>{0} دروس مجانية</b> صالحة لمدة <b>7 أيام فقط</b> من اليوم.', welS: 'صوّر صفحة من كتابك الآن وجرّب الشرح والأسئلة والبطاقات قبل أن تنتهي المدة ⏳', welOk: '📸 ابدأ أول درس',
-  lgFree: '3 دروس مجانية لكل طالب جديد – صالحة لمدة 7 أيام', lgPay: 'الدفع عبر CliQ أو تحويل بنكي – ويتم التفعيل خلال دقائق',
+  lgFree: '3 دروس مجانية لكل طالب جديد – صالحة لمدة 7 أيام', lgPay: 'الدفع بالبطاقة أو CliQ أو تحويل بنكي – ويتم التفعيل خلال دقائق',
   activeUntil: '✅ فعّال حتى {0}'
 });
 Object.assign(TR.en, {
@@ -859,7 +860,7 @@ Object.assign(TR.en, {
   trialNoAcc: '🔐 Create a free account and get {0} free lessons',
   regOk: '🎉 Account created!',
   welT: 'Welcome to Zakerli 🎉', welB: 'You have <b>{0} free lessons</b> valid for <b>7 days only</b> from today.', welS: 'Snap a page from your book now and try the explanation, quiz and cards before it ends ⏳', welOk: '📸 Start my first lesson',
-  lgFree: '3 free lessons for every new student – valid for 7 days', lgPay: 'Pay by CliQ or bank transfer – activated within minutes'
+  lgFree: '3 free lessons for every new student – valid for 7 days', lgPay: 'Pay by card, CliQ or bank transfer – activated within minutes'
 });
 function t(k, ...a) { let s = (TR[LANG][k] ?? TR.ar[k] ?? k); if (typeof s === 'string') a.forEach((v, i) => { s = s.split('{' + i + '}').join(v); }); return s; }
 const appName = () => CONFIG.APP_NAME[LANG];
@@ -1315,6 +1316,11 @@ const planById = id => id === 'topup' ? { id: 'topup', jod: TU_N * TOPUP.jod, us
 let SEL_PLAN = 'q3', PAY_TAB = null, CUR = null;
 const curNow = () => !isJordan() ? 'usd' : PAY_TAB === 'paypal' ? 'usd' : CUR || (LANG === 'ar' ? 'jod' : 'usd');
 let paymentRegion = null, paypalPrices = null, paymentLookup = null;
+/* الدفع بالبطاقة عبر Dodo Payments – أسعار ثابتة بالدولار، وتفعيل تلقائي */
+let DODO_ON = false;
+const DODO_USD = { x10: 7, month: 14, q3: 42, unit: 1.5 };
+const dodoPrice = p => p.id === 'topup' ? +(TU_N * DODO_USD.unit).toFixed(2) : DODO_USD[p.id];
+const tabPrice = (p, tab) => tab === 'card' ? t('usd', dodoPrice(p)) : priceTxt(p, tab === 'paypal' && p.id !== 'topup' ? 'usd' : 'jod');
 const isJordan = () => paymentRegion === 'jo';
 const usdPrice = p => p.id === 'topup' ? p.usd : paypalPrices?.[p.id] / 100;
 const priceTxt = (p, currency = curNow()) => !paymentRegion ? '—' :
@@ -1325,7 +1331,8 @@ async function loadPaymentOptions() {
   if (paymentLookup) return paymentLookup;
   paymentLookup = (async () => {
     try {
-      const {region, prices} = await callApi({action: 'payment_options'});
+      const {region, prices, dodo} = await callApi({action: 'payment_options'});
+      DODO_ON = !!dodo;
       if (!['jo', 'international'].includes(region) ||
           !PLANS.every(p => Number.isSafeInteger(prices?.[p.id]) && prices[p.id] > 0)) return;
       paymentRegion = region;
@@ -1349,7 +1356,7 @@ function paymentUnavailable() {
 function landingPrice(p) {
   return `<b>${priceTxt(p, isJordan() ? 'jod' : 'usd')}</b>${isJordan() ? `<small>${priceTxt(p, 'usd')}</small>` : ''}`;
 }
-const landingPay = () => isJordan() ? t('lgPay') : paymentRegion ? 'PayPal' : '';
+const landingPay = () => isJordan() ? t('lgPay') : paymentRegion ? (DODO_ON ? ppText('💳 البطاقة · PayPal','💳 Card · PayPal') : 'PayPal') : '';
 function updateLandingPrices() {
   for (const p of PLANS) {
     const price = document.querySelector(`[data-region-price="${p.id}"]`);
@@ -1408,7 +1415,8 @@ let PI_TAB = 'cliq', PI_NEXT = false;   // PI_NEXT: بعد الدخول/التس
 /* PayPal Checkout — website only */
 let PP_SDK = null;
 const ppAllowed = () => !!(S.auth && S.auth.token);
-const paymentTabs = () => !paymentRegion ? [] : isJordan() ? ['cliq','bank','paypal'] : ['paypal'];
+const paymentTabs = () => !paymentRegion ? [] : [...(DODO_ON ? ['card'] : []), ...(isJordan() ? ['cliq','bank','paypal'] : ['paypal'])];
+const noManualSteps = tab => tab === 'paypal' || tab === 'card';
 const ppText = (ar,en) => LANG === 'ar' ? ar : en;
 const ppRecoveryKey = plan => 'zakerli-paypal:' + S.auth.u + ':' + plan;
 function pendingPayPal(plan) {
@@ -1446,6 +1454,35 @@ async function verifyPayPal(btn, plan, orderID) {
   btn.disabled = false;
   btn.textContent = ppText('إعادة التحقق', 'Retry verification');
   btn.onclick = () => verifyPayPal(btn, plan, orderID);
+}
+function dodoPanel(plan) {
+  if (!ppAllowed()) return `<p class="tip">${ppText('سجّل الدخول أو أنشئ حسابًا أولًا لإكمال الدفع بالبطاقة.','Sign in or create an account first to pay by card.')}</p>`;
+  return `<div class="tip">${ppText('ادفع بالبطاقة (Visa / Mastercard) أو Apple Pay أو Google Pay، وتتفعّل باقتك تلقائيًا فور الدفع.','Pay by card (Visa / Mastercard), Apple Pay or Google Pay — your plan activates automatically right after payment.')}</div>
+  <button class="btn btn-p mt" onclick="startDodo(this,'${plan.id}')">💳 ${ppText('ادفع','Pay')} ${t('usd', dodoPrice(plan))}</button>
+  <p class="muted small mt" style="text-align:center">🔒 ${ppText('دفع آمن عبر Dodo Payments','Secure checkout by Dodo Payments')}</p>`;
+}
+async function startDodo(btn, plan) {
+  btn.disabled = true;
+  try {
+    const r = await callApi({ action: 'dodo_checkout', token: S.auth.token, plan, n: plan === 'topup' ? TU_N : undefined, origin: location.origin });
+    if (!r.url) throw new Error('nourl');
+    location.href = r.url;
+  } catch (e) {
+    toast(ppText('تعذّر فتح صفحة الدفع. حاول مرة أخرى.', 'Could not open checkout. Please try again.'));
+    btn.disabled = false;
+  }
+}
+/* بعد الرجوع من صفحة الدفع: تحديث الحالة تلقائيًا */
+function dodoReturn() {
+  let p = '';
+  try { p = new URLSearchParams(location.search).get('paid') || ''; } catch (e) {}
+  if (p !== 'dodo') return;
+  try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+  toast(ppText('✅ تم الدفع! جارٍ تفعيل باقتك…', '✅ Payment received! Activating your plan…'));
+  if (!S.auth || !S.auth.token) return;
+  const upd = msg => refreshMe(msg).then(() => { if (VIEW === 'activate') activateView(); }).catch(() => {});
+  setTimeout(() => upd(true), 4000);
+  setTimeout(() => upd(false), 15000);
 }
 function paypalPanel(plan) {
   if (!ppAllowed()) return ''; 
@@ -1496,18 +1533,19 @@ function payInfoView() {
   }
   const tabs = paymentTabs();
   if (!tabs.includes(PI_TAB)) PI_TAB = tabs[0];
-  const plans = [...PLANS, ...(isJordan() && ppAllowed() ? [planById('topup')] : [])];
+  const plans = [...PLANS, ...((isJordan() || DODO_ON) && ppAllowed() ? [planById('topup')] : [])];
   const P = CONFIG.PAY, plan = plans.find(p => p.id === SEL_PLAN) || PLANS.find(p => p.best);
   SEL_PLAN = plan.id;
   const m = meNow(), uname = (m && m.u) || (S.auth && S.auth.u) || S.lastU || '';
   const row = (label, val) => val ? `<div class="pay-row"><span class="muted small">${label}</span><b dir="auto">${esc(val)}</b><button class="btn btn-o btn-s" onclick="copyTxt(${J(val)})">📋</button></div>` : '';
   const askWa = method => `<a class="btn btn-o mt" style="text-decoration:none" target="_blank" href="https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(t('waAsk', appName(), t('pm_' + method), uname || '—'))}">${t('askDetails')}</a>`;
   let body = '';
-  if (PI_TAB === 'cliq') body = P.cliq.alias ? row(t('cliqAlias'), P.cliq.alias) + row(t('accName'), P.cliq.name) + row(t('bankName'), P.cliq.bank) + `<p class="small mt" style="line-height:1.9">${t('cliqHow')}</p>` : askWa('cliq');
+  if (PI_TAB === 'card') body = dodoPanel(plan);
+  else if (PI_TAB === 'cliq') body = P.cliq.alias ? row(t('cliqAlias'), P.cliq.alias) + row(t('accName'), P.cliq.name) + row(t('bankName'), P.cliq.bank) + `<p class="small mt" style="line-height:1.9">${t('cliqHow')}</p>` : askWa('cliq');
   else if (PI_TAB === 'bank') body = P.bank.iban ? row(t('bankName'), P.bank.bank) + row(t('accName'), P.bank.name) + row(t('accNo'), P.bank.acc) + row('IBAN', P.bank.iban) + row('SWIFT', P.bank.swift) : askWa('bank');
   else if (ppAllowed()) body = paypalPanel(plan);
   else body = `<p class="tip">${ppText('سجّل الدخول أو أنشئ حسابًا في الخطوة الأولى لإكمال الدفع عبر PayPal.','Sign in or create an account in step 1 to pay with PayPal.')}</p>`;
-  const price = priceTxt(plan, PI_TAB === 'paypal' ? 'usd' : 'jod');
+  const price = tabPrice(plan, PI_TAB);
   const step = (n, title, inner) => `<div class="card mt pi-step"><div class="pi-h"><span class="pi-n">${n}</span><b>${title}</b></div>${inner}</div>`;
   $('#app').innerHTML = `
   <div class="top"><button class="icon-btn" onclick="go(S.user ? 'activate' : 'onb')">${back()}</button><div class="h2">💳 ${t('piTitle')}</div>${langBtn()}</div>
@@ -1517,15 +1555,15 @@ function payInfoView() {
     <div class="h2" style="text-align:center">${planName(plan.id)}</div>
     <div class="pi-price">${price}</div>
     <div class="muted small" style="text-align:center;line-height:1.8">${planFeat(plan)} · 📅 ${t('dur_' + plan.id)}</div>
-    <div class="pills mt" style="justify-content:center">${plans.map(p => `<button class="pill ${p.id === plan.id ? 'on' : ''}" onclick="SEL_PLAN='${p.id}';payInfoView()">${planIcon(p.id)} ${priceTxt(p, PI_TAB === 'paypal' && p.id !== 'topup' ? 'usd' : 'jod')}</button>`).join('')}</div>
+    <div class="pills mt" style="justify-content:center">${plans.map(p => `<button class="pill ${p.id === plan.id ? 'on' : ''}" onclick="SEL_PLAN='${p.id}';payInfoView()">${planIcon(p.id)} ${tabPrice(p, PI_TAB)}</button>`).join('')}</div>
   </div>
   ${step(1, t('piS1'), `<p class="small" style="line-height:1.9">${t('piS1d')}</p><p class="small mt">${t('lgFree')}</p>
     ${S.auth && S.auth.token ? `<div class="tip mt">✅ ${t('piHaveAcc', esc(uname))}</div>` : `<button class="btn btn-p mt" onclick="PI_NEXT=true;ONB_MODE='reg';go('onb')">${t('doReg')}</button><button class="btn btn-o mt" onclick="PI_NEXT=true;ONB_MODE='log';go('onb')">${t('piLogin')}</button>`}`)}
   ${step(2, t('piS2', price), `<div class="tabs mt pay-tabs">${tabs.map(k => `<button data-payment-method="${k}" aria-pressed="${PI_TAB === k}" class="${PI_TAB === k ? 'on' : ''}" onclick="PI_TAB='${k}';payInfoView()">${t('pm_' + k)}</button>`).join('')}</div><div class="mt">${body}</div>`)}
-  ${PI_TAB === 'paypal' ? '' : step(3, t('piS3'), `<p class="small" style="line-height:1.9">${t('piS3d')}</p>
+  ${noManualSteps(PI_TAB) ? '' : step(3, t('piS3'), `<p class="small" style="line-height:1.9">${t('piS3d')}</p>
     <div class="label mt">${t('user')}</div><input type="text" id="piU" dir="ltr" autocapitalize="off" placeholder="${t('userPh')}" value="${esc(uname)}">
     <button class="btn mt" style="background:#25D366;color:#fff" onclick="piSend()">💬 ${t('piSend')}</button>`)}
-  ${PI_TAB === 'paypal' ? '' : step(4, t('piS4'), `<p class="small" style="line-height:1.9">${t('piS4d')}</p>`)}
+  ${noManualSteps(PI_TAB) ? '' : step(4, t('piS4'), `<p class="small" style="line-height:1.9">${t('piS4d')}</p>`)}
   <div class="tip mt">${t('stackRule')}</div>
   <div class="tip mt">${t('bigRule')}</div>`;
 }
@@ -1537,21 +1575,22 @@ function piSend() {
 }
 function payBox() {
   if (!paymentRegion) return paymentUnavailable();
-  const P = CONFIG.PAY, m = meNow(), plan = (isJordan() || SEL_PLAN !== 'topup' ? planById(SEL_PLAN) : null) || PLANS[1];
+  const P = CONFIG.PAY, m = meNow(), plan = (isJordan() || DODO_ON || SEL_PLAN !== 'topup' ? planById(SEL_PLAN) : null) || PLANS[1];
   if (!paymentTabs().includes(PAY_TAB)) PAY_TAB = paymentTabs()[0];
   const row = (label, val) => val ? `<div class="pay-row"><span class="muted small">${label}</span><b dir="auto">${esc(val)}</b><button class="btn btn-o btn-s" onclick="copyTxt(${J(val)})">📋</button></div>` : '';
   const askWa = method => `<a class="btn btn-o mt" style="text-decoration:none" target="_blank" href="https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(t('waAsk', appName(), t('pm_' + method), m.u))}">${t('askDetails')}</a>`;
   let body = '';
-  if (PAY_TAB === 'cliq') body = P.cliq.alias ? row(t('cliqAlias'), P.cliq.alias) + row(t('accName'), P.cliq.name) + row(t('bankName'), P.cliq.bank) + `<p class="muted small mt">${t('cliqHow')}</p>` : askWa('cliq');
+  if (PAY_TAB === 'card') body = dodoPanel(plan);
+  else if (PAY_TAB === 'cliq') body = P.cliq.alias ? row(t('cliqAlias'), P.cliq.alias) + row(t('accName'), P.cliq.name) + row(t('bankName'), P.cliq.bank) + `<p class="muted small mt">${t('cliqHow')}</p>` : askWa('cliq');
   else if (PAY_TAB === 'bank') body = P.bank.iban ? row(t('bankName'), P.bank.bank) + row('Bank', P.bank.bankEn) + row(t('accName'), P.bank.name) + row(t('accNo'), P.bank.acc) + row('IBAN', P.bank.iban) + row('SWIFT', P.bank.swift) : askWa('bank');
   else if (PAY_TAB === 'paypal') body = paypalPanel(plan);
   else body = P.wu.name ? row(t('wuName'), P.wu.name) + row(t('wuCountry'), P.wu.country) + row(t('wuCity'), P.wu.city) + `<p class="muted small mt">${t('wuHow')}</p>` : askWa('wu');
   const msg = t('waPaid', appName(), m.u, planName(plan.id), priceTxt(plan), t('pm_' + PAY_TAB));
   return `<div class="card mt pay">
-    <div class="h3">${t('payT', planName(plan.id), priceTxt(plan))}</div>
+    <div class="h3">${t('payT', planName(plan.id), PAY_TAB === 'card' ? t('usd', dodoPrice(plan)) : priceTxt(plan))}</div>
     <div class="tabs mt pay-tabs">${paymentTabs().map(k => `<button data-payment-method="${k}" aria-pressed="${PAY_TAB === k}" class="${PAY_TAB === k ? 'on' : ''}" onclick="PAY_TAB='${k}';if('${k}'!=='paypal'&&CUR==='usd'&&LANG==='ar')CUR='jod';activateView()">${t('pm_' + k)}</button>`).join('')}</div>
     <div class="mt">${body}</div>
-    ${PAY_TAB === 'paypal' ? '' : `<a class="btn mt" style="background:#25D366;color:#fff;text-decoration:none" href="https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(msg)}" target="_blank">${t('sentPay')}</a><p class="muted small mt" style="text-align:center">${t('afterPay')}</p>`}
+    ${noManualSteps(PAY_TAB) ? '' : `<a class="btn mt" style="background:#25D366;color:#fff;text-decoration:none" href="https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(msg)}" target="_blank">${t('sentPay')}</a><p class="muted small mt" style="text-align:center">${t('afterPay')}</p>`}
   </div>`;
 }
 function activateView() {
@@ -1586,7 +1625,7 @@ function activateView() {
   <div class="plans mt">${cards}</div>
   <div class="tip mt">${t('stackRule')}</div>
   ${!paymentRegion ? paymentUnavailable() : ''}
-  ${isJordan() ? `<div class="card mt tu-card ${SEL_PLAN === 'topup' ? 'on' : ''}">
+  ${isJordan() || DODO_ON ? `<div class="card mt tu-card ${SEL_PLAN === 'topup' ? 'on' : ''}">
     <div class="row" style="gap:10px;align-items:center"><div class="tu-ic">➕</div><div class="tu-tx"><b>${t('tuTitle')}</b><small>${t('tuSub')}</small></div></div>
     <div class="row mt" style="justify-content:center;align-items:center;gap:14px">
       <button class="btn btn-o btn-s" style="width:44px" onclick="TU_N=Math.max(${TOPUP.min},TU_N-1);SEL_PLAN='topup';activateView()">−</button>
@@ -2847,7 +2886,7 @@ async function boot() {
     if (!S.user) S.user = { name: (remembered.me && remembered.me.name) || remembered.u, stage: '' };
   }
   save();
-  applyLang(); applyTheme(); countVisit(); loadPaymentOptions();
+  applyLang(); applyTheme(); countVisit(); loadPaymentOptions(); dodoReturn();
   const m = location.hash.match(/#c=([\w-]+)/);
   if (m) {
     try { PENDING_CH = await unpack(m[1]); } catch (e) { toast(t('chBad')); }

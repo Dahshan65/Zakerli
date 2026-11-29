@@ -1344,19 +1344,58 @@ function copyTxt(x) { try { navigator.clipboard.writeText(x); toast(t('copiedX')
 /* ---------------- صفحة «كيف أدفع وأشترك؟» – تفتح من قائمة الأسعار بدون تسجيل دخول ---------------- */
 let PI_TAB = 'cliq', PI_NEXT = false;   // PI_NEXT: بعد الدخول/التسجيل نرجع لخطوات الدفع
 
-/* PayPal sandbox checkout — website only */
+/* PayPal Checkout — website only */
 let PP_SDK = null;
 const ppAllowed = () => !!(S.auth && S.auth.token);
 const paymentTabs = () => ppAllowed() ? ['cliq','bank','paypal'] : ['cliq','bank'];
 const ppText = (ar,en) => LANG === 'ar' ? ar : en;
+const ppRecoveryKey = plan => 'zakerli-paypal:' + S.auth.u + ':' + plan;
+function pendingPayPal(plan) {
+  try { return localStorage.getItem(ppRecoveryKey(plan)) || ''; } catch { return ''; }
+}
+async function verifyPayPal(btn, plan, orderID) {
+  const parent = btn.parentElement;
+  const target = parent.querySelector('[data-pp-buttons]');
+  const status = parent.querySelector('[data-pp-status]');
+  const token = S.auth?.token;
+  const key = ppRecoveryKey(plan);
+  btn.disabled = true;
+  target.replaceChildren();
+  status.textContent = ppText('جارٍ التحقق من الدفع…', 'Verifying payment…');
+  try { localStorage.setItem(key, orderID); } catch {}
+  try {
+    const result = await callApi({action:'paypal_capture',token,orderID});
+    if (!result.ok || result.sandbox !== false) throw Error('verify');
+    if (result.fulfillment === 'activation_pending') {
+      status.textContent = ppText('تم تسجيل الدفع. اضغط إعادة التحقق لتفعيل الباقة.', 'Payment recorded. Retry verification to activate your package.');
+    } else {
+      try { localStorage.removeItem(key); } catch {}
+      const active = result.fulfillment === 'activated';
+      status.textContent = (active
+        ? ppText('تم الدفع وتفعيل الباقة. رقم العملية: ', 'Payment complete. Package activated. Payment ID: ')
+        : ppText('تم تسجيل الدفع. الباقة بانتظار التفعيل. رقم العملية: ', 'Payment recorded. Activation pending. Payment ID: ')) + result.paymentId;
+      btn.hidden = true;
+      if (active && S.auth?.token === token) await refreshMe(false);
+      return;
+    }
+  } catch {
+    status.textContent = ppText('تعذر التحقق الآن. أعد التحقق دون دفع جديد.', 'Verification unavailable. Retry without paying again.');
+  }
+  btn.hidden = false;
+  btn.disabled = false;
+  btn.textContent = ppText('إعادة التحقق', 'Retry verification');
+  btn.onclick = () => verifyPayPal(btn, plan, orderID);
+}
 function paypalPanel(plan) {
   if (!ppAllowed()) return ''; 
   if (!['x10','month','q3'].includes(plan.id)) return `<p class="tip">${ppText('الشحن الإضافي غير متاح عبر PayPal حاليًا. اختر كليك أو التحويل البنكي.','PayPal top-up is not available yet. Choose CliQ or bank transfer.')}</p>`;
   if (!S.auth || !S.auth.token) return `<p class="tip">${ppText('سجّل الدخول أولًا باستخدام الخطوة الأولى.','Sign in first using step one.')}</p>`;
-  return `<div class="tip">${ppText('الدفع عبر PayPal؛ تُفعّل الباقة بعد مراجعة الدفع.','PayPal payment; your package is activated after payment review.')}</div><button class="btn mt" style="background:#FFC439;color:#003087" onclick="startPaypal(this,'${plan.id}')">PayPal · $${plan.usd.toFixed(2)}</button><div class="mt" data-pp-buttons></div><p class="small mt" role="status" data-pp-status></p>`;
+  return `<div class="tip">${ppText('تُفعّل الباقة بعد تأكيد الدفع عبر PayPal.','Your package is activated once PayPal confirms payment.')}</div><button class="btn mt" style="background:#FFC439;color:#003087" onclick="startPaypal(this,'${plan.id}')">${pendingPayPal(plan.id) ? ppText('إعادة التحقق','Retry verification') : 'PayPal · $' + plan.usd.toFixed(2)}</button><div class="mt" data-pp-buttons></div><p class="small mt" role="status" data-pp-status></p>`;
 }
 async function startPaypal(btn,plan) {
   if (!ppAllowed()) return;
+  const pending = pendingPayPal(plan);
+  if (pending) return verifyPayPal(btn, plan, pending);
   const parent=btn.parentElement, target=parent.querySelector('[data-pp-buttons]'), status=parent.querySelector('[data-pp-status]');
   const token=S.auth && S.auth.token;
   const say=(ar,en)=>{status.textContent=ppText(ar,en);};
@@ -1376,12 +1415,9 @@ async function startPaypal(btn,plan) {
     const buttons=sdk.Buttons({fundingSource:sdk.FUNDING.PAYPAL,
       createOrder:async()=>{const r=await request('paypal_create',{plan});return r.orderID;},
       onApprove:async(data)=>{
-        if(busy)return;busy=true;
-        say('جارٍ التحقق من الدفع…','Verifying payment…');
-        const verify=async()=>{
-          try {const r=await request('paypal_capture',{orderID:data.orderID});if(!r.ok||r.sandbox!==false)throw Error('verify');target.replaceChildren();say('تم تسجيل الدفع. الباقة بانتظار التفعيل. رقم العملية: '+r.paymentId,'Payment recorded. Activation pending. Payment ID: '+r.paymentId);}
-          catch(e){target.replaceChildren();say('تعذر تأكيد العملية. أعد التحقق دون دفع جديد.','Verification failed. Retry without paying again.');const retry=document.createElement('button');retry.className='btn btn-o';retry.textContent=ppText('إعادة التحقق','Retry verification');retry.onclick=()=>{retry.disabled=true;verify();};target.appendChild(retry);}
-        };await verify();
+        if (busy || S.auth?.token !== token) return;
+        busy = true;
+        await verifyPayPal(btn, plan, data.orderID);
       },
       onCancel:()=>say('أُلغي الدفع.','Payment cancelled.'),
       onError:()=>say('تعذر إكمال الدفع.','Checkout failed.')

@@ -1835,6 +1835,7 @@ function home() {
   </div>
   ${examChips()}
   ${trialChip()}
+  ${S.auth && S.auth.token ? `<button class="big-action mt" style="background:linear-gradient(135deg,#166534,#15803D);border:2px solid #C9A227" onclick="sfx('tap');go('activate')"><div class="ic">🛒</div><div style="flex:1"><b style="font-size:20px">${LANG === 'ar' ? 'شراء باقات' : 'Buy packages'}</b><small>${LANG === 'ar' ? 'اشحن رصيدك وتابع دراستك' : 'Recharge and keep studying'}</small></div><span aria-hidden="true">${LANG === 'ar' ? '‹' : '›'}</span></button>` : ''}
   <div class="col mt home-actions">
     <button class="big-action" style="background:var(--ba-navy)" onclick="CR.src='image';CR.lock=true;go('create')"><div class="ic">📸</div><div><b>${t('snap')}</b><small>${t('snapSub')}</small></div></button>
     <div class="grid2">

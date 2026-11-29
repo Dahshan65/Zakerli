@@ -499,7 +499,23 @@ body.dark .plan-p{color:#9DB8FF}
 .pay-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--b)}
 .pay-row span{min-width:90px}.pay-row b{flex:1;overflow-wrap:anywhere;font-size:15px}
 @media (max-width:380px){.plans{grid-template-columns:1fr}}
-.pay-tabs button{font-size:12px;padding:9px 2px}
+/* Payment method tabs on both checkout screens */
+.tabs.pay-tabs button[data-payment-method]{
+  font-size:12px;padding:9px 2px;
+  color:var(--pay-text);background:var(--pay-bg);
+  box-shadow:inset 0 0 0 1px var(--pay-accent)
+}
+.pay-tabs [data-payment-method="cliq"]{--pay-bg:#F0E7FF;--pay-accent:#6D28D9;--pay-text:#4C1D95;--pay-selected:#FFF}
+.pay-tabs [data-payment-method="bank"]{--pay-bg:#DDF6EC;--pay-accent:#087251;--pay-text:#064D39;--pay-selected:#FFF}
+.pay-tabs [data-payment-method="paypal"]{--pay-bg:#FFF2C4;--pay-accent:#FFC439;--pay-text:#003087;--pay-selected:#003087}
+.tabs.pay-tabs button[data-payment-method].on{
+  background:var(--pay-accent);color:var(--pay-selected);
+  box-shadow:inset 0 0 0 2px var(--pay-text)
+}
+.tabs.pay-tabs button[data-payment-method]:focus-visible{
+  outline:2px solid var(--pay-text);outline-offset:-4px
+}
+.tabs.pay-tabs button[data-payment-method].on:focus-visible{outline-color:var(--pay-selected)}
 /* ================= واجهة الكمبيوتر (Desktop) – تظهر فقط على الشاشات العريضة بعد الدخول ================= */
 body.desk{background:linear-gradient(135deg,#EEF2FA 0%,#F7F8FC 50%,#EEF3F9 100%)}
 body.desk.dark{background:#070D18}
@@ -1452,7 +1468,7 @@ function payInfoView() {
   </div>
   ${step(1, t('piS1'), `<p class="small" style="line-height:1.9">${t('piS1d')}</p>
     ${S.auth && S.auth.token ? `<div class="tip mt">✅ ${t('piHaveAcc', esc(uname))}</div>` : `<button class="btn btn-p mt" onclick="PI_NEXT=true;ONB_MODE='reg';go('onb')">${t('doReg')}</button><button class="btn btn-o mt" onclick="PI_NEXT=true;ONB_MODE='log';go('onb')">${t('piLogin')}</button>`}`)}
-  ${step(2, t('piS2', price), `<div class="tabs mt pay-tabs">${paymentTabs().map(k => `<button class="${PI_TAB === k ? 'on' : ''}" onclick="PI_TAB='${k}';payInfoView()">${t('pm_' + k)}</button>`).join('')}</div><div class="mt">${body}</div>`)}
+  ${step(2, t('piS2', price), `<div class="tabs mt pay-tabs">${paymentTabs().map(k => `<button data-payment-method="${k}" aria-pressed="${PI_TAB === k}" class="${PI_TAB === k ? 'on' : ''}" onclick="PI_TAB='${k}';payInfoView()">${t('pm_' + k)}</button>`).join('')}</div><div class="mt">${body}</div>`)}
   ${PI_TAB === 'paypal' ? '' : step(3, t('piS3'), `<p class="small" style="line-height:1.9">${t('piS3d')}</p>
     <div class="label mt">${t('user')}</div><input type="text" id="piU" dir="ltr" autocapitalize="off" placeholder="${t('userPh')}" value="${esc(uname)}">
     <button class="btn mt" style="background:#25D366;color:#fff" onclick="piSend()">💬 ${t('piSend')}</button>`)}
@@ -1480,7 +1496,7 @@ function payBox() {
   const msg = t('waPaid', appName(), m.u, planName(plan.id), priceTxt(plan), t('pm_' + PAY_TAB));
   return `<div class="card mt pay">
     <div class="h3">${t('payT', planName(plan.id), priceTxt(plan))}</div>
-    <div class="tabs mt pay-tabs">${paymentTabs().map(k => `<button class="${PAY_TAB === k ? 'on' : ''}" onclick="PAY_TAB='${k}';if('${k}'!=='paypal'&&CUR==='usd'&&LANG==='ar')CUR='jod';activateView()">${t('pm_' + k)}</button>`).join('')}</div>
+    <div class="tabs mt pay-tabs">${paymentTabs().map(k => `<button data-payment-method="${k}" aria-pressed="${PAY_TAB === k}" class="${PAY_TAB === k ? 'on' : ''}" onclick="PAY_TAB='${k}';if('${k}'!=='paypal'&&CUR==='usd'&&LANG==='ar')CUR='jod';activateView()">${t('pm_' + k)}</button>`).join('')}</div>
     <div class="mt">${body}</div>
     ${PAY_TAB === 'paypal' ? '' : `<a class="btn mt" style="background:#25D366;color:#fff;text-decoration:none" href="https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(msg)}" target="_blank">${t('sentPay')}</a><p class="muted small mt" style="text-align:center">${t('afterPay')}</p>`}
   </div>`;

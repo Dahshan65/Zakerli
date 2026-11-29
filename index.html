@@ -1305,25 +1305,70 @@ async function logout() {
 /* ---------------- الباقات وطرق الدفع ---------------- */
 /* الباقات (4.3): 20 درساً كل شهر – والدروس غير المستخدمة تنتقل للشهر التالي */
 const PLANS = [
-  { id: 'x10', jod: 5, usd: 7.05, lessons: 8, months: 0, days: 10, quick: true },
-  { id: 'month', jod: 10, usd: 14.10, lessons: 20, months: 1 },
-  { id: 'q3', jod: 30, usd: 42.30, lessons: 20, months: 4, gift: 1, best: true }
+  { id: 'x10', jod: 5, lessons: 8, months: 0, days: 10, quick: true },
+  { id: 'month', jod: 10, lessons: 20, months: 1 },
+  { id: 'q3', jod: 30, lessons: 20, months: 4, gift: 1, best: true }
 ];
 const TOPUP = { min: 3, jod: 1, usd: 1.5 };   // شحن: الدرس بدينار، وأقل شحن 3 دروس
 let TU_N = 3;
 const planById = id => id === 'topup' ? { id: 'topup', jod: TU_N * TOPUP.jod, usd: +(TU_N * TOPUP.usd).toFixed(2), lessons: TU_N, months: 0 } : PLANS.find(p => p.id === id);
 let SEL_PLAN = 'q3', PAY_TAB = null, CUR = null;
-const curNow = () => PAY_TAB === 'paypal' ? 'usd' : CUR || (LANG === 'ar' ? 'jod' : 'usd');
-const priceTxt = p => curNow() === 'jod' ? t('jod', p.jod) : t('usd', p.usd);
-const bothPrice = p => `${t('jod', p.jod)} · $${p.usd}`;
+const curNow = () => !isJordan() ? 'usd' : PAY_TAB === 'paypal' ? 'usd' : CUR || (LANG === 'ar' ? 'jod' : 'usd');
+let paymentRegion = null, paypalPrices = null, paymentLookup = null;
+const isJordan = () => paymentRegion === 'jo';
+const usdPrice = p => p.id === 'topup' ? p.usd : paypalPrices?.[p.id] / 100;
+const priceTxt = (p, currency = curNow()) => !paymentRegion ? '—' :
+  currency === 'jod' ? t('jod', p.jod) : t('usd', usdPrice(p));
+
+async function loadPaymentOptions() {
+  if (paymentRegion) return;
+  if (paymentLookup) return paymentLookup;
+  paymentLookup = (async () => {
+    try {
+      const {region, prices} = await callApi({action: 'payment_options'});
+      if (!['jo', 'international'].includes(region) ||
+          !PLANS.every(p => Number.isSafeInteger(prices?.[p.id]) && prices[p.id] > 0)) return;
+      paymentRegion = region;
+      paypalPrices = prices;
+    } catch (e) {
+      // A failed location lookup only affects checkout.
+    }
+  })();
+  await paymentLookup;
+  paymentLookup = null;
+  if (VIEW === 'payInfo') payInfoView();
+  else if (VIEW === 'activate') activateView();
+  updateLandingPrices();
+}
+function paymentUnavailable() {
+  return `<div class="tip mt" role="status">${paymentLookup
+    ? ppText('جارٍ تحديد خيارات الدفع…','Checking payment options…')
+    : ppText('تعذّر تحديد خيارات الدفع لبلدك. يمكنك متابعة الدروس المجانية.','Payment options for your location could not be determined. You can still use your free lessons.')}</div>
+    ${paymentLookup ? '' : `<button class="btn btn-o mt" onclick="loadPaymentOptions(); this.disabled=true">${ppText('إعادة المحاولة','Try again')}</button>`}`;
+}
+function landingPrice(p) {
+  return `<b>${priceTxt(p, isJordan() ? 'jod' : 'usd')}</b>${isJordan() ? `<small>${priceTxt(p, 'usd')}</small>` : ''}`;
+}
+const landingPay = () => isJordan() ? t('lgPay') : paymentRegion ? 'PayPal' : '';
+function updateLandingPrices() {
+  for (const p of PLANS) {
+    const price = document.querySelector(`[data-region-price="${p.id}"]`);
+    if (price) price.innerHTML = landingPrice(p);
+    const unit = document.querySelector(`[data-region-unit="${p.id}"]`);
+    if (unit) unit.innerHTML = perLesson(p);
+  }
+  const note = $('[data-region-pay]');
+  if (note) note.textContent = landingPay();
+}
 const planName = id => id === 'topup' ? t('pl_topupN', TU_N) : t('pl_' + id);
 const giftTxt = p => p.gift ? `<span class="gift">🎁 ${t(p.gift === 1 ? 'gift1' : 'gift2')}</span>` : '';
 const planFeat = p => p.open ? '♾️ ' + t('unlim') : p.months ? '📚 ' + t('perMonthN', p.lessons) + (p.gift ? '<br>' + giftTxt(p) : '') : '📚 ' + t(p.lessons <= 10 ? 'nLessonsF' : 'nLessons', p.lessons);
 /* تكلفة الدرس الواحد – خانة تشجيعية */
 function perLesson(p) {
+  if (!paymentRegion) return '';
   if (p.open) return `<small>${t('plOne')}</small><b>${t('plUnlimB')}</b>`;
   const n = p.lessons * (p.months || 1);
-  return `<small>${t('plOne')}</small><b>${curNow() === 'jod' ? t('plFils', Math.round(p.jod / n * 1000)) : t('plUsd', (p.usd / n).toFixed(2))}</b>`;
+  return `<small>${t('plOne')}</small><b>${curNow() === 'jod' ? t('plFils', Math.round(p.jod / n * 1000)) : t('plUsd', (usdPrice(p) / n).toFixed(2))}</b>`;
 }
 const planIcon = id => ({ x10: '⚡', month: '🟢', q3: '⭐', h6: '👑', topup: '➕', term: '⭐', school: '👑', open: '♾️' })[id] || '⭐';
 function planStatus(m) {
@@ -1363,7 +1408,7 @@ let PI_TAB = 'cliq', PI_NEXT = false;   // PI_NEXT: بعد الدخول/التس
 /* PayPal Checkout — website only */
 let PP_SDK = null;
 const ppAllowed = () => !!(S.auth && S.auth.token);
-const paymentTabs = () => ppAllowed() ? ['cliq','bank','paypal'] : ['cliq','bank'];
+const paymentTabs = () => !paymentRegion ? [] : isJordan() ? ['cliq','bank','paypal'] : ['paypal'];
 const ppText = (ar,en) => LANG === 'ar' ? ar : en;
 const ppRecoveryKey = plan => 'zakerli-paypal:' + S.auth.u + ':' + plan;
 function pendingPayPal(plan) {
@@ -1406,7 +1451,7 @@ function paypalPanel(plan) {
   if (!ppAllowed()) return ''; 
   if (!['x10','month','q3'].includes(plan.id)) return `<p class="tip">${ppText('الشحن الإضافي غير متاح عبر PayPal حاليًا. اختر كليك أو التحويل البنكي.','PayPal top-up is not available yet. Choose CliQ or bank transfer.')}</p>`;
   if (!S.auth || !S.auth.token) return `<p class="tip">${ppText('سجّل الدخول أولًا باستخدام الخطوة الأولى.','Sign in first using step one.')}</p>`;
-  return `<div class="tip">${ppText('تُفعّل الباقة بعد تأكيد الدفع عبر PayPal.','Your package is activated once PayPal confirms payment.')}</div><button class="btn mt" style="background:#FFC439;color:#003087" onclick="startPaypal(this,'${plan.id}')">${pendingPayPal(plan.id) ? ppText('إعادة التحقق','Retry verification') : 'PayPal · $' + plan.usd.toFixed(2)}</button><div class="mt" data-pp-buttons></div><p class="small mt" role="status" data-pp-status></p>`;
+  return `<div class="tip">${ppText('تُفعّل الباقة بعد تأكيد الدفع عبر PayPal.','Your package is activated once PayPal confirms payment.')}</div><button class="btn mt" style="background:#FFC439;color:#003087" onclick="startPaypal(this,'${plan.id}')">${pendingPayPal(plan.id) ? ppText('إعادة التحقق','Retry verification') : 'PayPal · ' + priceTxt(plan, 'usd')}</button><div class="mt" data-pp-buttons></div><p class="small mt" role="status" data-pp-status></p>`;
 }
 async function startPaypal(btn,plan) {
   if (!ppAllowed()) return;
@@ -1417,8 +1462,9 @@ async function startPaypal(btn,plan) {
   const say=(ar,en)=>{status.textContent=ppText(ar,en);};
   btn.disabled=true;
   try {
-    const cfg=await callApi({action:'paypal_config',token});
-    if(cfg.environment!=='live'||!cfg.clientId||!cfg.prices||cfg.prices[plan]!==Math.round(planById(plan).usd*100)) throw Error('config');
+    const region = paymentRegion;
+    const cfg=await callApi({action:'paypal_config',token,region});
+    if(cfg.environment!=='live'||!cfg.clientId||!cfg.prices||cfg.prices[plan]!==paypalPrices[plan]) throw Error('config');
     if(!PP_SDK) PP_SDK=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
       script.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(cfg.clientId)+'&currency=USD&intent=capture&components=buttons';
@@ -1429,7 +1475,7 @@ async function startPaypal(btn,plan) {
     const request=async(action,extra={})=>{if(!S.auth||S.auth.token!==token) throw Error('auth');return callApi({action,token,...extra});};
     let busy=false;
     const buttons=sdk.Buttons({fundingSource:sdk.FUNDING.PAYPAL,
-      createOrder:async()=>{const r=await request('paypal_create',{plan});return r.orderID;},
+      createOrder:async()=>{const r=await request('paypal_create',{plan,region});return r.orderID;},
       onApprove:async(data)=>{
         if (busy || S.auth?.token !== token) return;
         busy = true;
@@ -1444,7 +1490,14 @@ async function startPaypal(btn,plan) {
 }
 
 function payInfoView() {
-  const P = CONFIG.PAY, plan = planById(SEL_PLAN) || PLANS.find(x => x.best) || PLANS[0];
+  if (!paymentRegion) {
+    $('#app').innerHTML = `<div class="top"><button class="icon-btn" onclick="go(S.user ? 'activate' : 'onb')">${back()}</button><div class="h2">💳 ${t('piTitle')}</div>${langBtn()}</div>${paymentUnavailable()}`;
+    return;
+  }
+  const tabs = paymentTabs();
+  if (!tabs.includes(PI_TAB)) PI_TAB = tabs[0];
+  const plans = [...PLANS, ...(isJordan() && ppAllowed() ? [planById('topup')] : [])];
+  const P = CONFIG.PAY, plan = plans.find(p => p.id === SEL_PLAN) || PLANS.find(p => p.best);
   SEL_PLAN = plan.id;
   const m = meNow(), uname = (m && m.u) || (S.auth && S.auth.u) || S.lastU || '';
   const row = (label, val) => val ? `<div class="pay-row"><span class="muted small">${label}</span><b dir="auto">${esc(val)}</b><button class="btn btn-o btn-s" onclick="copyTxt(${J(val)})">📋</button></div>` : '';
@@ -1454,7 +1507,7 @@ function payInfoView() {
   else if (PI_TAB === 'bank') body = P.bank.iban ? row(t('bankName'), P.bank.bank) + row(t('accName'), P.bank.name) + row(t('accNo'), P.bank.acc) + row('IBAN', P.bank.iban) + row('SWIFT', P.bank.swift) : askWa('bank');
   else if (ppAllowed()) body = paypalPanel(plan);
   else body = `<p class="tip">${ppText('سجّل الدخول أو أنشئ حسابًا في الخطوة الأولى لإكمال الدفع عبر PayPal.','Sign in or create an account in step 1 to pay with PayPal.')}</p>`;
-  const price = PI_TAB === 'paypal' ? t('usd', plan.usd) : t('jod', plan.jod);
+  const price = priceTxt(plan, PI_TAB === 'paypal' ? 'usd' : 'jod');
   const step = (n, title, inner) => `<div class="card mt pi-step"><div class="pi-h"><span class="pi-n">${n}</span><b>${title}</b></div>${inner}</div>`;
   $('#app').innerHTML = `
   <div class="top"><button class="icon-btn" onclick="go(S.user ? 'activate' : 'onb')">${back()}</button><div class="h2">💳 ${t('piTitle')}</div>${langBtn()}</div>
@@ -1464,11 +1517,11 @@ function payInfoView() {
     <div class="h2" style="text-align:center">${planName(plan.id)}</div>
     <div class="pi-price">${price}</div>
     <div class="muted small" style="text-align:center;line-height:1.8">${planFeat(plan)} · 📅 ${t('dur_' + plan.id)}</div>
-    <div class="pills mt" style="justify-content:center">${[...PLANS, ...(S.auth && S.auth.token ? [planById('topup')] : [])].map(p => `<button class="pill ${p.id === plan.id ? 'on' : ''}" onclick="SEL_PLAN='${p.id}';payInfoView()">${planIcon(p.id)} ${t('jod', p.jod)}</button>`).join('')}</div>
+    <div class="pills mt" style="justify-content:center">${plans.map(p => `<button class="pill ${p.id === plan.id ? 'on' : ''}" onclick="SEL_PLAN='${p.id}';payInfoView()">${planIcon(p.id)} ${priceTxt(p, PI_TAB === 'paypal' && p.id !== 'topup' ? 'usd' : 'jod')}</button>`).join('')}</div>
   </div>
-  ${step(1, t('piS1'), `<p class="small" style="line-height:1.9">${t('piS1d')}</p>
+  ${step(1, t('piS1'), `<p class="small" style="line-height:1.9">${t('piS1d')}</p><p class="small mt">${t('lgFree')}</p>
     ${S.auth && S.auth.token ? `<div class="tip mt">✅ ${t('piHaveAcc', esc(uname))}</div>` : `<button class="btn btn-p mt" onclick="PI_NEXT=true;ONB_MODE='reg';go('onb')">${t('doReg')}</button><button class="btn btn-o mt" onclick="PI_NEXT=true;ONB_MODE='log';go('onb')">${t('piLogin')}</button>`}`)}
-  ${step(2, t('piS2', price), `<div class="tabs mt pay-tabs">${['cliq','bank','paypal'].map(k => `<button data-payment-method="${k}" aria-pressed="${PI_TAB === k}" class="${PI_TAB === k ? 'on' : ''}" onclick="PI_TAB='${k}';payInfoView()">${t('pm_' + k)}</button>`).join('')}</div><div class="mt">${body}</div>`)}
+  ${step(2, t('piS2', price), `<div class="tabs mt pay-tabs">${tabs.map(k => `<button data-payment-method="${k}" aria-pressed="${PI_TAB === k}" class="${PI_TAB === k ? 'on' : ''}" onclick="PI_TAB='${k}';payInfoView()">${t('pm_' + k)}</button>`).join('')}</div><div class="mt">${body}</div>`)}
   ${PI_TAB === 'paypal' ? '' : step(3, t('piS3'), `<p class="small" style="line-height:1.9">${t('piS3d')}</p>
     <div class="label mt">${t('user')}</div><input type="text" id="piU" dir="ltr" autocapitalize="off" placeholder="${t('userPh')}" value="${esc(uname)}">
     <button class="btn mt" style="background:#25D366;color:#fff" onclick="piSend()">💬 ${t('piSend')}</button>`)}
@@ -1479,13 +1532,13 @@ function payInfoView() {
 function piSend() {
   const u = ($('#piU').value || '').trim().toLowerCase();
   if (!u) { $('#piU').focus(); return toast(t('piNeedU')); }
-  const plan = planById(SEL_PLAN), price = PI_TAB === 'paypal' ? t('usd', plan.usd) : t('jod', plan.jod);
+  const plan = planById(SEL_PLAN), price = priceTxt(plan, PI_TAB === 'paypal' ? 'usd' : 'jod');
   window.open(`https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(t('waPaid', appName(), u, planName(plan.id), price, t('pm_' + PI_TAB)))}`, '_blank');
 }
 function payBox() {
-  if (!PAY_TAB) PAY_TAB = 'cliq';
-  const P = CONFIG.PAY, m = meNow(), plan = planById(SEL_PLAN) || PLANS[1];
-  if (!paymentTabs().includes(PAY_TAB)) PAY_TAB = 'cliq';
+  if (!paymentRegion) return paymentUnavailable();
+  const P = CONFIG.PAY, m = meNow(), plan = (isJordan() || SEL_PLAN !== 'topup' ? planById(SEL_PLAN) : null) || PLANS[1];
+  if (!paymentTabs().includes(PAY_TAB)) PAY_TAB = paymentTabs()[0];
   const row = (label, val) => val ? `<div class="pay-row"><span class="muted small">${label}</span><b dir="auto">${esc(val)}</b><button class="btn btn-o btn-s" onclick="copyTxt(${J(val)})">📋</button></div>` : '';
   const askWa = method => `<a class="btn btn-o mt" style="text-decoration:none" target="_blank" href="https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(t('waAsk', appName(), t('pm_' + method), m.u))}">${t('askDetails')}</a>`;
   let body = '';
@@ -1502,7 +1555,7 @@ function payBox() {
   </div>`;
 }
 function activateView() {
-  if (!paymentTabs().includes(PAY_TAB)) PAY_TAB = 'cliq';
+  if (!paymentTabs().includes(PAY_TAB)) PAY_TAB = paymentTabs()[0];
   VIEW = 'activate'; renderNav();
   const m = meNow();
   if (!m) { ACC_NEXT = null; return accountView(); }
@@ -1526,13 +1579,14 @@ function activateView() {
     </button>`).join('');
   $('#app').innerHTML = `
   <div class="top"><button class="icon-btn" onclick="go('home')">${back()}</button><div class="h2">${t('subT')}</div>
-    <button class="lang-btn" onclick="CUR=curNow()==='jod'?'usd':'jod';PAY_TAB=CUR==='usd'&&ppAllowed()?'paypal':(PAY_TAB==='paypal'?'cliq':PAY_TAB);activateView()">${curNow() === 'jod' ? '$ USD' : 'د.أ JOD'}</button></div>
+    ${isJordan() ? `<button class="lang-btn" onclick="CUR=curNow()==='jod'?'usd':'jod';PAY_TAB=CUR==='usd'&&ppAllowed()?'paypal':(PAY_TAB==='paypal'?'cliq':PAY_TAB);activateView()">${curNow() === 'jod' ? '$ USD' : 'د.أ JOD'}</button>` : ''}</div>
   ${head}
   <div class="h2 mt2">${m.active ? t('renewT') : t('choosePlan')}</div>
   <div class="muted small" style="margin-top:4px">👆 ${t('tapPlan')}</div>
   <div class="plans mt">${cards}</div>
   <div class="tip mt">${t('stackRule')}</div>
-  <div class="card mt tu-card ${SEL_PLAN === 'topup' ? 'on' : ''}">
+  ${!paymentRegion ? paymentUnavailable() : ''}
+  ${isJordan() ? `<div class="card mt tu-card ${SEL_PLAN === 'topup' ? 'on' : ''}">
     <div class="row" style="gap:10px;align-items:center"><div class="tu-ic">➕</div><div class="tu-tx"><b>${t('tuTitle')}</b><small>${t('tuSub')}</small></div></div>
     <div class="row mt" style="justify-content:center;align-items:center;gap:14px">
       <button class="btn btn-o btn-s" style="width:44px" onclick="TU_N=Math.max(${TOPUP.min},TU_N-1);SEL_PLAN='topup';activateView()">−</button>
@@ -1541,7 +1595,7 @@ function activateView() {
       <span class="tu-p">${priceTxt(planById('topup'))}</span>
     </div>
     <button class="btn btn-p mt" onclick="sfx('tap');SEL_PLAN='topup';go('payInfo')">${t('tuChoose')}</button>
-  </div>
+  </div>` : ''}
   <div class="tip mt">${t('bigRule')}</div>
   <button class="btn btn-o mt" id="rfBtn" onclick="this.disabled=true;refreshMe(true).then(()=>activateView())">${t('refresh')}</button>
   <div class="card mt">${t('actFeat').map(f => `<div class="list-row"><span>✅ ${f}</span></div>`).join('')}<div class="list-row"><span>✅ ${t('featDevices')}</span></div></div>`;
@@ -1759,12 +1813,12 @@ function onboarding() {
         ${PLANS.map(p => `<div class="lg-plan ${p.best ? 'best' : ''}" role="button" tabindex="0" onclick="sfx('tap');SEL_PLAN='${p.id}';go('payInfo')">
           <div class="lg-plan-i">${planIcon(p.id)}</div>
           <div class="lg-plan-n"><b>${planName(p.id)}${p.best ? ' <span class="lg-best">' + t('mostChosen') + '</span>' : ''}</b><small>${p.months ? t('perMonthN', p.lessons) : t('nLessonsF', p.lessons)} · ${t('dur_' + p.id)}${p.gift ? ' · ' + giftTxt(p) : ''}</small></div>
-          <div class="lg-plan-p"><b>${t('jod', p.jod)}</b><small>$${p.usd}</small></div>
-          <div class="per-lesson">${perLesson(p)}</div>
+          <div class="lg-plan-p" data-region-price="${p.id}">${landingPrice(p)}</div>
+          <div class="per-lesson" data-region-unit="${p.id}">${perLesson(p)}</div>
         </div>`).join('')}
         <div class="lg-tu">${t('stackRule')}</div>
         <button class="btn btn-p mt" onclick="sfx('tap');go('payInfo')">💳 ${t('piHow')}</button>
-        <div class="muted small" style="text-align:center;line-height:1.8;margin-top:4px">${t('lgPay')}</div>
+        <div class="muted small" style="text-align:center;line-height:1.8;margin-top:4px"><span data-region-pay>${landingPay()}</span></div>
       </section>`}
     </div>
 
@@ -2791,7 +2845,7 @@ async function boot() {
     if (!S.user) S.user = { name: (remembered.me && remembered.me.name) || remembered.u, stage: '' };
   }
   save();
-  applyLang(); applyTheme(); countVisit();
+  applyLang(); applyTheme(); countVisit(); loadPaymentOptions();
   const m = location.hash.match(/#c=([\w-]+)/);
   if (m) {
     try { PENDING_CH = await unpack(m[1]); } catch (e) { toast(t('chBad')); }

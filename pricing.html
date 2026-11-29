@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأسعار والباقات | Pricing - ذاكرلي Zakerlee</title>
+<style>
+  :root{--navy:#14213d;--blue:#1f3b73;--gold:#e0a526;--bg:#f4f6fb;--text:#1d2433;--muted:#6b7385}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
+  header{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;text-align:center;padding:36px 16px 70px}
+  header h1{margin:0;font-size:30px}
+  header p{margin:8px 0 0;opacity:.9;font-size:17px}
+  .wrap{max-width:1050px;margin:-48px auto 0;padding:0 16px}
+
+  .switch{display:flex;justify-content:center;gap:8px;margin-bottom:22px}
+  .switch button{border:none;padding:10px 22px;border-radius:30px;font-size:15px;cursor:pointer;background:#fff;color:var(--blue);font-weight:bold;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+  .switch button.active{background:var(--gold);color:var(--navy)}
+
+  .trial{background:#fff;border:2px dashed var(--gold);border-radius:14px;padding:16px;text-align:center;margin-bottom:22px;font-size:17px}
+  .trial b{color:#c0392b}
+
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+  .plan{background:#fff;border-radius:16px;padding:26px 22px;box-shadow:0 4px 16px rgba(0,0,0,.07);position:relative;display:flex;flex-direction:column}
+  .plan.best{border:3px solid var(--gold);transform:scale(1.03)}
+  .badge{position:absolute;top:-14px;right:50%;transform:translateX(50%);background:var(--gold);color:var(--navy);padding:4px 16px;border-radius:20px;font-weight:bold;font-size:14px;white-space:nowrap}
+  .plan h2{margin:4px 0 2px;color:var(--blue);font-size:22px}
+  .plan .sub{color:var(--muted);font-size:14px;margin-bottom:12px}
+  .price{font-size:40px;font-weight:bold;color:var(--navy)}
+  .price small{font-size:16px;color:var(--muted);font-weight:normal}
+  .per{display:inline-block;background:#eaf7ee;color:#1e7d3a;border-radius:8px;padding:3px 10px;font-size:14px;margin:6px 0 14px}
+  .plan ul{list-style:none;padding:0;margin:0 0 20px;flex:1}
+  .plan li{padding:6px 0;border-bottom:1px solid #eef0f5}
+  .plan li::before{content:"✔ ";color:#1e7d3a}
+  .buy{display:block;text-align:center;background:var(--blue);color:#fff;text-decoration:none;padding:13px;border-radius:10px;font-weight:bold;font-size:16px}
+  .plan.best .buy{background:var(--gold);color:var(--navy)}
+  .buy:hover{opacity:.9}
+
+  .pay{background:#fff;border-radius:14px;padding:20px 24px;margin:28px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .pay h3{margin-top:0;color:var(--blue)}
+  .methods{font-size:15px;color:var(--muted)}
+  .wa{display:inline-block;margin-top:8px;background:#25d366;color:#fff;text-decoration:none;padding:9px 18px;border-radius:8px;font-weight:bold}
+
+  .faq{background:#fff;border-radius:14px;padding:20px 24px;margin-bottom:28px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+  .faq h3{color:var(--blue);margin-top:0}
+  .faq b{color:var(--navy)}
+  .faq p{margin:4px 0 14px}
+
+  footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 16px 30px}
+  footer a{color:var(--blue);margin:0 6px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ذاكرلي — Zakerlee</h1>
+  <p>حوّل ملفاتك ودروسك إلى أسئلة وشرح ومراجعة بالذكاء الاصطناعي</p>
+</header>
+
+<div class="wrap">
+
+  <!-- اختيار العملة -->
+  <div class="switch">
+    <button id="btnJOD" class="active" onclick="setCurrency('JOD')">دينار أردني</button>
+    <button id="btnUSD" onclick="setCurrency('USD')">دولار أمريكي</button>
+  </div>
+
+  <div class="trial">🎁 ابدأ مجانًا: <b>3 دروس مجانية</b> عند إنشاء حسابك، صالحة لمدة 7 أيام</div>
+
+  <div class="plans">
+
+    <!-- باقة الامتحان -->
+    <div class="plan">
+      <h2>⚡ باقة الامتحان</h2>
+      <div class="sub">مناسبة قبل الامتحان</div>
+      <div class="price"><span class="p" data-jod="5" data-usd="7"></span> <small class="c"></small></div>
+      <div class="per">الدرس بـ <span class="l" data-jod="0.63" data-usd="0.88"></span> <span class="c2"></span></div>
+      <ul>
+        <li>8 دروس</li>
+        <li>صالحة لمدة 10 أيام</li>
+        <li>المعلّم الذكي لشرح أي سؤال</li>
+        <li>على كل أجهزتك</li>
+      </ul>
+      <a class="buy" id="buy-quick" href="#">اشترك الآن</a>
+    </div>
+
+    <!-- الأكثر طلبًا -->
+    <div class="plan best">
+      <div class="badge">⭐ الأوفر — شهر مجاني</div>
+      <h2>4 أشهر</h2>
+      <div class="sub">3 أشهر + شهر مجاني</div>
+      <div class="price"><span class="p" data-jod="30" data-usd="42"></span> <small class="c"></small></div>
+      <div class="per">الدرس بـ <span class="l" data-jod="0.375" data-usd="0.53"></span> <span class="c2"></span></div>
+      <ul>
+        <li>20 درسًا كل شهر (80 درسًا)</li>
+        <li>صالحة لمدة 4 أشهر</li>
+        <li>المعلّم الذكي لشرح أي سؤال</li>
+        <li>على كل أجهزتك</li>
+      </ul>
+      <a class="buy" id="buy-4months" href="#">اشترك الآن</a>
+    </div>
+
+    <!-- الشهرية -->
+    <div class="plan">
+      <h2>الباقة الشهرية</h2>
+      <div class="sub">للدراسة المنتظمة</div>
+      <div class="price"><span class="p" data-jod="10" data-usd="14"></span> <small class="c"></small></div>
+      <div class="per">الدرس بـ <span class="l" data-jod="0.5" data-usd="0.7"></span> <span class="c2"></span></div>
+      <ul>
+        <li>20 درسًا</li>
+        <li>صالحة لمدة شهر</li>
+        <li>المعلّم الذكي لشرح أي سؤال</li>
+        <li>على كل أجهزتك</li>
+      </ul>
+      <a class="buy" id="buy-month" href="#">اشترك الآن</a>
+    </div>
+
+  </div>
+
+  <!-- طرق الدفع -->
+  <div class="pay">
+    <h3>💳 طرق الدفع</h3>
+    <div class="methods">
+      <b>🅿️ PayPal:</b> ادفع من داخل التطبيق بحسابك في PayPal، ويتفعّل اشتراكك تلقائيًا فور تأكيد الدفع.<br>
+      <b>💳 البطاقات:</b> Visa وMastercard وApple Pay وGoogle Pay من أي دولة، ويتفعّل اشتراكك تلقائيًا فور الدفع.
+      تتم عمليات الدفع بالبطاقة عبر <b>Dodo Payments</b> بصفتها البائع الرسمي (Merchant of Record).
+    </div>
+    <div class="methods" style="margin-top:12px">
+      داخل الأردن يمكنك الدفع أيضًا عبر <b>CliQ</b> أو المحافظ الإلكترونية، وراسلنا لتفعيل اشتراكك:
+    </div>
+    <a class="wa" href="https://wa.me/962779221235" target="_blank">تواصل عبر واتساب</a>
+  </div>
+
+  <!-- الشحن الإضافي -->
+  <div class="pay">
+    <h3>⚡ نفدت دروسك؟</h3>
+    <div class="methods">اشحن دروسًا إضافية في أي وقت: <b>الدرس بدينار واحد</b>، وأقل شحن 3 دروس (داخل الأردن).</div>
+  </div>
+
+  <!-- أسئلة شائعة -->
+  <div class="faq">
+    <h3>أسئلة شائعة</h3>
+    <b>ما هو «الدرس»؟</b>
+    <p>الدرس هو ملف أو نص ترفعه، فيحوّله ذاكرلي إلى أسئلة وشرح ومراجعة.</p>
+    <b>هل يتجدد الاشتراك تلقائيًا؟</b>
+    <p>نعم، الباقة الشهرية وباقة 4 أشهر تتجددان تلقائيًا، ويمكنك الإلغاء في أي وقت.</p>
+    <b>هل يمكنني استرجاع المبلغ؟</b>
+    <p>نعم، خلال 14 يومًا من أول دفعة حسب <a href="refund.html">سياسة الاسترجاع</a>.</p>
+    <b>هل أستطيع الدخول من أكثر من جهاز؟</b>
+    <p>نعم، ادخل بحسابك من الهاتف أو اللابتوب أو التابلت.</p>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 Zakerlee Apps — zakerlee.com<br>
+  <a href="terms.html">شروط الاستخدام</a> ·
+  <a href="privacy.html">سياسة الخصوصية</a> ·
+  <a href="refund.html">سياسة الاسترجاع</a> ·
+  <a href="https://instagram.com/zakerle" target="_blank">Instagram</a>
+</footer>
+
+<script>
+  // ===== روابط الدفع من Dodo Payments — نضعها هنا لاحقًا =====
+  const CHECKOUT = {
+    "buy-quick":   "#",
+    "buy-4months": "#",
+    "buy-month":   "#"
+  };
+  for (const id in CHECKOUT) document.getElementById(id).href = CHECKOUT[id];
+
+  // ===== تبديل العملة =====
+  function fmt(n){ return Number.isInteger(+n) ? n : (+n).toFixed(2).replace(/0$/,''); }
+  function setCurrency(cur){
+    const key = cur === 'JOD' ? 'jod' : 'usd';
+    const name = cur === 'JOD' ? 'دينار' : 'دولار';
+    document.querySelectorAll('.p').forEach(e => e.textContent = e.dataset[key]);
+    document.querySelectorAll('.l').forEach(e => e.textContent = fmt(e.dataset[key]));
+    document.querySelectorAll('.c, .c2').forEach(e => e.textContent = name);
+    document.getElementById('btnJOD').classList.toggle('active', cur === 'JOD');
+    document.getElementById('btnUSD').classList.toggle('active', cur === 'USD');
+    try { localStorage.setItem('zk_currency', cur); } catch(e){}
+  }
+  let saved = 'JOD';
+  try { saved = localStorage.getItem('zk_currency') || 'JOD'; } catch(e){}
+  setCurrency(saved);
+</script>
+
+</body>
+</html>

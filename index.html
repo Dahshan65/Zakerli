@@ -606,6 +606,54 @@ body.desk .h1{font-size:30px}
 .auth-tabs button.on{background:var(--card);color:var(--p);box-shadow:0 4px 12px rgba(15,23,42,.12)}
 .auth-row label{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;margin:2px 0}
 .auth-forgot{background:none;border:0;color:var(--p);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;padding:2px;text-decoration:underline}
+
+/* ===== شاشة الترحيب للهاتف ===== */
+.aw{position:fixed;inset:0;z-index:5;overflow-x:hidden;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:18px;
+  padding:calc(env(safe-area-inset-top) + 16px) 22px calc(env(safe-area-inset-bottom) + 16px);
+  background:radial-gradient(120% 60% at 50% 0%,#24438f 0%,#12285a 45%,#081630 100%);color:#fff}
+.aw:before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.aw>*{position:relative;z-index:1}
+.aw-orb{position:absolute!important;z-index:0!important;border-radius:50%;filter:blur(50px);opacity:.55;pointer-events:none}
+.aw-orb.o1{width:240px;height:240px;background:#C9A227;top:-110px;inset-inline-end:-90px;opacity:.35}
+.aw-orb.o2{width:260px;height:260px;background:#2B6CFF;top:38%;inset-inline-start:-150px;opacity:.35}
+.aw-orb.o3{width:220px;height:220px;background:#0F766E;bottom:-90px;inset-inline-end:-80px;opacity:.4}
+.aw-top{width:100%;display:flex;justify-content:space-between;align-items:center}
+.aw-gift,.aw-lang{font:inherit;font-weight:700;cursor:pointer;border-radius:999px;padding:8px 14px;font-size:14px}
+.aw-gift{background:linear-gradient(135deg,#E8C547,#C9A227);color:#0B1F3A;border:0;box-shadow:0 6px 18px rgba(201,162,39,.4);animation:awBob 2.4s ease-in-out infinite}
+.aw-lang{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);font-family:'Poppins',sans-serif}
+.aw-brand{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:4px}
+.aw-logo{width:84px;height:84px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(145deg,#1E3A8A,#0B1F3A);border:2px solid #C9A227;box-shadow:0 0 0 8px rgba(201,162,39,.12),0 14px 30px rgba(0,0,0,.35)}
+.aw-logo span{font-size:46px;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.aw-name{font-size:40px;font-weight:700;line-height:1.2;margin-top:12px;text-shadow:0 4px 18px rgba(0,0,0,.35)}
+.aw-en{font-family:'Poppins',sans-serif;letter-spacing:6px;font-size:12.5px;font-weight:600;color:#E8C547;margin-top:2px}
+.aw-tag{margin-top:8px;font-size:14px;opacity:.82;line-height:1.7;max-width:340px}
+.aw-sq{width:min(78vw,300px);aspect-ratio:1/1;flex-shrink:0;border-radius:34px;border:0;cursor:pointer;font:inherit;color:#fff;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;
+  background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:inset 0 0 0 1.5px rgba(232,197,71,.75),0 24px 50px rgba(0,0,0,.4);transition:transform .2s;animation:awGlow 3s ease-in-out infinite}
+.aw-sq:active{transform:scale(.96)}
+.aw-shine{position:absolute;top:0;left:-60%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);animation:awShine 3.6s ease-in-out infinite}
+.aw-key{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:48px;background:radial-gradient(circle at 35% 30%,#F4D96B,#C9A227 60%,#9a7a14);box-shadow:0 10px 24px rgba(201,162,39,.45),inset 0 -4px 0 rgba(0,0,0,.15);font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.aw-t{font-size:28px;font-weight:700;margin-top:6px}
+.aw-s{font-size:12.5px;opacity:.8;line-height:1.6}
+.aw-go{margin-top:6px;background:#fff;color:#0B1F3A;font-weight:700;font-size:15px;padding:9px 26px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.aw-feats{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.aw-feats div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;opacity:.92;text-align:center}
+.aw-feats i{font-style:normal;width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:23px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.aw-guest{background:none;border:0;color:#cbd5f5;font:inherit;font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:5px;cursor:pointer;padding:4px}
+.aw-foot{margin-top:auto;display:flex;gap:8px;font-size:12.5px;opacity:.6}
+.aw-foot a{color:#fff;text-decoration:none}
+@keyframes awShine{0%,55%{left:-60%}100%{left:130%}}
+@keyframes awGlow{0%,100%{box-shadow:inset 0 0 0 1.5px rgba(232,197,71,.75),0 24px 50px rgba(0,0,0,.4),0 0 0 0 rgba(232,197,71,.35)}50%{box-shadow:inset 0 0 0 1.5px rgba(232,197,71,.95),0 24px 50px rgba(0,0,0,.4),0 0 0 14px rgba(232,197,71,0)}}
+@keyframes awBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (max-height:700px){.aw{gap:12px}.aw-logo{width:64px;height:64px;border-radius:20px}.aw-logo span{font-size:34px}.aw-name{font-size:32px}.aw-sq{width:min(66vw,250px)}.aw-key{width:70px;height:70px;font-size:36px}.aw-t{font-size:23px}}
+/* النافذة كورقة سفلية في التطبيق */
+.auth-ov.sheet{align-items:flex-end;padding:0}
+.auth-ov.sheet .auth-box{max-width:none;margin:0;border-radius:28px 28px 0 0;border-top:0;padding:12px 20px calc(env(safe-area-inset-bottom) + 20px);max-height:92dvh;animation:sheetUp .32s cubic-bezier(.2,.9,.3,1)}
+.auth-ov.sheet .auth-box:before{content:'';display:block;width:46px;height:5px;border-radius:9px;background:var(--b);margin:0 auto 2px}
+.auth-ov.sheet .auth-tabs{margin-top:14px}
+.auth-ov.sheet .auth-x{top:14px}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
 </style>
 </head>
 <body>
@@ -1816,6 +1864,7 @@ function onboarding() {
   const cat = [['lesson', '📖'], ['quiz', '📝'], ['cards', '🃏'], ['mindmap', '🧠'], ['written', '✍️'], ['tutor', '🤖']];
   const inApp = isAppMode();   // داخل تطبيق الهاتف (أندرويد أو أيقونة الآيفون): الشاشة المختصرة
   const app = $('#app'); app.className = inApp ? '' : 'wide';
+  if (inApp) { app.innerHTML = appWelcome(); if (PI_NEXT || AUTH_OPEN) { AUTH_OPEN = false; openAuth(ONB_MODE); } return; }
   const giftButton = `<button type="button" class="lg-gift" onclick="openGiftRegistration()">${LANG === 'ar' ? '3 دروس مجانا' : '3 free lessons'}</button>`;
   app.innerHTML = `<div class="lg fade">
     <div class="lg-hero">
@@ -1917,6 +1966,39 @@ function onboarding() {
   </div>`;
   if (PI_NEXT || AUTH_OPEN) { AUTH_OPEN = false; openAuth(ONB_MODE); }
 }
+
+/* ---------------- شاشة الترحيب داخل تطبيق الهاتف ---------------- */
+function appWelcome() {
+  const ar = LANG === 'ar';
+  const feats = ar ? [['📸', 'صوّر درسك'], ['📖', 'شرح مفصّل'], ['📝', 'اختبارات'], ['🤖', 'معلّم ذكي']] : [['📸', 'Snap'], ['📖', 'Lessons'], ['📝', 'Quizzes'], ['🤖', 'AI tutor']];
+  return `<div class="aw">
+    <div class="aw-orb o1"></div><div class="aw-orb o2"></div><div class="aw-orb o3"></div>
+    <div class="aw-top">
+      <button type="button" class="aw-gift" onclick="openGiftRegistration()">🎁 ${ar ? '3 دروس مجانية' : '3 free lessons'}</button>
+      <button type="button" class="aw-lang" onclick="toggleLang()">🌐 ${ar ? 'EN' : 'ع'}</button>
+    </div>
+    <div class="aw-brand">
+      <div class="aw-logo"><span>🎓</span></div>
+      <div class="aw-name">${appName()}</div>
+      <div class="aw-en">ZAKERLEE</div>
+      <div class="aw-tag">${t('lgTag')}</div>
+    </div>
+    <button type="button" class="aw-sq" onclick="sfx('tap');openAuth('log')">
+      <span class="aw-shine"></span>
+      <span class="aw-key">🔑</span>
+      <span class="aw-t">${ar ? 'تسجيل الدخول' : 'Sign in'}</span>
+      <span class="aw-s">${ar ? 'دخول · حساب جديد · استرجاع كلمة المرور' : 'Sign in · New account · Reset password'}</span>
+      <span class="aw-go">${ar ? 'ابدأ الآن ←' : 'Start now →'}</span>
+    </button>
+    <div class="aw-feats">${feats.map(([i, x]) => `<div><i>${i}</i><span>${x}</span></div>`).join('')}</div>
+    <button type="button" class="aw-guest" onclick="finishOnb()">${t('onbGuest')}</button>
+    <div class="aw-foot">
+      <a href="https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(ar ? 'مرحباً، عندي سؤال عن ذاكرلي' : 'Hi, I have a question about Zakerlee')}" target="_blank" rel="noopener">💬 ${ar ? 'الدعم' : 'Support'}</a>
+      <span>·</span><a href="privacy.html">${ar ? 'الخصوصية' : 'Privacy'}</a>
+      <span>·</span><a href="terms.html">${ar ? 'الشروط' : 'Terms'}</a>
+    </div>
+  </div>`;
+}
 /* رابط المسوّق: zakerlee.com/?ref=الكود – يُحفظ 60 يوماً ويُرسل عند التسجيل */
 (function () { try { const r = new URLSearchParams(location.search).get('ref'); if (r && /^[a-z0-9]{3,15}$/i.test(r)) localStorage.setItem('zk_ref', JSON.stringify({ c: r.toLowerCase(), t: Date.now() })); } catch (e) {} })();
 function getRef() { try { const x = JSON.parse(localStorage.getItem('zk_ref') || 'null'); return x && Date.now() - x.t < 60 * 864e5 ? x.c : ''; } catch (e) { return ''; } }
@@ -1964,7 +2046,7 @@ function openAuth(mode) {
   ONB_MODE = mode || 'log';
   let o = $('#authOv');
   if (!o) {
-    o = document.createElement('div'); o.className = 'overlay auth-ov'; o.id = 'authOv';
+    o = document.createElement('div'); o.className = 'overlay auth-ov' + (isAppMode() ? ' sheet' : ''); o.id = 'authOv';
     o.onclick = e => { if (e.target === o) closeAuth(); };
     document.body.appendChild(o); document.addEventListener('keydown', authEsc);
   }

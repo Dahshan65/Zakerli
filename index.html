@@ -654,6 +654,17 @@ body.desk .h1{font-size:30px}
 .auth-ov.sheet .auth-tabs{margin-top:14px}
 .auth-ov.sheet .auth-x{top:14px}
 @keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+
+/* المربع على الهاتف من المتصفح: لا يغطي البنر وحجم أصغر */
+@media(max-width:959px){
+  #app.wide .lg-grid{margin-top:14px}
+  .lg-auth-card{padding:16px 16px 14px;gap:10px}
+  .lg-auth-sq{max-width:250px;border-radius:24px;padding:14px;gap:6px}
+  .lg-auth-sq .sq-ic{font-size:50px}
+  .lg-auth-sq .sq-t{font-size:23px}
+  .lg-auth-sq .sq-s{font-size:11.5px;white-space:nowrap}
+  .lg-auth-sq .sq-go{font-size:14px;padding:7px 18px;margin-top:4px}
+}
 </style>
 </head>
 <body>

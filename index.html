@@ -737,6 +737,24 @@ body.desk #app{padding-bottom:60px}
 .study-demo-button:focus-visible,.study-signin:focus-visible{outline:3px solid #3877ce;outline-offset:3px}
 .study-preview .study-preview-note{margin:7px 0 0;text-align:center;font-size:12px}
 .study-signin{padding:8px;border:0;background:none;color:var(--p);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+
+@media (max-width:600px) {
+  body.v-home #app{width:100%;padding-inline:clamp(10px,3vw,16px);overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .home-top{flex-wrap:wrap;gap:8px}
+  .home-tools{max-width:100%;min-width:0;flex-wrap:wrap;gap:5px}
+  .home-tools .chip,.home-tools .lang-btn{max-width:100%;padding:5px 8px;font-size:12px;white-space:normal;overflow-wrap:anywhere}
+  body.v-home .hero-s{padding-inline:12px}
+  body.v-home .hs-row{gap:8px}
+  body.v-home .hs-lbl{flex-wrap:wrap;gap:4px 10px}
+  body.v-home .plan-row .trial{overflow-wrap:anywhere}
+  body.v-home .buy-mini{min-width:68px;max-width:34%;padding-inline:6px}
+  .home-actions .grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .home-actions .big-action{min-width:0;gap:8px;padding:12px}
+  .home-actions .big-action>div:not(.ic){min-width:0;overflow-wrap:anywhere}
+  .home-actions .grid2 .big-action.vert{min-height:112px}
+  .nav button:not(.fab){flex:1;min-width:0;padding-inline:3px;text-align:center;overflow-wrap:anywhere}
+  .nav .fab{flex:none}
+}
 </style>
 </head>
 <body>
@@ -2294,9 +2312,9 @@ function home() {
   const greet = hr < 12 ? t('gm') : hr < 18 ? t('ga') : t('ge');
   const recent = S.sets.slice().sort((a, b) => (b.last || b.created) - (a.last || a.created)).slice(0, 3);
   $('#app').innerHTML = `
-  <div class="top">
+  <div class="top home-top">
     <div class="logo"><i class="app-ic">${iconImg()}</i>${appName()}</div>
-    <div class="row">${langBtn()}<button class="chip chip-buy" onclick="sfx('tap');go('activate')">💳 ${t('n_plans')}</button><span class="chip">🔥 ${streakAlive()}</span><span class="chip">💎 ${S.xp}</span></div>
+    <div class="row home-tools">${langBtn()}<button class="chip chip-buy" onclick="sfx('tap');go('activate')">💳 ${t('n_plans')}</button><span class="chip">🔥 ${streakAlive()}</span><span class="chip">💎 ${S.xp}</span></div>
   </div>
   <div class="hero hero-s">
     <div class="hs-row">

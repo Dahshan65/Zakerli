@@ -202,6 +202,9 @@ body.dark .badge-t{color:#9DB8FF;background:rgba(125,160,255,.12)}
 /* التحميل والتنبيهات */
 .overlay{position:fixed;inset:0;background:rgba(11,31,58,.72);backdrop-filter:blur(5px);z-index:50;display:flex;align-items:center;justify-content:center;padding:24px}
 .loader-box{background:var(--card);border-radius:20px;padding:28px 22px;text-align:center;max-width:360px;width:100%;border-top:4px solid var(--gold)}
+#loader{padding:clamp(12px,4vw,24px);overflow:hidden;backdrop-filter:none}
+#loader>.loader-box{min-width:0;max-height:100%;overflow-y:auto;overflow-wrap:anywhere}
+#loader .lesson-wait{font-size:15px;font-weight:700}
 .brain{font-size:56px;animation:bob 1.4s infinite ease-in-out}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .dots span{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--p);margin:0 3px;animation:dot 1s infinite}
@@ -824,7 +827,8 @@ const TR = {
     waMsg2: 'مرحباً، أريد تفعيل تطبيق {0}\nاسم المستخدم: {1}\nالاسم: {2}', logout: '🚪 خروج', logoutQ: 'تسجيل الخروج من هذا الجهاز؟', loggedOut: '👋 تم تسجيل الخروج', logoutT: 'تسجيل الخروج', logoutS: 'خروج', devicesL: '📱 الأجهزة التي دخلت منها: {0}', loggedAs: 'مسجّل باسم', featDevices: 'نفس الحساب على الهاتف واللابتوب والتابلت',
     autoL: '🤖 تلقائي', autoHint: 'سيحدد التطبيق العدد حسب حجم المادة: ≈ {0} سؤالاً و{1} بطاقة', pagesN: '{0} صفحة',
     ldUp: ['أرفع الملف إلى الخادم... 📤', 'أجهّز صفحات الملف...', 'لحظات ونبدأ القراءة ✨'],
-    ldBig: ['أقرأ المادة كلها بتركيز...', 'أكتب الشرح التفصيلي للدرس...', 'أصنع بنك الأسئلة مع الشرح...', 'أجهّز البطاقات والمصطلحات...', 'أرسم الخريطة الذهنية...', 'أكتب الأسئلة الكتابية...', 'أراجع الدقة العلمية...', 'لحظات وتكون جاهزة ✨ (قد يستغرق دقيقة)'],
+    ldBig: ['أقرأ المادة كلها بتركيز...', 'أكتب الشرح التفصيلي للدرس...', 'أصنع بنك الأسئلة مع الشرح...', 'أجهّز البطاقات والمصطلحات...', 'أرسم الخريطة الذهنية...', 'أكتب الأسئلة الكتابية...', 'أراجع الدقة العلمية...', 'أرتّب الدرس للمراجعة... ✨'],
+    lessonWait: '⏳ قد يستغرق تحضير درسك نحو دقيقتين.',
     lessonT: 'الشرح التفصيلي', lessonSub: 'الدرس كاملاً بالأمثلة والتعليل', mmT: 'الخريطة الذهنية', mmSub: 'الدرس في صورة واحدة', wrT: 'أسئلة كتابية', wrSub: 'مع تصحيح ذكي',
     example: '💡 مثال', mistakes: '⚠️ أخطاء شائعة يقع فيها الطلاب', tipsT: '🎯 نصائح للامتحان', gloss: '📚 المصطلحات', noExtra: 'هذا الدرس لا يحتوي على هذا القسم بعد.', genExtra: '🪄 ولّد الشرح والخريطة والأسئلة الكتابية',
     wrTip: '✍️ اكتب إجابتك كما تكتبها في الامتحان، ثم اضغط «صحّح إجابتي» ليصحّحها الذكاء الاصطناعي ويعطيك علامة من 10.', yourAnswer: 'اكتب إجابتك هنا...', grade: '✅ صحّح إجابتي', model: '👁️ الإجابة النموذجية', score: 'علامتك: {0} / 10', good: '👍 ما أحسنت فيه', missing: '📌 ما ينقص إجابتك', needAns: 'اكتب إجابتك أولاً ✍️', points: 'عناصر الإجابة',
@@ -923,7 +927,8 @@ const TR = {
     waMsg2: 'Hello, I want to activate {0}\nUsername: {1}\nName: {2}', logout: '🚪 Log out', logoutQ: 'Log out from this device?', loggedOut: '👋 Logged out', logoutT: 'Log out', logoutS: 'Logout', devicesL: '📱 Devices signed in: {0}', loggedAs: 'Logged in as', featDevices: 'One account on phone, laptop and tablet',
     autoL: '🤖 Auto', autoHint: 'The app picks the amount based on your material: ≈ {0} questions & {1} cards', pagesN: '{0} pages',
     ldUp: ['Uploading your file... 📤', 'Preparing the pages...', 'Almost ready to read ✨'],
-    ldBig: ['Reading all your material...', 'Writing the full lesson explanation...', 'Building the question bank...', 'Preparing flashcards & glossary...', 'Drawing the mind map...', 'Writing written questions...', 'Double-checking accuracy...', 'Almost ready ✨ (may take a minute)'],
+    ldBig: ['Reading all your material...', 'Writing the full lesson explanation...', 'Building the question bank...', 'Preparing flashcards & glossary...', 'Drawing the mind map...', 'Writing written questions...', 'Double-checking accuracy...', 'Organizing your lesson for review... ✨'],
+    lessonWait: '⏳ Preparing your lesson may take about two minutes.',
     lessonT: 'Full explanation', lessonSub: 'The whole lesson with examples', mmT: 'Mind map', mmSub: 'The lesson at a glance', wrT: 'Written questions', wrSub: 'with AI grading',
     example: '💡 Example', mistakes: '⚠️ Common student mistakes', tipsT: '🎯 Exam tips', gloss: '📚 Glossary', noExtra: "This lesson doesn't have this section yet.", genExtra: '🪄 Generate explanation, mind map & written questions',
     wrTip: '✍️ Write your answer as you would in the exam, then tap "Grade my answer" to get an AI score out of 10.', yourAnswer: 'Write your answer here...', grade: '✅ Grade my answer', model: '👁️ Model answer', score: 'Your score: {0} / 10', good: '👍 What you did well', missing: '📌 What is missing', needAns: 'Write your answer first ✍️', points: 'Marking points',
@@ -1328,16 +1333,50 @@ function confetti() {
   })();
 }
 let WAKE = null;
-function loading(on, msgs) {
-  const old = $('#loader'); if (old) { clearInterval(old._t); old.remove(); }
+function loading(on, msgs, { lesson = false } = {}) {
+  const old = $('#loader'); if (old) old.dispose();
   if (!on) { try { WAKE && WAKE.release(); } catch (e) {} WAKE = null; return; }
   try { if (!WAKE && navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { WAKE = w; }).catch(() => {}); } catch (e) {}   // تبقى الشاشة مضاءة أثناء التحضير
   const d = document.createElement('div'); d.className = 'overlay'; d.id = 'loader';
   msgs = msgs || t('ld');
   const tips = t('tips');
-  d.innerHTML = `<div class="loader-box"><div class="brain">🧠</div><div class="h2 mt" id="ldMsg">${msgs[0]}</div><div class="dots mt"><span></span><span></span><span></span></div><div class="muted small mt">${t('keepOpen')}</div><div class="tip mt">${tips[Math.floor(Math.random() * tips.length)]}</div></div>`;
+  d.innerHTML = `<div class="loader-box">
+    <div class="brain">🧠</div>
+    <div class="h2 mt" id="ldMsg">${msgs[0]}</div>
+    <div class="dots mt"><span></span><span></span><span></span></div>
+    ${lesson ? `<div class="lesson-wait mt" role="status">${t('lessonWait')}</div>` : ''}
+    <div class="muted small mt">${t('keepOpen')}</div>
+    <div class="tip mt">${tips[Math.floor(Math.random() * tips.length)]}</div>
+  </div>`;
   document.body.appendChild(d);
-  let i = 0; d._t = setInterval(() => { i = (i + 1) % msgs.length; const m = $('#ldMsg'); if (m) m.textContent = msgs[i]; }, 2200);
+  // In-app browsers can move the visible viewport independently of the page.
+  const viewport = window.visualViewport;
+  function fitViewport() {
+    Object.assign(d.style, {
+      inset: 'auto',
+      left: viewport.offsetLeft + 'px',
+      top: viewport.offsetTop + 'px',
+      width: viewport.width + 'px',
+      height: viewport.height + 'px'
+    });
+  }
+  if (viewport) {
+    fitViewport();
+    viewport.addEventListener('resize', fitViewport);
+    viewport.addEventListener('scroll', fitViewport);
+  }
+  const message = d.querySelector('#ldMsg');
+  let i = 0;
+  const timer = setInterval(() => {
+    i = (i + 1) % msgs.length;
+    message.textContent = msgs[i];
+  }, 2200);
+  d.dispose = () => {
+    clearInterval(timer);
+    viewport?.removeEventListener('resize', fitViewport);
+    viewport?.removeEventListener('scroll', fitViewport);
+    d.remove();
+  };
 }
 function md(x) { return esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^[-•]\s?/gm, '• ').replace(/^#+\s?(.*)$/gm, '<b>$1</b>'); }
 const subjIcon = s => {
@@ -2629,13 +2668,13 @@ async function generate() {
   let tk;
   try { tk = await getTicket('gen', lessonCost()); } catch (e) { return toast(aiError(e)); }
   if (CR.src === 'pdf' && !CR.doc) {
-    loading(true, t('ldUp'));
+    loading(true, t('ldUp'), { lesson: true });
     try { media.push({ file_data: { mime_type: 'application/pdf', file_uri: await uploadPdf(CR.pdf) } }); }
     catch (e) { loading(false); sfx('no'); refund(tk); return toast(aiError(e)); }
   }
   const src = CR.src, topic = CR.topic.trim(), n = qCount(), batches = splitN(n, 20);
   const call = (text, tok) => ai([{ role: 'user', parts: [...media, { text }] }], true, tok).then(parseJSON);
-  loading(true, t('ldBig'));
+  loading(true, t('ldBig'), { lesson: true });
   try {
     const jobs = [() => call(contentPrompt(cardsFor(n), src, topic), 32000), ...batches.map((b, i) => () => call(questionPrompt(b, i + 1, batches.length, src, topic), 24000))];
     const res = await pool(jobs, 3);
@@ -2659,7 +2698,7 @@ async function genExtras(id) {
   const s = getSet(id); if (!s) return;
   let tk; try { tk = await getTicket('gen'); } catch (e) { return toast(aiError(e)); }
   const mat = s.src && !s.src.startsWith('Topic: ') ? 'المادة:\n' + s.src : s.src ? s.src : 'ملخص الدرس:\n' + s.summary.join('\n') + '\nأسئلة الدرس:\n' + s.qs.map(q => '- ' + q.q + ' ← ' + q.o[q.a]).join('\n');
-  loading(true, t('ldBig'));
+  loading(true, t('ldBig'), { lesson: true });
   try {
     const d = parseJSON(await ai([{ role: 'user', parts: [{ text: mat }, { text: contentPrompt(cardsFor(s.qs.length), 'text', '') }] }], true, 32000));
     const ex = normExtra(d), base = normalize(d);

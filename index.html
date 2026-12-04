@@ -238,6 +238,8 @@ body.dark .badge-t{color:#9DB8FF;background:rgba(125,160,255,.12)}
 .empty .e{font-size:50px}
 .visits{text-align:center;margin:16px auto 4px;font-size:13px;font-weight:700;color:var(--m);min-height:18px}
 .onb-or{display:flex;align-items:center;gap:10px;color:var(--m);font-size:13px;font-weight:700;margin:2px 0}.onb-or:before,.onb-or:after{content:'';flex:1;height:1px;background:var(--b)}
+.lg-card .study-demo-button.lg-free-cta{margin-top:14px;background:linear-gradient(135deg,#c62828,#e53935);box-shadow:0 8px 20px rgba(198,40,40,.3)}
+.lg-card .lg-free-cta+.study-preview-note{font-size:13px;text-align:center;color:var(--m);margin:6px 0 0}
 .onb-guest{background:none;border:0;color:var(--m);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;padding:6px;cursor:pointer}
 .free-badge{width:86px;height:86px;border-radius:50%;background:#bb192c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-weight:800;font-size:12px;box-shadow:0 6px 18px rgba(187,25,44,.35);animation:fbp 2s infinite;flex:0 0 86px;text-align:center}
 .free-badge b{font-size:28px;line-height:1}
@@ -785,8 +787,21 @@ const CONFIG = {
   WHATSAPP: '962779221235',
   INSTAGRAM: 'https://instagram.com/zakerle',
   SITE: 'https://dahshansoft.com',
-  PUBLIC_URL: 'https://zakerlee.com/'
+  PUBLIC_URL: 'https://zakerlee.com/',
+  META_PIXEL: ''   // ضع هنا رقم Meta Pixel (أرقام فقط) ليعرف إعلان إنستجرام من سجّل ومن دفع
 };
+/* ===== تتبّع الإعلانات (Meta Pixel) – لا يعمل شيء إذا كان META_PIXEL فارغاً ===== */
+function track(ev, params) {
+  try {
+    if (!/^\d{6,20}$/.test(CONFIG.META_PIXEL || '')) return;
+    if (!window.fbq) {
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', CONFIG.META_PIXEL);
+    }
+    const std = ['PageView', 'Lead', 'CompleteRegistration', 'StartTrial', 'InitiateCheckout', 'Purchase', 'ViewContent'];
+    std.includes(ev) ? fbq('track', ev, params || {}) : fbq('trackCustom', ev, params || {});
+  } catch (e) {}
+}
 
 /* ================= الترجمة / Translations ================= */
 const TR = {
@@ -1459,7 +1474,7 @@ async function getTicket(kind, cost) {
   if (!S.auth || !S.auth.token) { ACC_NEXT = [VIEW, VARG]; go('account'); throw new Error('STOP'); }
   try {
     const r = await callApi({ action: 'use', token: S.auth.token, kind, cost: cost || 1, device: S.deviceId, fp: devFp() });
-    S.auth.me = r.me; save(); CUR_TICKET = r.ticket; return r.ticket;
+    S.auth.me = r.me; save(); CUR_TICKET = r.ticket; track(r.me && r.me.active ? 'LessonCreated' : 'StartTrial', { kind }); return r.ticket;
   } catch (e) {
     if (e.message === 'auth') { S.auth = null; save(); ACC_NEXT = [VIEW, VARG]; go('account'); throw new Error('STOP'); }
     if (['trial_over', 'trial_device', 'trial_expired', 'chat_over', 'plan_over', 'plan_chat_over', 'daily_over', 'chat_daily'].includes(e.message)) {
@@ -1513,7 +1528,7 @@ async function doAccount() {
     if (!S.user) { S.user = { name: (r.me && r.me.name) || u, stage: ONB.stage }; if (!S.sets.length) S.sets.push(LANG === 'ar' ? demoAr() : demoEn()); }
     save(); sfx('win');
     toast(reg ? t('regOk') : t('logOk'));
-    if (reg) { confetti(); setTimeout(welcomeTrial, 700); }
+    if (reg) { track('CompleteRegistration'); confetti(); setTimeout(welcomeTrial, 700); }
     const nx = ACC_NEXT; ACC_NEXT = null;
     if (nx && nx[0] && !['account', 'activate', 'onb'].includes(nx[0])) go(nx[0], nx[1]); else go('home');
   } catch (e) {
@@ -1670,6 +1685,7 @@ async function verifyPayPal(btn, plan, orderID) {
         ? ppText('تم الدفع وتفعيل الباقة. رقم العملية: ', 'Payment complete. Package activated. Payment ID: ')
         : ppText('تم تسجيل الدفع. الباقة بانتظار التفعيل. رقم العملية: ', 'Payment recorded. Activation pending. Payment ID: ')) + result.paymentId;
       btn.hidden = true;
+      track('Purchase', { value: 1, currency: 'USD', content_name: plan });
       if (active && S.auth?.token === token) await refreshMe(false);
       return;
     }
@@ -1705,6 +1721,7 @@ function dodoReturn() {
   if (p !== 'dodo') return;
   try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
   toast(ppText('✅ تم الدفع! جارٍ تفعيل باقتك…', '✅ Payment received! Activating your plan…'));
+  track('Purchase', { value: 1, currency: 'USD' });
   if (!S.auth || !S.auth.token) return;
   const upd = msg => refreshMe(msg).then(() => { if (VIEW === 'activate') activateView(); }).catch(() => {});
   setTimeout(() => upd(true), 4000);
@@ -1753,6 +1770,7 @@ async function startPaypal(btn,plan) {
 }
 
 function payInfoView() {
+  track('InitiateCheckout', { content_name: SEL_PLAN || '' });
   if (!paymentRegion) {
     $('#app').innerHTML = `<div class="top"><button class="icon-btn" onclick="go(S.user ? 'activate' : 'onb')">${back()}</button><div class="h2">💳 ${t('piTitle')}</div>${langBtn()}</div>${paymentUnavailable()}`;
     return;
@@ -2047,6 +2065,8 @@ function onboarding() {
     <div class="lg-grid">
       <div class="lg-card lg-auth-card" id="lgLogin">
         ${studyPreview()}
+        <button type="button" class="study-demo-button lg-free-cta" onclick="openGiftRegistration()">🎁 ${LANG === 'ar' ? 'ابدأ مجاناً بكتابك – 3 دروس هدية' : 'Start free with your book – 3 lessons'}</button>
+        <p class="study-preview-note">${LANG === 'ar' ? 'بدون دفع وبدون بطاقة · التسجيل 10 ثوانٍ' : 'No payment, no card · 10-second signup'}</p>
         <button type="button" class="study-signin" onclick="sfx('tap');openAuth('log')">
           ${LANG === 'ar' ? 'تسجيل الدخول' : 'Sign in'}
         </button>
@@ -2291,7 +2311,7 @@ async function doOnb(mode) {
     save(); sfx('win');
     toast(reg ? t('regOk') : t('logOk'));
     if (PI_NEXT) { PI_NEXT = false; if (reg) confetti(); go('payInfo'); setTimeout(() => { const s2 = document.querySelectorAll('.pi-step')[1]; s2 && s2.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 400); return; }   // نكمل خطوات الدفع
-    if (reg) { confetti(); setTimeout(welcomeTrial, 700); }
+    if (reg) { track('CompleteRegistration'); confetti(); setTimeout(welcomeTrial, 700); }
     if (PENDING_CH) { const c = PENDING_CH; PENDING_CH = null; openChallenge(c); } else go('home');
   } catch (e) {
     sfx('no'); btns.forEach(b => b.disabled = false);
@@ -2985,6 +3005,7 @@ function scienceDemoQuestions() {
   ]).map(([question, options, correct, explanation]) => Qm('mcq', question, options, correct, explanation));
 }
 function startScienceDemo() {
+  track('ViewContent', { content_name: 'science_demo' });
   $('#app').className = 'fade';
   startQuiz('scienceDemo');
   window.scrollTo(0, 0);
@@ -3281,7 +3302,7 @@ async function boot() {
     if (!S.user) S.user = { name: (remembered.me && remembered.me.name) || remembered.u, stage: '' };
   }
   save();
-  applyLang(); applyTheme(); countVisit(); loadPaymentOptions(); dodoReturn();
+  applyLang(); applyTheme(); countVisit(); loadPaymentOptions(); dodoReturn(); track('PageView');
   const m = location.hash.match(/#c=([\w-]+)/);
   if (m) {
     try { PENDING_CH = await unpack(m[1]); } catch (e) { toast(t('chBad')); }

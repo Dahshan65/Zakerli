@@ -737,6 +737,12 @@ body.desk #app{padding-bottom:60px}
 .study-demo-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:10px 12px;border:0;border-radius:14px;background:#153c78;color:#fff;font:inherit;font-weight:800;text-align:center;cursor:pointer}
 .study-demo-button:hover{background:#102f60}
 .study-demo-button:focus-visible,.study-signin:focus-visible{outline:3px solid #3877ce;outline-offset:3px}
+.study-benefits{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.study-benefit{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:10px;border-radius:12px;border:1px solid #d4e2f4;background:#fff;line-height:1.5}
+.study-benefit .sb-ic{font-size:24px;line-height:1.2}
+.study-benefit strong{display:block;font-size:13.5px;color:#153c78}
+.study-benefit small{display:block;font-size:12px;color:#4a6180;margin-top:2px}
+@media (max-width:340px){.study-benefits{grid-template-columns:1fr}}
 .study-preview .study-preview-note{margin:7px 0 0;text-align:center;font-size:12px}
 .study-signin{padding:8px;border:0;background:none;color:var(--p);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
 
@@ -2016,25 +2022,27 @@ const LANDING_BANNER = 'data:image/webp;base64,UklGRmITAQBXRUJQVlA4IFYTAQBw1QOdA
 function openGiftRegistration() { sfx('tap'); openAuth('reg'); }
 function studyPreview() {
   const ar = LANG === 'ar';
+  const items = ar ? [
+    ['📸', 'صوّر الدرس أو ارفع ملف PDF', 'من كتابك أو دفترك أو ملخص المعلم'],
+    ['📖', 'شرح مبسّط وملخص', 'يفهّمك الدرس بخطوات سهلة'],
+    ['🧠', 'بطاقات حفظ وخريطة ذهنية', 'تحفظ أسرع وتتذكر أطول'],
+    ['✅', 'اختبارات بنمط الامتحان', 'مع تصحيح فوري وشرح لكل خطأ'],
+    ['🤖', 'معلّم ذكي 24 ساعة', 'اسأله عن أي شيء ما فهمته'],
+    ['🔥', 'نقاط وتحديات مع أصدقائك', 'تذاكر يوميًا بدون ملل']
+  ] : [
+    ['📸', 'Snap a page or upload a PDF', 'Textbook, notebook or teacher notes'],
+    ['📖', 'Simple explanation & summary', 'Understand the lesson step by step'],
+    ['🧠', 'Flashcards & mind map', 'Memorize faster, remember longer'],
+    ['✅', 'Exam-style quizzes', 'Instant grading with an explanation for every mistake'],
+    ['🤖', 'AI tutor 24/7', 'Ask about anything you did not get'],
+    ['🔥', 'Points & challenges with friends', 'Study daily without getting bored']
+  ];
   return `<section class="study-preview" aria-labelledby="study-preview-title">
-    <h1 id="study-preview-title">${ar ? 'عندك امتحان؟ حوّل صفحة من كتابك إلى اختبار.' : 'Exam coming up? Turn a textbook page into a quiz.'}</h1>
-    <p>${ar ? 'شوف مثالًا جاهزًا وجاوب مع شرح فوري.' : 'Try a sample and get an explanation after each answer.'}</p>
-    <div class="study-preview-flow">
-      <div class="study-preview-step">
-        <strong>${ar ? 'من صفحة الدرس' : 'From the lesson'}</strong>
-        ${ar ? 'المعدن يوصل الحرارة أسرع من الخشب.' : 'Metal conducts heat faster than wood.'}
-      </div>
-      <span class="study-preview-arrow" aria-hidden="true">${ar ? '←' : '→'}</span>
-      <div class="study-preview-step">
-        <strong>${ar ? 'إلى سؤال' : 'To a quiz question'}</strong>
-        ${ar ? 'ليش الملعقة المعدنية بتحسّها أبرد؟' : 'Why does the metal spoon feel colder?'}
-      </div>
+    <h1 id="study-preview-title">${ar ? 'صوّر درسك… وذاكرلي يجهّزه لك للامتحان' : 'Snap your lesson… Zakerlee gets you exam-ready'}</h1>
+    <p>${ar ? 'كل ما تحتاجه لتذاكر أي درس، في مكان واحد:' : 'Everything you need to study any lesson, in one place:'}</p>
+    <div class="study-benefits">
+      ${items.map(([ic, h, d]) => `<div class="study-benefit"><span class="sb-ic" aria-hidden="true">${ic}</span><div><strong>${h}</strong><small>${d}</small></div></div>`).join('')}
     </div>
-    <button type="button" class="study-demo-button" onclick="startScienceDemo()">
-      ${ar ? 'جرّب اختبارًا من صفحة كتاب' : 'Try a quiz from a textbook page'}
-      <span aria-hidden="true">${ar ? '←' : '→'}</span>
-    </button>
-    <p class="study-preview-note">${ar ? '٣ أسئلة · بدون حساب' : '3 questions · No account needed'}</p>
   </section>`;
 }
 function onboarding() {

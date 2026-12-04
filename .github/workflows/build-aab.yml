@@ -4,6 +4,9 @@ name: Build Zakerli AAB
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -45,7 +48,8 @@ jobs:
           {
             "appId": "com.dahshan.zakerli",
             "appName": "Zakerli",
-            "webDir": "www"
+            "webDir": "www",
+            "android": { "appendUserAgent": "ZakerliPlay" }
           }
           EOF
 
@@ -54,6 +58,12 @@ jobs:
           npx cap add android
           npx cap sync android
           chmod +x android/gradlew
+
+      - name: Set version
+        run: |
+          VC=$((100 + ${{ github.run_number }}))
+          sed -i -E "s/versionCode [0-9]+/versionCode $VC/; s/versionName \"[^\"]*\"/versionName \"1.$VC\"/" android/app/build.gradle
+          grep -E "versionCode|versionName" android/app/build.gradle
 
       - name: Build Android App Bundle
         working-directory: android
@@ -93,3 +103,10 @@ jobs:
         if: always()
         run: |
           rm -f "$RUNNER_TEMP/zakerli-upload.jks"
+
+      - name: Publish AAB as release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: play-aab-${{ github.run_number }}
+          name: Zakerli Google Play AAB ${{ github.run_number }}
+          files: release/Zakerli.aab

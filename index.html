@@ -742,7 +742,7 @@ body.desk #app{padding-bottom:60px}
 .study-demo-button:hover{background:#102f60}
 .study-demo-button:focus-visible,.study-signin:focus-visible{outline:3px solid #3877ce;outline-offset:3px}
 .study-preview .sp-ways{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.study-preview .sp-ways span{white-space:nowrap;font-size:13px;font-weight:700;color:#1e4f9c;background:#e3edfb;border-radius:99px;padding:4px 10px}
-.study-preview .sp-tag{margin:12px 0 0;text-align:center;font-weight:800;font-size:15px;color:#153c78}
+.study-preview .sp-tag{margin:10px 0 0;text-align:center;font-weight:800;font-size:15px;color:#153c78}
 /* ترتيب الصفحة الأولى: كل شيء في المنتصف، والعلامات في سطر واحد */
 .study-preview h1{text-align:center;text-wrap:balance}
 .study-preview .sp-tag,.lg-card .lg-free-cta+.study-preview-note{text-wrap:balance}
@@ -757,9 +757,9 @@ body.desk #app{padding-bottom:60px}
 .lg-get{flex-wrap:nowrap;gap:6px;font-size:13px}
 .lg-get a,.lg-get button{padding:5px 11px;font-size:13px;white-space:nowrap}
 .study-benefits{display:grid;grid-template-columns:1fr;gap:7px;margin-top:12px}
-.study-benefit{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;border:1px solid #d4e2f4;background:#fff;line-height:1.5}
+.study-benefit{display:flex;gap:10px;align-items:center;padding:8px 12px!important;padding:10px;border-radius:12px;border:1px solid #d4e2f4;background:#fff;line-height:1.5}
 .study-benefit .sb-ic{font-size:24px;line-height:1.2}
-.study-benefit strong{display:block;font-size:15px;color:#153c78}
+.study-benefit strong{display:block;font-size:14.5px;color:#153c78}
 .study-benefit small{display:block;font-size:12px;color:#4a6180;margin-top:2px}
 @media (max-width:340px){.study-benefits{grid-template-columns:1fr}}
 .study-preview .study-preview-note{margin:7px 0 0;text-align:center;font-size:12px}
@@ -2101,13 +2101,11 @@ function studyPreview() {
   const items = ar ? [
     ['📚', 'شرح كامل وملخصات مركّزة'],
     ['🧠', 'بطاقات ذكية للحفظ والمراجعة'],
-    ['📝', 'أسئلة امتحانية مع تصحيح فوري'],
-    ['🤖', 'معلّم ذكي يجيب عن أسئلتك على مدار الساعة']
+    ['📝', 'أسئلة امتحانية ومعلّم ذكي يجيبك']
   ] : [
     ['📚', 'Full explanation & focused summaries'],
     ['🧠', 'Smart flashcards to memorize & review'],
-    ['📝', 'Exam-style questions with instant grading'],
-    ['🤖', 'An AI tutor that answers you around the clock']
+    ['📝', 'Exam questions + an AI tutor that answers instantly']
   ];
   return `<section class="study-preview" aria-labelledby="study-preview-title">
     <h1 id="study-preview-title">${ar ? 'أرسل درسك… واترك تنظيمه علينا!' : 'Send your lesson… we’ll organize it for you!'}</h1>

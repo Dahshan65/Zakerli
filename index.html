@@ -135,6 +135,9 @@ textarea{min-height:180px;resize:vertical;line-height:1.8}
 .drop{border:2px dashed #C7D0DE;border-radius:14px;padding:22px;text-align:center;cursor:pointer;background:var(--card);color:var(--t)}
 .drop:hover{border-color:var(--p)}
 .drop .e{font-size:34px}
+@keyframes crGlow{0%,100%{border-color:#C7D0DE;box-shadow:0 0 0 0 rgba(30,58,138,0)}50%{border-color:var(--p);box-shadow:0 0 0 4px rgba(30,58,138,.18)}}
+.cr-input.glow .drop,.cr-input.glow textarea,.cr-input.glow input[type=text]{border-style:solid;animation:crGlow 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.cr-input.glow .drop,.cr-input.glow textarea,.cr-input.glow input[type=text]{animation:none;border-color:var(--p)}}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .thumbs div{position:relative;width:74px;height:74px;border-radius:10px;overflow:hidden;border:1.5px solid var(--b)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
@@ -2505,7 +2508,7 @@ function create() {
   <div class="top"><button class="icon-btn" onclick="CR.lock=false;go('home')">${back()}</button><div class="h2">${CR.lock ? SRC_IC[CR.src] + ' ' + t('sb_' + CR.src) : t('newSet')}</div>${langBtn()}</div>
   ${trialChip()}
   ${CR.lock ? `<div class="muted small mt" style="text-align:center">${t('sbs_' + CR.src)}</div>` : `<div class="src-grid mt">${tb('image', SRC_IC.image)}${tb('pdf', SRC_IC.pdf)}${tb('text', SRC_IC.text)}${tb('topic', SRC_IC.topic)}</div>`}
-  <div class="mt">${input}</div>
+  <div class="mt cr-input ${crHasInput() ? '' : 'glow'}" id="crInput">${input}</div>
   <div class="card col mt">
     <div><div class="label">${t('setName')}</div><input type="text" id="crTitle" dir="auto" placeholder="${t('setNamePh')}" value="${esc(CR.title)}"></div>
     <div><div class="label">${t('numQ')}</div><div class="pills"><button class="pill ${CR.n === 'auto' ? 'on' : ''}" onclick="crSave();CR.n='auto';CR.manual=false;go('create')">${t('autoL')}</button>${[20, 30, 60].map(n => `<button class="pill ${!CR.manual && CR.n === n ? 'on' : ''}" onclick="crSave();CR.n=${n};CR.manual=false;go('create')">${n}</button>`).join('')}<button class="pill ${CR.manual ? 'on' : ''}" onclick="crSave();CR.manual=true;CR.n=CR.n==='auto'?25:CR.n;go('create');setTimeout(()=>{const i=$('#crN');i&&i.focus();i&&i.select()},50)">✏️ ${t('manualN')}</button></div>
@@ -2516,7 +2519,8 @@ function create() {
   <button class="btn btn-p mt2" onclick="generate()">${t('make')}</button>
   <a class="share-wa" href="https://wa.me/?text=${encodeURIComponent(t('shareMsg'))}" target="_blank" rel="noopener">${t('shareBtn')}</a>`;
   if (CR.src === 'image') renderThumbs();
-  if (CR.src === 'text') { const ta = $('#crText'); const up = () => { $('#cnt').textContent = t('chars', ta.value.length); CR.text = ta.value; autoHint(); }; ta.oninput = up; up(); }
+  if (CR.src === 'text') { const ta = $('#crText'); const up = () => { $('#cnt').textContent = t('chars', ta.value.length); CR.text = ta.value; autoHint(); crGlow(); }; ta.oninput = up; up(); }
+  { const tp = $('#crTopic'); if (tp) tp.addEventListener('input', () => { CR.topic = tp.value; crGlow(); }); }
   autoHint();
 }
 function crSave() {
@@ -2526,8 +2530,11 @@ function crSave() {
   if (g('#crTitle') !== null) CR.title = g('#crTitle');
   if (g('#crN') !== null) CR.n = clamp(parseInt(g('#crN')) || 25, 5, 100);
 }
+/* وميض إطار مكان الإدخال حتى يضيف الطالب صورة أو ملفاً أو نصاً */
+function crHasInput() { return CR.src === 'image' ? CR.images.length > 0 : CR.src === 'pdf' ? !!(CR.pdf || CR.doc) : CR.src === 'text' ? !!CR.text.trim() : !!(CR.topic || '').trim(); }
+function crGlow() { const w = $('#crInput'); if (w) w.classList.toggle('glow', !crHasInput()); }
 function renderThumbs() {
-  const el = $('#thumbs'); if (!el) return;
+  const el = $('#thumbs'); if (!el) return; setTimeout(crGlow, 0);
   el.innerHTML = CR.images.map((im, i) => `<div><img src="data:image/jpeg;base64,${im}"><button onclick="CR.images.splice(${i},1);renderThumbs()">✕</button></div>`).join('');
 }
 function shrinkImage(file) {

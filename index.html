@@ -740,6 +740,19 @@ body.desk #app{padding-bottom:60px}
 .study-demo-button:focus-visible,.study-signin:focus-visible{outline:3px solid #3877ce;outline-offset:3px}
 .study-preview .sp-ways{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.study-preview .sp-ways span{white-space:nowrap;font-size:13px;font-weight:700;color:#1e4f9c;background:#e3edfb;border-radius:99px;padding:4px 10px}
 .study-preview .sp-tag{margin:12px 0 0;text-align:center;font-weight:800;font-size:15px;color:#153c78}
+/* ترتيب الصفحة الأولى: كل شيء في المنتصف، والعلامات في سطر واحد */
+.study-preview h1{text-align:center;text-wrap:balance}
+.study-preview .sp-tag,.lg-card .lg-free-cta+.study-preview-note{text-wrap:balance}
+.study-preview .sp-ways{justify-content:center;flex-wrap:nowrap;gap:5px}
+.lg-card,.study-preview{min-width:0}
+.study-preview .sp-ways{min-width:0}
+.study-preview .sp-ways span{font-size:clamp(10px,2.9vw,13px);padding:4px 7px;flex:0 1 auto;min-width:0}
+.lg-card .study-demo-button.lg-free-cta{display:flex;justify-content:center;width:100%;margin-inline:auto}
+.lg-card .lg-free-cta+.study-preview-note{max-width:320px;margin-inline:auto}
+.lg-links{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:6px;color:var(--m);font-size:13px}
+.lg-links .study-signin,.lg-links .onb-guest{padding:6px 4px;font-size:13.5px}
+.lg-get{flex-wrap:nowrap;gap:6px;font-size:13px}
+.lg-get a,.lg-get button{padding:5px 11px;font-size:13px;white-space:nowrap}
 .study-benefits{display:grid;grid-template-columns:1fr;gap:7px;margin-top:12px}
 .study-benefit{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;border:1px solid #d4e2f4;background:#fff;line-height:1.5}
 .study-benefit .sb-ic{font-size:24px;line-height:1.2}
@@ -2132,10 +2145,7 @@ function onboarding() {
         ${studyPreview()}
         <button type="button" class="study-demo-button lg-free-cta" onclick="startGuest()">✨ ${LANG === 'ar' ? 'جهّز درسي الآن – مجاناً' : 'Prepare my lesson now – free'}</button>
         <p class="study-preview-note">${LANG === 'ar' ? 'اختر طريقة إدخال درسك، وشاهد النتيجة بنفسك خلال دقيقة · بدون تسجيل' : 'Pick how to add your lesson and see the result in a minute · No signup'}</p>
-        <button type="button" class="study-signin" onclick="sfx('tap');openAuth('log')">
-          ${LANG === 'ar' ? 'تسجيل الدخول' : 'Sign in'}
-        </button>
-        <button class="onb-guest" onclick="finishOnb()">${t('onbGuest')}</button>
+        <div class="lg-links"><button type="button" class="study-signin" onclick="sfx('tap');openAuth('log')">${LANG === 'ar' ? 'تسجيل الدخول' : 'Sign in'}</button><span aria-hidden="true">·</span><button class="onb-guest" onclick="finishOnb()">${LANG === 'ar' ? 'تصفّح بدون حساب' : 'Browse without account'}</button></div>
         ${inApp ? '' : `<div class="lg-get"><span>${t('lgGet')}</span><a href="https://github.com/Dahshan65/Zakerli/releases/latest/download/zakerli.apk" target="_blank" rel="noopener">🤖 ${t('lgAnd')}</a><button type="button" onclick="iosHelp()">🍎 ${t('lgIos')}</button></div>`}
       </div>
 

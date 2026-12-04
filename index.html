@@ -135,9 +135,11 @@ textarea{min-height:180px;resize:vertical;line-height:1.8}
 .drop{border:2px dashed #C7D0DE;border-radius:14px;padding:22px;text-align:center;cursor:pointer;background:var(--card);color:var(--t)}
 .drop:hover{border-color:var(--p)}
 .drop .e{font-size:34px}
+@keyframes goPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(30,58,138,.5)}50%{transform:scale(1.03);box-shadow:0 0 0 10px rgba(30,58,138,0)}}
+.btn.go-pulse{animation:goPulse 1.5s ease-in-out infinite}
 @keyframes crGlow{0%,100%{border-color:#C7D0DE;box-shadow:0 0 0 0 rgba(30,58,138,0)}50%{border-color:var(--p);box-shadow:0 0 0 4px rgba(30,58,138,.18)}}
 .cr-input.glow .drop,.cr-input.glow textarea,.cr-input.glow input[type=text]{border-style:solid;animation:crGlow 1.4s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.cr-input.glow .drop,.cr-input.glow textarea,.cr-input.glow input[type=text]{animation:none;border-color:var(--p)}}
+@media (prefers-reduced-motion:reduce){.btn.go-pulse{animation:none}.cr-input.glow .drop,.cr-input.glow textarea,.cr-input.glow input[type=text]{animation:none;border-color:var(--p)}}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .thumbs div{position:relative;width:74px;height:74px;border-radius:10px;overflow:hidden;border:1.5px solid var(--b)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
@@ -148,6 +150,9 @@ textarea{min-height:180px;resize:vertical;line-height:1.8}
 .src-btn .e{font-size:28px}.src-btn b{font-size:14.5px}.src-btn small{font-size:11.5px;color:var(--m);line-height:1.4}
 .src-btn.on{border-color:var(--p);background:linear-gradient(135deg,#1E3A8A,#2B4FB3);color:#fff;box-shadow:0 8px 20px rgba(30,58,138,.25)}
 .src-btn.on small{color:#DCE4F5}
+.src-grid.compact{grid-template-columns:repeat(4,1fr);gap:6px}
+.src-grid.compact .src-btn{min-height:0;flex-direction:row;gap:5px;padding:9px 4px;border-radius:12px;border-width:1.5px;box-shadow:none}
+.src-grid.compact .src-btn .e{font-size:18px}.src-grid.compact .src-btn b{font-size:13px;white-space:nowrap}.src-grid.compact .src-btn small{display:none}
 body.desk .src-grid{grid-template-columns:repeat(4,1fr)}
 .n-in{width:110px!important;text-align:center;font-weight:800;font-size:18px;margin-top:10px}
 .pill.quick{border-color:#F59E0B}.pill.quick.on{background:#F59E0B;border-color:#F59E0B;color:#fff}
@@ -1701,7 +1706,7 @@ function trialChip() {
   const m = meNow();
   if (!m) {
     const usedGuest = S.sets.some(x => x && x.guest) || !!localStorage.getItem('zk-gtk');
-    if (!usedGuest && VIEW === 'create') return `<div class="trial" style="cursor:default">🎁 ${LANG === 'ar' ? 'درسك الأول مجاني وبدون تسجيل – اختر طريقة إدخال الدرس' : 'Your first lesson is free, no signup – choose how to add it'}</div>`;
+    if (!usedGuest && VIEW === 'create') return `<div class="trial" style="cursor:default">🎁 ${LANG === 'ar' ? 'درسك الأول مجاني وبدون تسجيل' : 'Your first lesson is free – no signup'}</div>`;
     if (usedGuest) return `<div class="trial" onclick="ACC_TAB='reg';ACC_NEXT=null;go('account')">🎁 ${LANG === 'ar' ? 'سجّل مجاناً واحفظ درسك + درسين هدية' : 'Sign up free: save your lesson + 2 free lessons'} <b>${back() === '→' ? '←' : '→'}</b></div>`;
     return `<div class="trial" onclick="ACC_NEXT=null;go('account')">${t('trialNoAcc', CONFIG.FREE_USES)} <b>${back() === '→' ? '←' : '→'}</b></div>`;
   }
@@ -2494,7 +2499,7 @@ function libList() {
 const CR = { src: 'image', text: '', topic: '', title: '', images: [], pdf: null, n: 'auto', diff: 'med', lang: 'auto' };
 const SRC_IC = { image: '📸', pdf: '📄', text: '📝', topic: '🔎' };
 function create() {
-  const tb = (k, e) => `<button class="src-btn ${CR.src === k ? 'on' : ''}" onclick="crSave();CR.src='${k}';go('create')"><span class="e">${e}</span><b>${t('sb_' + k)}</b><small>${t('sbs_' + k)}</small></button>`;
+  const tb = (k, e) => `<button class="src-btn ${CR.src === k ? 'on' : ''}" onclick="crSave();CR.src='${k}';go('create')"><span class="e">${e}</span><b>${(LANG === 'ar' ? { image: 'صورة', pdf: 'ملف', text: 'نص', topic: 'موضوع' } : { image: 'Photo', pdf: 'File', text: 'Text', topic: 'Topic' })[k]}</b><small>${t('sbs_' + k)}</small></button>`;
   let input = '';
   if (CR.src === 'image') input = `
     <div class="grid2">
@@ -2508,7 +2513,7 @@ function create() {
   $('#app').innerHTML = `
   <div class="top"><button class="icon-btn" onclick="CR.lock=false;go('home')">${back()}</button><div class="h2">${CR.lock ? SRC_IC[CR.src] + ' ' + t('sb_' + CR.src) : t('newSet')}</div>${langBtn()}</div>
   ${trialChip()}
-  ${CR.lock ? `<div class="muted small mt" style="text-align:center">${t('sbs_' + CR.src)}</div>` : `<div class="src-grid mt">${tb('image', SRC_IC.image)}${tb('pdf', SRC_IC.pdf)}${tb('text', SRC_IC.text)}${tb('topic', SRC_IC.topic)}</div>`}
+  ${CR.lock ? `<div class="muted small mt" style="text-align:center">${t('sbs_' + CR.src)}</div>` : `<div class="src-grid compact mt" role="tablist">${tb('image', SRC_IC.image)}${tb('pdf', SRC_IC.pdf)}${tb('text', SRC_IC.text)}${tb('topic', SRC_IC.topic)}</div>`}
   <div class="mt cr-input ${crHasInput() ? '' : 'glow'}" id="crInput">${input}</div>
   <div class="card col mt">
     <div><div class="label">${t('setName')}</div><input type="text" id="crTitle" dir="auto" placeholder="${t('setNamePh')}" value="${esc(CR.title)}"></div>
@@ -2517,7 +2522,7 @@ function create() {
       ${CR.n === 'auto' ? `<div class="tip mt" id="autoHint"></div>` : ''}</div>
     <div><div class="label">${t('diffL')}</div><div class="pills diff-pills">${[['quick', t('d_quick')], ['easy', t('d_easy')], ['med', t('d_med')], ['hard', t('d_hard')]].map(([k, l]) => `<button class="pill ${k === 'quick' ? 'quick ' : ''}${CR.diff === k ? 'on' : ''}" onclick="crSave();CR.diff='${k}';go('create')">${l}${k === 'quick' ? `<small class="q-sub">${LANG === 'ar' ? 'قبل دخول الامتحان' : 'Right before the exam'}</small>` : ''}</button>`).join('')}</div>${CR.diff === 'quick' ? `<div class="tip mt">${t('quickTip')}</div>` : ''}</div>
   </div>
-  <button class="btn btn-p mt2" onclick="generate()">${t('make')}</button>
+  <button class="btn btn-p mt2 ${crHasInput() ? 'go-pulse' : ''}" id="crGo" onclick="generate()">${t('make')}</button>
   <a class="share-wa" href="https://wa.me/?text=${encodeURIComponent(t('shareMsg'))}" target="_blank" rel="noopener">${t('shareBtn')}</a>`;
   if (CR.src === 'image') renderThumbs();
   if (CR.src === 'text') { const ta = $('#crText'); const up = () => { $('#cnt').textContent = t('chars', ta.value.length); CR.text = ta.value; autoHint(); crGlow(); }; ta.oninput = up; up(); }
@@ -2533,7 +2538,7 @@ function crSave() {
 }
 /* وميض إطار مكان الإدخال حتى يضيف الطالب صورة أو ملفاً أو نصاً */
 function crHasInput() { return CR.src === 'image' ? CR.images.length > 0 : CR.src === 'pdf' ? !!(CR.pdf || CR.doc) : CR.src === 'text' ? !!CR.text.trim() : !!(CR.topic || '').trim(); }
-function crGlow() { const w = $('#crInput'); if (w) w.classList.toggle('glow', !crHasInput()); }
+function crGlow() { const has = crHasInput(), w = $('#crInput'), g = $('#crGo'); if (w) w.classList.toggle('glow', !has); if (g) g.classList.toggle('go-pulse', has); }
 function renderThumbs() {
   const el = $('#thumbs'); if (!el) return; setTimeout(crGlow, 0);
   el.innerHTML = CR.images.map((im, i) => `<div><img src="data:image/jpeg;base64,${im}"><button onclick="CR.images.splice(${i},1);renderThumbs()">✕</button></div>`).join('');

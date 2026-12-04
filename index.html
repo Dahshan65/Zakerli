@@ -242,6 +242,9 @@ body.dark .badge-t{color:#9DB8FF;background:rgba(125,160,255,.12)}
 .visits{text-align:center;margin:16px auto 4px;font-size:13px;font-weight:700;color:var(--m);min-height:18px}
 .onb-or{display:flex;align-items:center;gap:10px;color:var(--m);font-size:13px;font-weight:700;margin:2px 0}.onb-or:before,.onb-or:after{content:'';flex:1;height:1px;background:var(--b)}
 .lg-card .study-demo-button.lg-free-cta{margin-top:14px;background:linear-gradient(135deg,#c62828,#e53935);box-shadow:0 8px 20px rgba(198,40,40,.3)}
+@keyframes ctaPulse{0%,100%{transform:scale(1);box-shadow:0 8px 20px rgba(198,40,40,.3),0 0 0 0 rgba(229,57,53,.55)}50%{transform:scale(1.03);box-shadow:0 8px 20px rgba(198,40,40,.3),0 0 0 10px rgba(229,57,53,0)}}
+.lg-card .study-demo-button.lg-free-cta{animation:ctaPulse 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.lg-card .study-demo-button.lg-free-cta{animation:none}}
 .lg-card .lg-free-cta+.study-preview-note{font-size:13px;text-align:center;color:var(--m);margin:6px 0 0}
 .guest-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:12px 14px;border:0;border-radius:14px;background:linear-gradient(135deg,#c62828,#e53935);color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;text-align:start}
 .onb-guest{background:none;border:0;color:var(--m);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;padding:6px;cursor:pointer}

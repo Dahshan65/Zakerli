@@ -1484,7 +1484,7 @@ async function guestTicket() {
   /* إذا فشل التوليد (انقطاع إنترنت مثلاً) نعيد استخدام نفس التذكرة خلال صلاحيتها حتى لا يضيع درس الضيف */
   try { const g = JSON.parse(localStorage.getItem('zk-gtk') || 'null'); if (g && g.tk && +String(g.tk).split('|')[2] > Date.now() + 60000) { CUR_TICKET = g.tk; return g.tk; } } catch (e) {}
   try {
-    const r = await callApi({ action: 'guest_use', device: S.deviceId });
+    const r = await callApi({ action: 'guest_use', device: S.deviceId, fp: devFp() });
     CUR_TICKET = r.ticket; try { localStorage.setItem('zk-gtk', JSON.stringify({ tk: r.ticket })); } catch (e) {} track('StartTrial', { guest: 1 }); return r.ticket;
   } catch (e) {
     if (e.message === 'guest_used') guestGate('🎁 استخدمت درسك المجاني – سجّل مجاناً وخذ درسين هدية', '🎁 You used your free lesson – sign up free for 2 more');
@@ -1563,7 +1563,7 @@ async function doAccount() {
   if (reg && p !== $('#aP2').value) return toast(t('passMismatch'));
   const b = $('#aBtn'); b.disabled = true;
   try {
-    const r = await callApi(reg ? { action: 'register', u, p, name: S.user ? S.user.name : '', phone: $('#aPh').value.trim(), device: S.deviceId, ref: getRef() } : { action: 'login', u, p, device: S.deviceId });
+    const r = await callApi(reg ? { action: 'register', u, p, name: S.user ? S.user.name : '', phone: $('#aPh').value.trim(), device: S.deviceId, ref: getRef(), fp: devFp() } : { action: 'login', u, p, device: S.deviceId });
     const carry = guestCarry();
     S.auth = { u, token: r.token, me: r.me };
     await enterUser(u); guestMerge(carry);
@@ -2343,7 +2343,7 @@ async function doOnb(mode) {
   if (!reg) S.remember = $('#oRem') ? $('#oRem').checked : true; else S.remember = true;
   const btns = [$('#oLog'), $('#oReg')].filter(Boolean); btns.forEach(b => b.disabled = true);
   try {
-    const r = await callApi(reg ? { action: 'register', u, p, name: u, phone, device: S.deviceId, ref: getRef() } : { action: 'login', u, p, device: S.deviceId });
+    const r = await callApi(reg ? { action: 'register', u, p, name: u, phone, device: S.deviceId, ref: getRef(), fp: devFp() } : { action: 'login', u, p, device: S.deviceId });
     ONB_MODE = 'log'; closeAuth();
     const carry = guestCarry();
     S.auth = { u, token: r.token, me: r.me }; S.lastU = u;

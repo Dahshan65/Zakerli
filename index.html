@@ -739,6 +739,7 @@ body.desk #app{padding-bottom:60px}
 .study-demo-button:hover{background:#102f60}
 .study-demo-button:focus-visible,.study-signin:focus-visible{outline:3px solid #3877ce;outline-offset:3px}
 .study-preview .sp-ways{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.study-preview .sp-ways span{white-space:nowrap;font-size:13px;font-weight:700;color:#1e4f9c;background:#e3edfb;border-radius:99px;padding:4px 10px}
+.study-preview .sp-tag{margin:12px 0 0;text-align:center;font-weight:800;font-size:15px;color:#153c78}
 .study-benefits{display:grid;grid-template-columns:1fr;gap:7px;margin-top:12px}
 .study-benefit{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;border:1px solid #d4e2f4;background:#fff;line-height:1.5}
 .study-benefit .sb-ic{font-size:24px;line-height:1.2}
@@ -2082,22 +2083,23 @@ function openGiftRegistration() { sfx('tap'); openAuth('reg'); }
 function studyPreview() {
   const ar = LANG === 'ar';
   const items = ar ? [
-    ['📖', 'شرح وملخص لدرسك'],
-    ['✅', 'اختبارات مثل الامتحان مع التصحيح'],
-    ['🧠', 'بطاقات حفظ تثبّت المعلومة'],
-    ['🤖', 'معلّم ذكي يجاوبك 24 ساعة']
+    ['📚', 'شرح كامل وملخصات مركّزة'],
+    ['🧠', 'بطاقات ذكية للحفظ والمراجعة'],
+    ['📝', 'أسئلة امتحانية مع تصحيح فوري'],
+    ['🤖', 'معلّم ذكي يجيب عن أسئلتك على مدار الساعة']
   ] : [
-    ['📖', 'Explanation & summary of your lesson'],
-    ['✅', 'Exam-style quizzes with grading'],
-    ['🧠', 'Flashcards that make it stick'],
-    ['🤖', 'AI tutor that answers 24/7']
+    ['📚', 'Full explanation & focused summaries'],
+    ['🧠', 'Smart flashcards to memorize & review'],
+    ['📝', 'Exam-style questions with instant grading'],
+    ['🤖', 'An AI tutor that answers you around the clock']
   ];
   return `<section class="study-preview" aria-labelledby="study-preview-title">
-    <h1 id="study-preview-title">${ar ? 'حوّل أي درس إلى مذاكرة جاهزة للامتحان' : 'Turn any lesson into exam-ready study'}</h1>
+    <h1 id="study-preview-title">${ar ? 'أرسل درسك… واترك تنظيمه علينا!' : 'Send your lesson… we’ll organize it for you!'}</h1>
     <div class="sp-ways">${(ar ? ['📸 صوّر صفحة', '📄 ارفع ملف PDF', '✍️ الصق أي نص'] : ['📸 Snap a page', '📄 Upload a PDF', '✍️ Paste any text']).map(x => `<span>${x}</span>`).join('')}</div>
     <div class="study-benefits">
       ${items.map(([ic, h]) => `<div class="study-benefit"><span class="sb-ic" aria-hidden="true">${ic}</span><strong>${h}</strong></div>`).join('')}
     </div>
+    <p class="sp-tag">${ar ? 'ذاكرلي… دراسة منظّمة واستعداد أفضل للامتحان.' : 'Zakerlee… organized study, better exam prep.'}</p>
   </section>`;
 }
 function onboarding() {

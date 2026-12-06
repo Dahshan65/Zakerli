@@ -505,6 +505,9 @@ body.dark .mm-name{filter:brightness(1.6)}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 @media(max-width:560px){.plans{grid-template-columns:1fr}.plans .plan{padding:20px 12px 14px}}
 .gift{color:#B7791F;font-weight:800;white-space:nowrap}
+.plan-cmp{font-size:12px;font-weight:700;color:#15803D;line-height:1.6;margin-top:4px;text-align:center}
+.lg-plan .plan-cmp{grid-column:1/-1}
+body.dark .plan-cmp{color:#86EFAC}
 body.dark .gift{color:#F1D27A}
 .tu-card.on{border:2px solid #7c3aed}
 .plan{position:relative;background:var(--card);border:1.5px solid var(--b);border-radius:14px;padding:22px 8px 12px;text-align:center;color:var(--t);transition:all .15s;display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -1059,6 +1062,7 @@ Object.assign(TR.ar, {
   perMonthN: '{0} درساً كل شهر', gift1: 'شهر مجاناً', gift2: 'شهرين مجاناً', plFils: '{0} فلس',
   nextGrant: '📅 +{0} درساً جديداً في {1}',
   tuTitle: 'نفدت دروسك؟ اشحن دروساً إضافية', tuSub: 'الدرس بدينار – أقل شحن 3 دروس – تُضاف لرصيدك فوراً', tuChoose: 'اختر الشحن',
+  cmp_x10: '💡 أرخص من حصة خصوصية واحدة', cmp_month: '💡 شهر كامل بسعر حصة خصوصية واحدة', cmp_q3: '💡 4 أشهر بأقل من سعر 3 حصص خصوصية',
   nLessons: '{0} درساً', unlim: 'دروس بلا حدود', plUnlimB: 'ادرس بلا عدّ', bestValue: '💎 سنة دراسية كاملة', mostChosen: '🔥 الأكثر اختياراً',
   planBal: '{2} {0} · بقي {1} درساً', planOpenL: '{1} {0} · دروس بلا حدود', balLeft: 'بقي {0} من {1} درساً',
   stackRule: '🔄 دروسك غير المستخدمة تنتقل للشهر التالي ما دام اشتراكك فعّالاً – ولا تخسر شيئاً عند التجديد.',
@@ -1091,6 +1095,7 @@ Object.assign(TR.en, {
   perMonthN: '{0} lessons every month', gift1: '1 month free', gift2: '2 months free', plFils: '{0} fils',
   nextGrant: '📅 +{0} new lessons on {1}',
   tuTitle: 'Out of lessons? Top up extra lessons', tuSub: '1 JOD per lesson – minimum 3 – added to your balance instantly', tuChoose: 'Choose top-up',
+  cmp_x10: '💡 Cheaper than one private lesson', cmp_month: '💡 A full month for the price of one private lesson', cmp_q3: '💡 4 months for less than 3 private lessons',
   nLessons: '{0} lessons', unlim: 'Unlimited lessons', plUnlimB: 'Study without counting', bestValue: '💎 Full school year', mostChosen: '🔥 Most popular',
   planBal: '{2} {0} · {1} lessons left', planOpenL: '{1} {0} · unlimited lessons', balLeft: '{0} of {1} lessons left',
   stackRule: "🔄 Unused lessons roll over to the next month while your plan is active – you lose nothing when you renew.",
@@ -1939,6 +1944,7 @@ function activateView() {
       <div class="plan-p">${priceTxt(p)}</div>
       <div class="per-lesson">${perLesson(p)}</div>
       <div class="plan-f">${planFeat(p)}<br>📅 ${t('dur_' + p.id)}</div>
+      <div class="plan-cmp">${t('cmp_' + p.id)}</div>
     </button>`).join('');
   $('#app').innerHTML = `
   <div class="top"><button class="icon-btn" onclick="go('home')">${back()}</button><div class="h2">${t('subT')}</div>
@@ -2237,6 +2243,7 @@ function onboarding() {
           <div class="lg-plan-n"><b>${planName(p.id)}${p.best ? ' <span class="lg-best">' + t('mostChosen') + '</span>' : ''}</b><small>${p.months ? t('perMonthN', p.lessons) : t('nLessonsF', p.lessons)} · ${t('dur_' + p.id)}${p.gift ? ' · ' + giftTxt(p) : ''}</small></div>
           <div class="lg-plan-p" data-region-price="${p.id}">${landingPrice(p)}</div>
           <div class="per-lesson" data-region-unit="${p.id}">${perLesson(p)}</div>
+          <div class="plan-cmp">${t('cmp_' + p.id)}</div>
         </div>`).join('')}
         <div class="lg-tu">${t('stackRule')}</div>
         <button class="btn btn-p mt" onclick="sfx('tap');go('payInfo')">💳 ${t('piHow')}</button>

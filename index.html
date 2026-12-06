@@ -2898,15 +2898,17 @@ function setView(id) {
   ${isGuest() && !s.demo ? `<button class="guest-bar mt" onclick="ACC_TAB='reg';ACC_NEXT=['setView','${s.id}'];go('account')">🎁 ${LANG === 'ar' ? 'احفظ درسك وخذ درسين هدية – سجّل مجاناً' : 'Save your lesson + 2 free lessons – sign up free'} <b>${back() === '→' ? '←' : '→'}</b></button>` : ''}
   <button class="new-lesson-btn mt" onclick="sfx('tap');CR.lock=false;go('create')">✨ ${LANG === 'ar' ? 'درس جديد' : 'New lesson'}<small>${LANG === 'ar' ? 'صوّر صفحة أو ارفع ملفاً أو الصق نصاً' : 'Snap a page, upload a file or paste text'}</small></button>
   <div class="col mt">
-    <button class="big-action" style="background:var(--ba-navy)" onclick="go('lessonView','${s.id}')"><div class="ic">📖</div><div><b>${t('lessonT')}</b><small>${t('lessonSub')}</small></div></button>
+    <div class="grid2">
+      <button class="big-action vert" style="background:var(--ba-navy)" onclick="go('lessonView','${s.id}')"><div class="ic">📖</div><div><b>${t('lessonT')}</b><small>${t('lessonSub')}</small></div></button>
+      <button class="big-action vert" style="background:linear-gradient(135deg,#B3261E,#E8590C)" onclick="go('summaryView','${s.id}')"><div class="ic">⚡</div><div><b>${LANG === 'ar' ? 'شرح مختصر' : 'Short version'}</b><small>${LANG === 'ar' ? 'الزبدة لليلة الامتحان' : 'Night before the exam – 2 minutes'}</small></div></button>
+    </div>
     <button class="big-action" style="background:var(--ba-slate)" onclick="startQuiz('quick','${s.id}')"><div class="ic">⚡</div><div><b>${t('quick')}</b><small>${t('quickSub', Math.min(10, s.qs.length))}</small></div></button>
     <div class="grid2">
       ${BA('var(--ba-teal)', `startCards('${s.id}')`, '🃏', 'cards', t('cardsSub'))}
-      ${BA('var(--ba-gold)', `go('summaryView','${s.id}')`, '📋', 'summary', t('summarySub'))}
       ${BA('linear-gradient(135deg,#3B2A78,#5B3FA8)', `go('mindmapView','${s.id}')`, '🧠', 'mmT', t('mmSub'))}
       ${BA('linear-gradient(135deg,#7A2E0E,#A24A1F)', `go('writtenView','${s.id}')`, '✍️', 'wrT', t('wrSub'))}
       ${BA('var(--ba-red)', `startQuiz('exam','${s.id}')`, '⏱️', 'exam', t('examSub'))}
-      ${BA('var(--ba-green)', `go('tutorView','${s.id}')`, '🤖', 'tutor', t('tutorSub'))}
+      ${BA('var(--ba-green)', `go('tutorView','${s.id}')`, '🤖', 'tutor', t('tutorSub')).replace('style="', 'style="grid-column:1/-1;')}
     </div>
     ${wrong ? `<button class="btn btn-r" onclick="startQuiz('wrongSet','${s.id}')">${t('wrongSet', wrong)}</button>` : ''}
     <button class="btn btn-o" onclick="startQuiz('all','${s.id}')">${t('all', s.qs.length)}</button>
@@ -3064,7 +3066,7 @@ async function moreQs(id) {
 function summaryView(id) {
   const s = getSet(id); if (!s) return go('library');
   $('#app').innerHTML = `
-  <div class="top"><button class="icon-btn" onclick="go('setView','${id}')">${back()}</button><div class="h2">📋 ${t('summary')}</div><button class="icon-btn" onclick="speak(${J(s.summary.join('. ').replace(/\*\*/g, ''))})">🔊</button></div>
+  <div class="top"><button class="icon-btn" onclick="go('setView','${id}')">${back()}</button><div class="h2">⚡ ${LANG === 'ar' ? 'شرح مختصر – ليلة الامتحان' : 'Short version'}</div><button class="icon-btn" onclick="speak(${J(s.summary.join('. ').replace(/\*\*/g, ''))})">🔊</button></div>
   <div class="card" dir="auto"><div class="h2 mb">${esc(s.title)}</div>
   <ol class="sum">${s.summary.map(p => `<li>${md(p)}</li>`).join('') || `<p class="muted">${t('noSum')}</p>`}</ol></div>
   <button class="btn btn-p mt" onclick="startQuiz('quick','${id}')">${t('testNow')}</button>`;

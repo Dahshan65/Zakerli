@@ -127,6 +127,7 @@ body.dark .nav button.on{color:#7EA2FF}
 body.dark .nav .fab-w{color:#F5C451}
 .new-lesson-btn{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:16px;border:0;border-radius:16px;background:linear-gradient(135deg,#C9A227,#E8C547);color:#0B1F3A;font:inherit;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 6px 16px rgba(201,162,39,.35)}
 .new-lesson-btn small{font-size:13px;font-weight:600;opacity:.85}
+.why-btn{background:linear-gradient(135deg,#1B7F3B,#2EA05A);color:#fff;border:0;font-weight:800}
 /* النماذج */
 .tabs{display:flex;gap:5px;background:#E8ECF3;padding:4px;border-radius:12px}
 body.dark .tabs{background:var(--b)}
@@ -2076,8 +2077,8 @@ let NAV_STACK = [], NAV_POP = false, EXIT_ARM = 0;
 function navPush(v, arg) {
   if (NAV_POP) return;
   const top = NAV_STACK[NAV_STACK.length - 1];
-  if (top && top[0] === v && top[1] === arg) return;
-  NAV_STACK.push([v, arg]); if (NAV_STACK.length > 40) NAV_STACK.shift();
+  if (top && top[0] === v && top[1] === arg) { top[2] = VIEW; return; }
+  NAV_STACK.push([v, arg, VIEW]); if (NAV_STACK.length > 40) NAV_STACK.shift();
   try { history.pushState({ zk: NAV_STACK.length }, ''); } catch (e) {}
 }
 function navGo(v, arg) { NAV_POP = true; try { go(v, arg); } finally { NAV_POP = false; } }
@@ -2086,8 +2087,9 @@ window.addEventListener('popstate', () => {
   const ov = [...document.querySelectorAll('#authOv, .overlay')].reverse().find(o => !o.querySelector('.loader-box'));
   if (ov) { ov.remove(); keep(); return; }   // نافذة مفتوحة: نغلقها فقط
   if (document.querySelector('.loader-box')) { keep(); return; }   // الدرس قيد التجهيز: لا نخرج
+  if (VIEW === 'tutor' && QBACK) { tutorBack(T && T.id); return; }   // من المعلّم ← يرجع للاختبار
   const top = NAV_STACK[NAV_STACK.length - 1];
-  if (top && top[0] !== VIEW) { navGo(top[0], top[1]); keep(); return; }   // من اختبار أو بطاقات ← الصفحة التي فتحته
+  if (top && (top[2] || top[0]) !== VIEW) { navGo(top[0], top[1]); keep(); return; }   // من اختبار أو بطاقات ← الصفحة التي فتحته
   if (NAV_STACK.length > 1) { NAV_STACK.pop(); const p = NAV_STACK[NAV_STACK.length - 1]; navGo(p[0], p[1]); return; }
   if (S.user && VIEW !== 'home' && VIEW !== 'onb') { NAV_STACK = [['home']]; navGo('home'); keep(); return; }
   if (Date.now() - EXIT_ARM < 2500) { history.back(); return; }   // ضغطة ثانية: خروج فعلي
@@ -2908,11 +2910,11 @@ function setView(id) {
       ${BA('linear-gradient(135deg,#3B2A78,#5B3FA8)', `go('mindmapView','${s.id}')`, '🧠', 'mmT', t('mmSub'))}
       ${BA('linear-gradient(135deg,#7A2E0E,#A24A1F)', `go('writtenView','${s.id}')`, '✍️', 'wrT', t('wrSub'))}
       ${BA('var(--ba-red)', `startQuiz('exam','${s.id}')`, '⏱️', 'exam', t('examSub'))}
-      ${BA('var(--ba-green)', `go('tutorView','${s.id}')`, '🤖', 'tutor', t('tutorSub')).replace('style="', 'style="grid-column:1/-1;')}
+      ${BA('var(--ba-green)', `go('tutorView','${s.id}')`, '🤖', 'tutor', t('tutorSub'))}
+      <button class="big-action vert" style="background:linear-gradient(135deg,#7B1FA2,#C2185B)" onclick="makeChallenge('${s.id}')"><div class="ic">⚔️</div><div><b>${LANG === 'ar' ? 'تحدَّ صديقاً' : 'Challenge a friend'}</b><small>${LANG === 'ar' ? 'بنفس أسئلة الدرس' : 'Same lesson questions'}</small></div></button>
     </div>
     ${wrong ? `<button class="btn btn-r" onclick="startQuiz('wrongSet','${s.id}')">${t('wrongSet', wrong)}</button>` : ''}
     <button class="btn btn-o" onclick="startQuiz('all','${s.id}')">${t('all', s.qs.length)}</button>
-    <button class="btn btn-o" onclick="makeChallenge('${s.id}')">${t('chBtn')}</button>
     ${s.demo ? '' : `<button class="btn btn-o" onclick="moreQs('${s.id}')">${t('more')}</button>`}
   </div>`;
 }
@@ -3215,7 +3217,7 @@ function answer(k) {
     ${q.e ? `<p style="margin-top:6px;line-height:1.85">${esc(q.e)}</p>` : ''}
     <div class="row mt" style="flex-wrap:wrap">
       ${q.e ? `<button class="btn btn-o btn-s" onclick="speak(${J(q.e)})">${t('listen')}</button>` : ''}
-      ${!ok && it.sid ? `<button class="btn btn-o btn-s" onclick="askTutorAbout()">${t('explain')}</button>` : ''}
+      ${!ok && it.sid ? `<button class="btn btn-s why-btn" onclick="askTutorAbout()">${LANG === 'ar' ? '🤖 ليش غلط؟ اشرحلي' : '🤖 Why wrong? Explain'}</button>` : ''}
     </div>
   </div>
   <button class="btn btn-p mt" onclick="nextQ()">${Q.i + 1 >= Q.items.length ? t('results') : t('next')}</button>`;
@@ -3226,7 +3228,15 @@ function quitQuiz() { if (Q.mode === 'scienceDemo') return leaveScienceDemo(); i
 function askTutorAbout() {
   const it = Q.items[Q.i], q = qOf(it);
   TUT_PRE = t('tutorPre', q.q, q.o[q.a], it.chosen !== undefined ? t('tutorChose', q.o[it.chosen]) : '');
-  const sid = it.sid; Q = null; go('tutorView', sid);
+  const sid = it.sid; QBACK = Q; Q = null; go('tutorView', sid);   // نحفظ الاختبار ليرجع له الطالب بعد الشرح
+}
+let QBACK = null;
+function tutorBack(id) {
+  if (QBACK) {
+    const top = NAV_STACK[NAV_STACK.length - 1]; if (top && top[0] === 'tutorView') NAV_STACK.pop();
+    Q = QBACK; QBACK = null; T = null; VIEW = 'quiz'; renderNav(); nextQ(); return;
+  }
+  T = null; go('setView', id);
 }
 function finishQuiz() {
   if (Q.mode === 'scienceDemo') return scienceDemoResult();
@@ -3332,7 +3342,7 @@ function tutorView(id) {
   if (!T || T.id !== id) T = { id, msgs: [] };
   VIEW = 'tutor'; renderNav();
   $('#app').innerHTML = `
-  <div class="top"><button class="icon-btn" onclick="T=null;go('setView','${id}')">${back()}</button><div style="text-align:center"><div class="h3">${t('tutorT')}</div><div class="muted small">${esc(s.title)}</div></div><div style="width:42px"></div></div>
+  <div class="top"><button class="icon-btn" onclick="tutorBack('${id}')">${back()}</button>${QBACK ? `<button class="btn btn-s why-btn" style="width:auto" onclick="tutorBack('${id}')">${LANG === 'ar' ? 'رجوع للاختبار ←' : 'Back to quiz →'}</button>` : ''}<div style="text-align:center"><div class="h3">${t('tutorT')}</div><div class="muted small">${esc(s.title)}</div></div><div style="width:42px"></div></div>
   <div class="chat" id="chat"></div>
   <div class="chat-in"><div><input type="text" id="tIn" dir="auto" placeholder="${t('tutorPh')}" onkeydown="if(event.key==='Enter')tSend()"><button class="btn btn-p" style="width:auto;padding:12px 18px" onclick="tSend()">➤</button></div></div>`;
   renderChat();

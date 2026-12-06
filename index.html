@@ -2065,6 +2065,12 @@ function go(v, arg) {
   renderNav(); window.scrollTo(0, 0);
   rememberPage(); navPush(v, arg);
 }
+/* إعادة رسم صفحة «درس جديد» بدون القفز لأعلى الصفحة؛ بعد اختيار الصعوبة ننزل لزر «جهّز الدرس» */
+function crRe(toGo) {
+  const y = window.scrollY; go('create');
+  if (toGo) { const b = $('#crGo'); if (b) { window.scrollTo(0, y); setTimeout(() => b.scrollIntoView({ behavior: 'smooth', block: 'center' }), 30); return; } }
+  window.scrollTo(0, y);
+}
 /* زر الرجوع في الهاتف: يرجع للصفحة السابقة داخل ذاكرلي بدل الخروج من الموقع */
 let NAV_STACK = [], NAV_POP = false, EXIT_ARM = 0;
 function navPush(v, arg) {
@@ -2544,10 +2550,10 @@ function create() {
   <div class="mt cr-input ${crHasInput() ? '' : 'glow'}" id="crInput">${input}</div>
   <div class="card col mt">
     <div><div class="label">${t('setName')}</div><input type="text" id="crTitle" dir="auto" placeholder="${t('setNamePh')}" value="${esc(CR.title)}"></div>
-    <div><div class="label">${t('numQ')}</div><div class="pills"><button class="pill ${CR.n === 'auto' ? 'on' : ''}" onclick="crSave();CR.n='auto';CR.manual=false;go('create')">${t('autoL')}</button>${[20, 30, 60].map(n => `<button class="pill ${!CR.manual && CR.n === n ? 'on' : ''}" onclick="crSave();CR.n=${n};CR.manual=false;go('create')">${n}</button>`).join('')}<button class="pill ${CR.manual ? 'on' : ''}" onclick="crSave();CR.manual=true;CR.n=CR.n==='auto'?25:CR.n;go('create');setTimeout(()=>{const i=$('#crN');i&&i.focus();i&&i.select()},50)">✏️ ${t('manualN')}</button></div>
+    <div><div class="label">${t('numQ')}</div><div class="pills"><button class="pill ${CR.n === 'auto' ? 'on' : ''}" onclick="crSave();CR.n='auto';CR.manual=false;crRe()">${t('autoL')}</button>${[20, 30, 60].map(n => `<button class="pill ${!CR.manual && CR.n === n ? 'on' : ''}" onclick="crSave();CR.n=${n};CR.manual=false;crRe()">${n}</button>`).join('')}<button class="pill ${CR.manual ? 'on' : ''}" onclick="crSave();CR.manual=true;CR.n=CR.n==='auto'?25:CR.n;crRe();setTimeout(()=>{const i=$('#crN');i&&i.focus();i&&i.select()},50)">✏️ ${t('manualN')}</button></div>
       ${CR.manual ? `<div class="row" style="gap:10px;align-items:center"><input type="number" id="crN" class="n-in" min="5" max="100" step="1" inputmode="numeric" value="${CR.n}" oninput="CR.n=Math.max(1,parseInt(this.value)||0)" onchange="CR.n=clamp(parseInt(this.value)||25,5,100);this.value=CR.n"><span class="muted small" style="margin-top:10px">${t('manualHint')}</span></div>` : ''}
       ${CR.n === 'auto' ? `<div class="tip mt" id="autoHint"></div>` : ''}</div>
-    <div><div class="label">${t('diffL')}</div><div class="pills diff-pills">${[['quick', t('d_quick')], ['easy', t('d_easy')], ['med', t('d_med')], ['hard', t('d_hard')]].map(([k, l]) => `<button class="pill ${k === 'quick' ? 'quick ' : ''}${CR.diff === k ? 'on' : ''}" onclick="crSave();CR.diff='${k}';go('create')">${l}${k === 'quick' ? `<small class="q-sub">${LANG === 'ar' ? 'قبل دخول الامتحان' : 'Right before the exam'}</small>` : ''}</button>`).join('')}</div>${CR.diff === 'quick' ? `<div class="tip mt">${t('quickTip')}</div>` : ''}</div>
+    <div><div class="label">${t('diffL')}</div><div class="pills diff-pills">${[['quick', t('d_quick')], ['easy', t('d_easy')], ['med', t('d_med')], ['hard', t('d_hard')]].map(([k, l]) => `<button class="pill ${k === 'quick' ? 'quick ' : ''}${CR.diff === k ? 'on' : ''}" onclick="crSave();CR.diff='${k}';crRe(1)">${l}${k === 'quick' ? `<small class="q-sub">${LANG === 'ar' ? 'قبل دخول الامتحان' : 'Right before the exam'}</small>` : ''}</button>`).join('')}</div>${CR.diff === 'quick' ? `<div class="tip mt">${t('quickTip')}</div>` : ''}</div>
   </div>
   <button class="btn btn-p mt2 ${crHasInput() ? 'go-pulse' : ''}" id="crGo" onclick="generate()">${t('make')}</button>
   <a class="share-wa" href="https://wa.me/?text=${encodeURIComponent(t('shareMsg'))}" target="_blank" rel="noopener">${t('shareBtn')}</a>`;

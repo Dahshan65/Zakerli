@@ -123,6 +123,10 @@ body.dark .nav button.on{color:#7EA2FF}
 .nav button.on .e{filter:none;opacity:1}
 .nav .fab{width:54px;height:54px;border-radius:16px;background:var(--navy);color:#fff;font-size:28px;margin-top:-30px;box-shadow:0 8px 18px rgba(11,31,58,.35);border-bottom:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-weight:300}
 
+.nav .fab-w{color:var(--navy);font-weight:800;gap:3px}
+body.dark .nav .fab-w{color:#F5C451}
+.new-lesson-btn{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:16px;border:0;border-radius:16px;background:linear-gradient(135deg,#C9A227,#E8C547);color:#0B1F3A;font:inherit;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 6px 16px rgba(201,162,39,.35)}
+.new-lesson-btn small{font-size:13px;font-weight:600;opacity:.85}
 /* النماذج */
 .tabs{display:flex;gap:5px;background:#E8ECF3;padding:4px;border-radius:12px}
 body.dark .tabs{background:var(--b)}
@@ -2059,8 +2063,31 @@ function go(v, arg) {
   const app = $('#app'); app.innerHTML = ''; app.className = 'fade'; void app.offsetWidth;
   (views[v] || home)(arg);
   renderNav(); window.scrollTo(0, 0);
-  rememberPage();
+  rememberPage(); navPush(v, arg);
 }
+/* زر الرجوع في الهاتف: يرجع للصفحة السابقة داخل ذاكرلي بدل الخروج من الموقع */
+let NAV_STACK = [], NAV_POP = false, EXIT_ARM = 0;
+function navPush(v, arg) {
+  if (NAV_POP) return;
+  const top = NAV_STACK[NAV_STACK.length - 1];
+  if (top && top[0] === v && top[1] === arg) return;
+  NAV_STACK.push([v, arg]); if (NAV_STACK.length > 40) NAV_STACK.shift();
+  try { history.pushState({ zk: NAV_STACK.length }, ''); } catch (e) {}
+}
+function navGo(v, arg) { NAV_POP = true; try { go(v, arg); } finally { NAV_POP = false; } }
+window.addEventListener('popstate', () => {
+  const keep = () => { try { history.pushState({ zk: NAV_STACK.length }, ''); } catch (e) {} };
+  const ov = [...document.querySelectorAll('#authOv, .overlay')].reverse().find(o => !o.querySelector('.loader-box'));
+  if (ov) { ov.remove(); keep(); return; }   // نافذة مفتوحة: نغلقها فقط
+  if (document.querySelector('.loader-box')) { keep(); return; }   // الدرس قيد التجهيز: لا نخرج
+  const top = NAV_STACK[NAV_STACK.length - 1];
+  if (top && top[0] !== VIEW) { navGo(top[0], top[1]); keep(); return; }   // من اختبار أو بطاقات ← الصفحة التي فتحته
+  if (NAV_STACK.length > 1) { NAV_STACK.pop(); const p = NAV_STACK[NAV_STACK.length - 1]; navGo(p[0], p[1]); return; }
+  if (S.user && VIEW !== 'home' && VIEW !== 'onb') { NAV_STACK = [['home']]; navGo('home'); keep(); return; }
+  if (Date.now() - EXIT_ARM < 2500) { history.back(); return; }   // ضغطة ثانية: خروج فعلي
+  EXIT_ARM = Date.now(); keep();
+  toast(LANG === 'ar' ? 'اضغط رجوع مرة أخرى للخروج من ذاكرلي' : 'Press back again to exit Zakerli');
+});
 const isDesk = () => window.innerWidth >= 1024;   // كمبيوتر أو شاشة عريضة
 function renderNav() {
   const desk = isDesk() && !['onb', 'account'].includes(VIEW) && !!S.user;
@@ -2071,7 +2098,7 @@ function renderNav() {
   if (hide) { $('#navWrap').innerHTML = ''; return; }
   if (desk) { $('#navWrap').innerHTML = sideNav(); return; }
   const b = (v, e, k) => `<button class="${VIEW === v ? 'on' : ''}" onclick="sfx('tap');go('${v}')"><span class="e">${e}</span>${t(k)}</button>`;
-  $('#navWrap').innerHTML = `<div class="nav"><div class="nav-in">${b('home', '🏠', 'n_home')}${b('library', '📚', 'n_lib')}<button class="fab" onclick="sfx('tap');CR.lock=false;go('create')">＋</button>${b('badgesView', '🏆', 'n_badges')}${b('profileView', '👤', 'n_prof')}</div></div>`;
+  $('#navWrap').innerHTML = `<div class="nav"><div class="nav-in">${b('home', '🏠', 'n_home')}${b('library', '📚', 'n_lib')}<button class="fab-w" onclick="sfx('tap');CR.lock=false;go('create')"><span class="fab">＋</span>${t('deskNew')}</button>${b('badgesView', '🏆', 'n_badges')}${b('profileView', '👤', 'n_prof')}</div></div>`;
 }
 function sideNav() {
   const m = (S.auth && S.auth.me) || {}, nm = (S.user && S.user.name) || (S.auth && S.auth.u) || '';
@@ -2863,6 +2890,7 @@ function setView(id) {
     <div class="exam-row mt"><span>${t('examDate')}</span><input type="date" value="${esc(s.examDate || '')}" onchange="setExam('${s.id}',this.value)">${ei ? `<b>${ei}</b>` : ''}</div>
   </div>
   ${isGuest() && !s.demo ? `<button class="guest-bar mt" onclick="ACC_TAB='reg';ACC_NEXT=['setView','${s.id}'];go('account')">🎁 ${LANG === 'ar' ? 'احفظ درسك وخذ درسين هدية – سجّل مجاناً' : 'Save your lesson + 2 free lessons – sign up free'} <b>${back() === '→' ? '←' : '→'}</b></button>` : ''}
+  <button class="new-lesson-btn mt" onclick="sfx('tap');CR.lock=false;go('create')">✨ ${LANG === 'ar' ? 'درس جديد' : 'New lesson'}<small>${LANG === 'ar' ? 'صوّر صفحة أو ارفع ملفاً أو الصق نصاً' : 'Snap a page, upload a file or paste text'}</small></button>
   <div class="col mt">
     <button class="big-action" style="background:var(--ba-navy)" onclick="go('lessonView','${s.id}')"><div class="ic">📖</div><div><b>${t('lessonT')}</b><small>${t('lessonSub')}</small></div></button>
     <button class="big-action" style="background:var(--ba-slate)" onclick="startQuiz('quick','${s.id}')"><div class="ic">⚡</div><div><b>${t('quick')}</b><small>${t('quickSub', Math.min(10, s.qs.length))}</small></div></button>

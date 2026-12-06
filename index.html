@@ -499,6 +499,26 @@ body.dark .mm-name{filter:brightness(1.6)}
   .card{box-shadow:none!important;break-inside:avoid;border:1px solid #ccc}
   .mm-br,.ex{break-inside:avoid}
 }
+.t-home{background:linear-gradient(135deg,#065F46,#0F766E)}
+.t-intro{background:rgba(15,118,110,.08);border:1.5px solid rgba(15,118,110,.25);color:var(--t);border-radius:14px;padding:12px 14px;margin-top:10px;line-height:1.9;font-size:14px;text-align:center}
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+@media(max-width:420px){.t-grid{grid-template-columns:repeat(2,1fr)}}
+.t-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:92px;padding:12px 6px;border-radius:16px;background:var(--card);border:1.5px solid var(--b);color:var(--t);font-family:inherit;box-shadow:0 4px 12px rgba(15,23,42,.06);transition:transform .12s}
+.t-btn:active{transform:scale(.97)}
+.t-btn i{font-style:normal;font-size:28px}.t-btn b{font-size:13.5px;line-height:1.5;text-align:center}
+.t-btn.main{grid-column:1/-1;flex-direction:row;min-height:64px;background:linear-gradient(135deg,#065F46,#0F766E);color:#fff;border:0}
+.t-btn.main b{font-size:16px}
+.t-doc-row{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--card);border:1.5px solid var(--b);border-radius:14px;padding:10px 12px;color:var(--t);font-family:inherit}
+.t-doc-row i{font-style:normal;font-size:24px}.t-doc-row span{display:flex;flex-direction:column;line-height:1.6}.t-doc-row small{color:var(--m);font-size:12px}
+.t-acts{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-top:10px}.t-acts .btn{margin:0;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.t-paper{line-height:2;font-size:16px;padding:20px 18px}
+.t-paper h3{font-size:17px;margin:16px 0 6px;color:var(--p);border-bottom:2px solid var(--gold);padding-bottom:4px}
+body.dark .t-paper h3{color:#9DB8FF}
+.t-paper ul{margin:4px 0;padding-inline-start:22px}.t-paper p{margin:4px 0}
+.t-head{text-align:center;border-bottom:1.5px dashed var(--b);padding-bottom:10px;margin-bottom:6px}.t-head b{display:block;font-size:20px}.t-head small{color:var(--m)}
+.t-key{margin:18px 0 6px;padding:8px;border-top:2px dashed var(--b);text-align:center;font-weight:800;color:#B7791F;break-before:page}
+.t-foot{margin-top:18px;text-align:center;color:var(--m);font-size:12px}
+@media print{.t-paper{border:0!important;padding:0;font-size:14px}.t-paper h3{color:#000}}
 .acc-card{border-top:4px solid var(--gold)}
 .pw-in{width:100%;border:1.5px solid var(--b);background:var(--card);border-radius:12px;padding:12px 14px;outline:none;font-family:inherit;font-size:16px;color:var(--t)}
 .pw-in:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(30,58,138,.12)}
@@ -849,7 +869,7 @@ const TR = {
   ar: {
     tag: 'ادرس بذكاء', welcome: 'أهلاً بك في {0}',
     onbDesc: 'صوّر درسك أو الصق ملخصك، وأنا أصنع لك أسئلة وبطاقات حفظ وامتحانات وتحديات مع أصحابك 🚀',
-    yourName: 'شو اسمك؟', namePh: 'اكتب اسمك', stageL: 'مرحلتك الدراسية', langL: 'اللغة', start: 'يلّا نبدأ 🚀', fbL1: 'دروس', fbL2: 'مجانية', lgTag: 'ادرس بالذكاء الاصطناعي – من المدرسة إلى الجامعة', lgVidT: 'شاهد كيف يعمل ذاكرلي', lgS1: '📸 صوّر صفحة أو ارفع ملف PDF', lgS2: '⚡ خلال دقيقة يجهّز لك الشرح والأسئلة', lgS3: '🎯 ذاكر واختبر نفسك وتابع تقدّمك', lgPrT: 'الباقات والأسعار', lgFree: '3 دروس مجانية لكل طالب جديد – بدون دفع', lgYear: '12 شهراً بسعر 5', lgTu: 'نفدت دروسك؟ اشحن 10 دروس إضافية لا تنتهي:', lgPay: 'الدفع بالبطاقة أو CliQ أو PayPal – ويتم التفعيل خلال دقائق', lgCatT: 'ماذا يقدّم لك ذاكرلي؟', ct_lesson: 'شرح تفصيلي', cd_lesson: 'شرح مرتّب بعناوين وأمثلة محلولة، ويقرؤه لك بصوت', ct_quiz: 'أسئلة واختبارات', cd_quiz: 'أسئلة كثيرة بمستويات مختلفة مع شرح كل إجابة', ct_cards: 'بطاقات حفظ', cd_cards: 'بطاقات ذكية تكرّر عليك ما تنساه حتى تحفظه', ct_mindmap: 'خريطة ذهنية', cd_mindmap: 'الدرس كله في خريطة واحدة تراجعه في دقيقة', ct_written: 'أسئلة مقالية', cd_written: 'اكتب إجابتك ويصحّحها لك ويعطيك علامة من 10', ct_tutor: 'المعلّم الذكي', cd_tutor: 'اسأله أي سؤال عن درسك في أي وقت', lgCtaT: 'ابدأ الآن – أول 3 دروس مجاناً 🎁', lgApk: 'تحميل للأندرويد', lgIosBtn: 'تطبيق الآيفون', lgGet: '📲 حمّل التطبيق:', lgAnd: 'أندرويد', lgIos: 'آيفون', iosT: '🍎 ذاكرلي على الآيفون', iosOk: 'فهمت 👍', iosSub: 'ثبّته على شاشتك الرئيسية خلال 10 ثوانٍ – بدون App Store', iosOpen: 'افتح الرابط zakerlee.com من الآيفون في متصفح Safari', iosS1: 'افتح zakerlee.com في متصفح Safari 🧭', iosS2: 'اضغط زر المشاركة ⬆️ أسفل الشاشة', iosS3: 'اختر «إضافة إلى الشاشة الرئيسية» ➕', iosS4: 'اضغط «إضافة» في الأعلى', iosNote: 'ستظهر أيقونة ذاكرلي على شاشتك مثل أي تطبيق، وتفتح بشاشة كاملة مثل تطبيق الأندرويد', lgWa: 'تواصل معنا على واتساب', lgF1: '📸 صوّر درسك', lgF2: '📝 أسئلة وامتحانات', lgF3: '🧠 خرائط ذهنية', lgF4: '🤖 معلّم ذكي', lgTitle: 'أهلاً بك 👋', lgSub: 'سجّل دخولك لتكمل دراستك', onbLogBtn: '🔑 تسجيل الدخول', onbReg: 'إنشاء حساب جديد', onbLog: 'عندي حساب – تسجيل الدخول', onbOr: 'أو', onbGuest: 'تصفّح التطبيق أولاً بدون حساب ←', enterName: 'اكتب اسمك أولاً 😊',
+    yourName: 'شو اسمك؟', namePh: 'اكتب اسمك', stageL: 'مرحلتك الدراسية', langL: 'اللغة', start: 'يلّا نبدأ 🚀', fbL1: 'دروس', fbL2: 'مجانية', lgTag: 'صوّر درسك… وخذ شرحه وامتحانه بدقيقة', lgVidT: 'شاهد كيف يعمل ذاكرلي', lgS1: '📸 صوّر صفحة أو ارفع ملف PDF', lgS2: '⚡ خلال دقيقة يجهّز لك الشرح والأسئلة', lgS3: '🎯 ذاكر واختبر نفسك وتابع تقدّمك', lgPrT: 'الباقات والأسعار', lgFree: 'درسك الأول مجاني بدون تسجيل + درسان هدية عند إنشاء حسابك المجاني', lgYear: '12 شهراً بسعر 5', lgTu: 'نفدت دروسك؟ اشحن 10 دروس إضافية لا تنتهي:', lgPay: 'الدفع بالبطاقة أو CliQ أو PayPal – ويتم التفعيل خلال دقائق', lgCatT: 'ماذا يقدّم لك ذاكرلي؟', ct_lesson: 'شرح تفصيلي', cd_lesson: 'شرح مرتّب بعناوين وأمثلة محلولة، ويقرؤه لك بصوت', ct_quiz: 'أسئلة واختبارات', cd_quiz: 'أسئلة كثيرة بمستويات مختلفة مع شرح كل إجابة', ct_cards: 'بطاقات حفظ', cd_cards: 'بطاقات ذكية تكرّر عليك ما تنساه حتى تحفظه', ct_mindmap: 'خريطة ذهنية', cd_mindmap: 'الدرس كله في خريطة واحدة تراجعه في دقيقة', ct_written: 'أسئلة مقالية', cd_written: 'اكتب إجابتك ويصحّحها لك ويعطيك علامة من 10', ct_tutor: 'المعلّم الذكي', cd_tutor: 'اسأله أي سؤال عن درسك في أي وقت', lgCtaT: 'ابدأ الآن – أول 3 دروس مجاناً 🎁', lgApk: 'تحميل للأندرويد', lgIosBtn: 'تطبيق الآيفون', lgGet: '📲 حمّل التطبيق:', lgAnd: 'أندرويد', lgIos: 'آيفون', iosT: '🍎 ذاكرلي على الآيفون', iosOk: 'فهمت 👍', iosSub: 'ثبّته على شاشتك الرئيسية خلال 10 ثوانٍ – بدون App Store', iosOpen: 'افتح الرابط zakerlee.com من الآيفون في متصفح Safari', iosS1: 'افتح zakerlee.com في متصفح Safari 🧭', iosS2: 'اضغط زر المشاركة ⬆️ أسفل الشاشة', iosS3: 'اختر «إضافة إلى الشاشة الرئيسية» ➕', iosS4: 'اضغط «إضافة» في الأعلى', iosNote: 'ستظهر أيقونة ذاكرلي على شاشتك مثل أي تطبيق، وتفتح بشاشة كاملة مثل تطبيق الأندرويد', lgWa: 'تواصل معنا على واتساب', lgF1: '📸 صوّر درسك', lgF2: '📝 أسئلة وامتحانات', lgF3: '🧠 خرائط ذهنية', lgF4: '🤖 معلّم ذكي', lgTitle: 'أهلاً بك 👋', lgSub: 'سجّل دخولك لتكمل دراستك', onbLogBtn: '🔑 تسجيل الدخول', onbReg: 'إنشاء حساب جديد', onbLog: 'عندي حساب – تسجيل الدخول', onbOr: 'أو', onbGuest: 'تصفّح التطبيق أولاً بدون حساب ←', enterName: 'اكتب اسمك أولاً 😊',
     st_tawjihi: 'توجيهي', st_school: 'مدرسة', st_uni: 'جامعة',
     gm: 'صباح الخير', ga: 'مساء النور', ge: 'مساء الخير',
     level: 'المستوى {0}', toNext: '{0} / {1} XP للمستوى التالي', today: 'اليوم {0}/{1}',
@@ -949,7 +969,7 @@ const TR = {
   en: {
     tag: 'Study smarter', welcome: 'Welcome to {0}',
     onbDesc: 'Snap your lesson or paste your notes, and I\'ll turn them into questions, flashcards, exams and challenges with your friends 🚀',
-    yourName: "What's your name?", namePh: 'Your name', stageL: 'Your level', langL: 'Language', start: "Let's go 🚀", fbL1: 'free', fbL2: 'lessons', lgTag: 'Study with AI – from school to university', lgVidT: 'See how Zakerlee works', lgS1: '📸 Snap a page or upload a PDF', lgS2: '⚡ In a minute you get the lesson and questions', lgS3: '🎯 Study, test yourself and track progress', lgPrT: 'Plans & prices', lgFree: '3 free lessons for every new student – no payment', lgYear: '12 months for the price of 5', lgTu: 'Out of lessons? Top up 10 extra lessons that never expire:', lgPay: 'Pay by card, CliQ or PayPal – activated within minutes', lgCatT: 'What does Zakerlee give you?', ct_lesson: 'Detailed lesson', cd_lesson: 'Organised explanation with headings and solved examples, read aloud for you', ct_quiz: 'Quizzes & tests', cd_quiz: 'Lots of questions at different levels, each answer explained', ct_cards: 'Flashcards', cd_cards: 'Smart cards that repeat what you forget until you know it', ct_mindmap: 'Mind map', cd_mindmap: 'The whole lesson in one map you can review in a minute', ct_written: 'Written answers', cd_written: 'Write your answer and get it graded out of 10', ct_tutor: 'AI tutor', cd_tutor: 'Ask anything about your lesson, any time', lgCtaT: 'Start now – first 3 lessons free 🎁', lgApk: 'Download for Android', lgIosBtn: 'iPhone app', lgGet: '📲 Get the app:', lgAnd: 'Android', lgIos: 'iPhone', iosT: '🍎 Zakerlee on iPhone', iosOk: 'Got it 👍', iosSub: 'Add it to your home screen in 10 seconds – no App Store needed', iosOpen: 'Open zakerlee.com on your iPhone in Safari', iosS1: 'Open zakerlee.com in Safari 🧭', iosS2: 'Tap the Share button ⬆️ at the bottom', iosS3: 'Choose “Add to Home Screen” ➕', iosS4: 'Tap “Add” at the top', iosNote: 'The Zakerlee icon appears on your screen like any app and opens full-screen just like the Android app', lgWa: 'Contact us on WhatsApp', lgF1: '📸 Snap your lesson', lgF2: '📝 Quizzes & exams', lgF3: '🧠 Mind maps', lgF4: '🤖 AI tutor', lgTitle: 'Welcome 👋', lgSub: 'Log in to continue studying', onbLogBtn: '🔑 Log in', onbReg: 'Create a new account', onbLog: 'I have an account – Log in', onbOr: 'or', onbGuest: 'Look around first without an account →', enterName: 'Please enter your name 😊',
+    yourName: "What's your name?", namePh: 'Your name', stageL: 'Your level', langL: 'Language', start: "Let's go 🚀", fbL1: 'free', fbL2: 'lessons', lgTag: 'Snap your lesson… get the explanation and a quiz in a minute', lgVidT: 'See how Zakerlee works', lgS1: '📸 Snap a page or upload a PDF', lgS2: '⚡ In a minute you get the lesson and questions', lgS3: '🎯 Study, test yourself and track progress', lgPrT: 'Plans & prices', lgFree: 'Your first lesson is free with no signup + 2 gift lessons when you create a free account', lgYear: '12 months for the price of 5', lgTu: 'Out of lessons? Top up 10 extra lessons that never expire:', lgPay: 'Pay by card, CliQ or PayPal – activated within minutes', lgCatT: 'What does Zakerlee give you?', ct_lesson: 'Detailed lesson', cd_lesson: 'Organised explanation with headings and solved examples, read aloud for you', ct_quiz: 'Quizzes & tests', cd_quiz: 'Lots of questions at different levels, each answer explained', ct_cards: 'Flashcards', cd_cards: 'Smart cards that repeat what you forget until you know it', ct_mindmap: 'Mind map', cd_mindmap: 'The whole lesson in one map you can review in a minute', ct_written: 'Written answers', cd_written: 'Write your answer and get it graded out of 10', ct_tutor: 'AI tutor', cd_tutor: 'Ask anything about your lesson, any time', lgCtaT: 'Start now – first 3 lessons free 🎁', lgApk: 'Download for Android', lgIosBtn: 'iPhone app', lgGet: '📲 Get the app:', lgAnd: 'Android', lgIos: 'iPhone', iosT: '🍎 Zakerlee on iPhone', iosOk: 'Got it 👍', iosSub: 'Add it to your home screen in 10 seconds – no App Store needed', iosOpen: 'Open zakerlee.com on your iPhone in Safari', iosS1: 'Open zakerlee.com in Safari 🧭', iosS2: 'Tap the Share button ⬆️ at the bottom', iosS3: 'Choose “Add to Home Screen” ➕', iosS4: 'Tap “Add” at the top', iosNote: 'The Zakerlee icon appears on your screen like any app and opens full-screen just like the Android app', lgWa: 'Contact us on WhatsApp', lgF1: '📸 Snap your lesson', lgF2: '📝 Quizzes & exams', lgF3: '🧠 Mind maps', lgF4: '🤖 AI tutor', lgTitle: 'Welcome 👋', lgSub: 'Log in to continue studying', onbLogBtn: '🔑 Log in', onbReg: 'Create a new account', onbLog: 'I have an account – Log in', onbOr: 'or', onbGuest: 'Look around first without an account →', enterName: 'Please enter your name 😊',
     st_tawjihi: 'Tawjihi', st_school: 'School', st_uni: 'University',
     gm: 'Good morning', ga: 'Good afternoon', ge: 'Good evening',
     level: 'Level {0}', toNext: '{0} / {1} XP to next level', today: 'Today {0}/{1}',
@@ -1079,7 +1099,7 @@ Object.assign(TR.ar, {
   trialNoAcc: '🔐 أنشئ حساباً مجانياً واحصل على {0} دروس مجانية',
   regOk: '🎉 تم إنشاء حسابك!',
   welT: 'أهلاً بك في ذاكرلي 🎉', welB: 'لديك <b>{0} دروس مجانية</b> صالحة لمدة <b>7 أيام فقط</b> من اليوم.', welS: 'صوّر صفحة من كتابك الآن وجرّب الشرح والأسئلة والبطاقات قبل أن تنتهي المدة ⏳', welOk: '📸 ابدأ أول درس',
-  lgFree: '3 دروس مجانية لكل طالب جديد – صالحة لمدة 7 أيام', lgPay: 'الدفع بالبطاقة أو CliQ – ويتم التفعيل خلال دقائق',
+  lgFree: 'درسك الأول مجاني بدون تسجيل + درسان هدية عند إنشاء حسابك المجاني', lgPay: 'الدفع بالبطاقة أو CliQ – ويتم التفعيل خلال دقائق',
   activeUntil: '✅ فعّال حتى {0}'
 });
 Object.assign(TR.en, {
@@ -1110,7 +1130,7 @@ Object.assign(TR.en, {
   trialNoAcc: '🔐 Create a free account and get {0} free lessons',
   regOk: '🎉 Account created!',
   welT: 'Welcome to Zakerli 🎉', welB: 'You have <b>{0} free lessons</b> valid for <b>7 days only</b> from today.', welS: 'Snap a page from your book now and try the explanation, quiz and cards before it ends ⏳', welOk: '📸 Start my first lesson',
-  lgFree: '3 free lessons for every new student – valid for 7 days', lgPay: 'Pay by card or CliQ – activated within minutes'
+  lgFree: 'Your first lesson is free with no signup + 2 gift lessons when you create a free account', lgPay: 'Pay by card or CliQ – activated within minutes'
 });
 function t(k, ...a) { let s = (TR[LANG][k] ?? TR.ar[k] ?? k); if (typeof s === 'string') a.forEach((v, i) => { s = s.split('{' + i + '}').join(v); }); return s; }
 const appName = () => CONFIG.APP_NAME[LANG];
@@ -2066,7 +2086,8 @@ function go(v, arg) {
   if (TIMER) { clearInterval(TIMER); TIMER = null; }
   try { speechSynthesis.cancel(); } catch (e) {}
   VIEW = v; VARG = arg;
-  const views = { payInfo: payInfoView, onb: onboarding, home, library, create, setView, summaryView, badgesView, profileView, tutorView, lessonView, mindmapView, writtenView, account: accountView, activate: activateView };
+  if (!['create', 'tdoc', 'account', 'activate', 'payInfo'].includes(v)) TMODE = false;
+  const views = { payInfo: payInfoView, onb: onboarding, home, library, create, setView, summaryView, badgesView, profileView, tutorView, lessonView, mindmapView, writtenView, account: accountView, activate: activateView, tdoc: tdocView };
   const app = $('#app'); app.innerHTML = ''; app.className = 'fade'; void app.offsetWidth;
   (views[v] || home)(arg);
   renderNav(); window.scrollTo(0, 0);
@@ -2112,7 +2133,7 @@ function renderNav() {
   if (hide) { $('#navWrap').innerHTML = ''; return; }
   if (desk) { $('#navWrap').innerHTML = sideNav(); return; }
   const b = (v, e, k) => `<button class="${VIEW === v ? 'on' : ''}" onclick="sfx('tap');go('${v}')"><span class="e">${e}</span>${t(k)}</button>`;
-  $('#navWrap').innerHTML = `<div class="nav"><div class="nav-in">${b('home', '🏠', 'n_home')}${b('library', '📚', 'n_lib')}<button class="fab-w" onclick="sfx('tap');CR.lock=false;go('create')"><span class="fab">＋</span>${t('deskNew')}</button>${b('badgesView', '🏆', 'n_badges')}${b('profileView', '👤', 'n_prof')}</div></div>`;
+  $('#navWrap').innerHTML = `<div class="nav"><div class="nav-in">${b('home', '🏠', 'n_home')}${b('library', '📚', 'n_lib')}<button class="fab-w" onclick="sfx('tap');TMODE=false;CR.lock=false;go('create')"><span class="fab">＋</span>${t('deskNew')}</button>${b('badgesView', '🏆', 'n_badges')}${b('profileView', '👤', 'n_prof')}</div></div>`;
 }
 function sideNav() {
   const m = (S.auth && S.auth.me) || {}, nm = (S.user && S.user.name) || (S.auth && S.auth.u) || '';
@@ -2120,7 +2141,7 @@ function sideNav() {
   const st = !S.auth ? '' : m.active ? t('myPlan') : t('trialLeft', m.left || 0, m.free || 3);
   return `<aside class="side">
     <div class="side-logo"><i class="app-ic">${iconImg()}</i><div><b>${appName()}</b><small>${t('deskTag')}</small></div></div>
-    <button class="side-new" onclick="sfx('tap');CR.lock=false;go('create')">＋ ${t('deskNew')}</button>
+    <button class="side-new" onclick="sfx('tap');TMODE=false;CR.lock=false;go('create')">＋ ${t('deskNew')}</button>
     <nav>${it('home', '🏠', 'n_home')}${it('library', '📚', 'n_lib')}${it('badgesView', '🏆', 'n_badges')}${it('activate', '💳', 'n_plans')}${it('profileView', '👤', 'n_prof')}</nav>
     <div class="side-user" onclick="sfx('tap');go('profileView')" title="${t('n_prof')}"><div class="av">${esc((nm[0] || '؟').toUpperCase())}</div><div style="min-width:0"><b>${esc(nm)}</b><small>${st}</small></div></div>
     ${S.auth && S.auth.token ? `<button class="side-out" onclick="logout()">${t('logout')}</button>` : ''}
@@ -2173,7 +2194,7 @@ function onboarding() {
   const inApp = isAppMode();   // داخل تطبيق الهاتف (أندرويد أو أيقونة الآيفون): الشاشة المختصرة
   const app = $('#app'); app.className = inApp ? '' : 'wide';
   if (inApp) { app.innerHTML = appWelcome(); if (PI_NEXT || AUTH_OPEN) { AUTH_OPEN = false; openAuth(ONB_MODE); } return; }
-  const giftButton = `<button type="button" class="lg-gift" onclick="openGiftRegistration()">${LANG === 'ar' ? '3 دروس مجانا' : '3 free lessons'}</button>`;
+  const giftButton = `<button type="button" class="lg-gift" onclick="startGuest()">${LANG === 'ar' ? '🎁 درسك الأول مجاناً' : '🎁 First lesson free'}</button>`;
   app.innerHTML = `<div class="lg fade">
     <div class="lg-hero">
       ${inApp ? `<div class="free-badge"><b>3</b><span>${t('fbL1')}</span><span>${t('fbL2')}</span></div>` : ''}
@@ -2195,7 +2216,7 @@ function onboarding() {
         ${studyPreview()}
         <button type="button" class="study-demo-button lg-free-cta" onclick="startGuest()">✨ ${LANG === 'ar' ? 'جهّز درسي الآن – مجاناً' : 'Prepare my lesson now – free'}</button>
         <p class="study-preview-note">${LANG === 'ar' ? 'اختر طريقة إدخال درسك، وشاهد النتيجة بنفسك خلال دقيقة · بدون تسجيل' : 'Pick how to add your lesson and see the result in a minute · No signup'}</p>
-        <div class="lg-links"><button type="button" class="study-signin" onclick="sfx('tap');openAuth('log')">${LANG === 'ar' ? 'تسجيل الدخول' : 'Sign in'}</button><span aria-hidden="true">·</span><button class="onb-guest" onclick="finishOnb()">${LANG === 'ar' ? 'تصفّح بدون حساب' : 'Browse without account'}</button></div>
+        <div class="lg-links"><button type="button" class="study-signin" onclick="sfx('tap');openAuth('log')">${LANG === 'ar' ? 'تسجيل الدخول' : 'Sign in'}</button></div>
         ${inApp ? '' : `<div class="lg-get"><span>${t('lgGet')}</span><a href="https://github.com/Dahshan65/Zakerli/releases/latest/download/zakerli.apk" target="_blank" rel="noopener">🤖 ${t('lgAnd')}</a><button type="button" onclick="iosHelp()">🍎 ${t('lgIos')}</button></div>`}
       </div>
 
@@ -2225,12 +2246,14 @@ function onboarding() {
         <div class="lg-faq">${(LANG === 'ar' ? [
           ['هل يناسب منهاجي؟', 'نعم ✅ ذاكرلي يصنع الدرس من ملفك أنت، فيناسب أي مادة وأي منهاج… من المدرسة إلى الجامعة.'],
           ['ما الملفات التي أستطيع رفعها؟', 'ملف PDF أو Word، أو صورة لصفحة من كتابك أو دفترك، أو نص تلصقه، أو موضوع تكتب اسمه فقط.'],
-          ['هل التجربة مجانية؟', 'نعم 🎁 تحصل على 3 دروس مجانية عند إنشاء حسابك، بدون دفع وبدون بطاقة.'],
+          ['هل التجربة مجانية؟', 'نعم 🎁 درسك الأول مجاني بدون تسجيل، وعند إنشاء حسابك المجاني تأخذ درسين هدية – بدون دفع وبدون بطاقة.'],
+          ['هل يوجد شيء للمعلمين؟', 'نعم 👨‍🏫 قسم «ذاكرلي للمعلم» يحضّر لك من درسك خطة الحصة وأوراق العمل والاختبارات والأنشطة، جاهزة للطباعة.'],
           ['هل أستخدمه على الهاتف والكمبيوتر؟', 'نعم، ادخل بنفس الحساب من هاتفك أو حاسوبك، ودروسك محفوظة معك.']
         ] : [
           ['Does it fit my curriculum?', 'Yes ✅ Zakerlee builds the lesson from your own file, so it works for any subject — from school to university.'],
           ['What files can I upload?', 'PDF or Word, a photo of a book or notebook page, pasted text, or just a topic name.'],
-          ['Is there a free trial?', 'Yes 🎁 You get 3 free lessons when you create your account — no payment, no card.'],
+          ['Is there a free trial?', 'Yes 🎁 Your first lesson is free with no signup, and you get 2 gift lessons when you create a free account — no payment, no card.'],
+          ['Anything for teachers?', 'Yes 👨‍🏫 «Zakerlee for Teachers» turns your lesson into a lesson plan, worksheets, quizzes and activities — print-ready.'],
           ['Can I use it on phone and computer?', 'Yes, sign in with the same account on any device and your lessons stay with you.']
         ]).map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
       </section>`}
@@ -2485,6 +2508,7 @@ function home() {
       <button class="big-action vert" style="background:var(--ba-gold)" onclick="CR.src='topic';CR.lock=true;go('create')"><div class="ic">💡</div><div><b>${LANG === 'ar' ? 'اكتب موضوع أو عنوان' : 'Type a topic or title'}</b><small>${t('topicSub')}</small></div></button>
       <button class="big-action vert" style="background:var(--ba-slate)" onclick="focusOpen()"><div class="ic">⏱️</div><div><b>${t('focus')}</b><small>${LANG === 'ar' ? '25 دقيقة دراسة + 5 راحة' : '25 min study + 5 break'}</small></div></button>
     </div>
+    <button class="big-action t-home" onclick="teacherOpen()"><div class="ic">👨‍🏫</div><div><b>${LANG === 'ar' ? 'ذاكرلي للمعلم' : 'Zakerlee for Teachers'}</b><small>${LANG === 'ar' ? 'خطة الحصة، أوراق العمل، الاختبارات… جاهزة للطباعة' : 'Lesson plans, worksheets, quizzes… print-ready'}</small></div></button>
     ${wrongCount ? `<button class="big-action" style="background:var(--ba-red)" onclick="startQuiz('wrong')"><div class="ic">🎯</div><div><b>${t('revWrong', wrongCount)}</b><small>${t('revWrongSub')}</small></div></button>` : ''}
   </div>
   <div class="row between mt2 mb"><div class="h2">${t('recent')}</div><button class="muted small" style="font-weight:800" onclick="go('library')">${t('seeAll')}</button></div>
@@ -2553,10 +2577,12 @@ function create() {
   else input = `<input type="text" id="crTopic" dir="auto" placeholder="${t('topicPh')}" value="${esc(CR.topic)}"><div class="tip mt">${t('topicTip')}</div>`;
   const examLbl = S.user.stage === 'uni' ? t('d_exam_u') : t('d_exam_s');
   $('#app').innerHTML = `
-  <div class="top"><button class="icon-btn" onclick="CR.lock=false;go('home')">${back()}</button><div class="h2">${CR.lock ? SRC_IC[CR.src] + ' ' + t('sb_' + CR.src) : t('newSet')}</div>${langBtn()}</div>
+  <div class="top"><button class="icon-btn" onclick="${TMODE ? 'teacherClose()' : "CR.lock=false;go('home')"}">${back()}</button><div class="h2">${TMODE ? '👨‍🏫 ' + (LANG === 'ar' ? 'ذاكرلي للمعلم' : 'Zakerlee for Teachers') : CR.lock ? SRC_IC[CR.src] + ' ' + t('sb_' + CR.src) : t('newSet')}</div>${langBtn()}</div>
+  ${TMODE ? `<div class="t-intro">${LANG === 'ar' ? 'ارفع درسك (صورة من الكتاب، ملف، نص، أو اكتب عنوانه) ثم اختر ما تريد: خطة الحصة، ورقة العمل، الاختبار… جاهزة للطباعة خلال دقيقة.' : 'Add your lesson (book photo, file, text or title), then choose: lesson plan, worksheet, quiz… print-ready in a minute.'}</div>` : ''}
   ${trialChip()}
   ${CR.lock ? `<div class="muted small mt" style="text-align:center">${t('sbs_' + CR.src)}</div>` : `<div class="src-grid compact mt" role="tablist">${tb('image', SRC_IC.image)}${tb('pdf', SRC_IC.pdf)}${tb('text', SRC_IC.text)}${tb('topic', SRC_IC.topic)}</div>`}
   <div class="mt cr-input ${crHasInput() ? '' : 'glow'}" id="crInput">${input}</div>
+  ${TMODE ? `<div class="card col mt"><div><div class="label">${LANG === 'ar' ? 'عنوان الدرس (اختياري)' : 'Lesson title (optional)'}</div><input type="text" id="crTitle" dir="auto" placeholder="${LANG === 'ar' ? 'مثال: الجملة الاسمية' : 'e.g. Photosynthesis'}" value="${esc(CR.title)}"></div></div>` + teacherPanel() : `
   <div class="card col mt">
     <div><div class="label">${t('setName')}</div><input type="text" id="crTitle" dir="auto" placeholder="${t('setNamePh')}" value="${esc(CR.title)}"></div>
     <div><div class="label">${t('numQ')}</div><div class="pills"><button class="pill ${CR.n === 'auto' ? 'on' : ''}" onclick="crSave();CR.n='auto';CR.manual=false;crRe()">${t('autoL')}</button>${[20, 30, 60].map(n => `<button class="pill ${!CR.manual && CR.n === n ? 'on' : ''}" onclick="crSave();CR.n=${n};CR.manual=false;crRe()">${n}</button>`).join('')}<button class="pill ${CR.manual ? 'on' : ''}" onclick="crSave();CR.manual=true;CR.n=CR.n==='auto'?25:CR.n;crRe();setTimeout(()=>{const i=$('#crN');i&&i.focus();i&&i.select()},50)">✏️ ${t('manualN')}</button></div>
@@ -2565,7 +2591,7 @@ function create() {
     <div><div class="label">${t('diffL')}</div><div class="pills diff-pills">${[['quick', t('d_quick')], ['easy', t('d_easy')], ['med', t('d_med')], ['hard', t('d_hard')]].map(([k, l]) => `<button class="pill ${k === 'quick' ? 'quick ' : ''}${CR.diff === k ? 'on' : ''}" onclick="crSave();CR.diff='${k}';crRe(1)">${l}${k === 'quick' ? `<small class="q-sub">${LANG === 'ar' ? 'قبل دخول الامتحان' : 'Right before the exam'}</small>` : ''}</button>`).join('')}</div>${CR.diff === 'quick' ? `<div class="tip mt">${t('quickTip')}</div>` : ''}</div>
   </div>
   <button class="btn btn-p mt2 ${crHasInput() ? 'go-pulse' : ''}" id="crGo" onclick="generate()">${t('make')}</button>
-  <a class="share-wa" href="https://wa.me/?text=${encodeURIComponent(t('shareMsg'))}" target="_blank" rel="noopener">${t('shareBtn')}</a>`;
+  <a class="share-wa" href="https://wa.me/?text=${encodeURIComponent(t('shareMsg'))}" target="_blank" rel="noopener">${t('shareBtn')}</a>`}`;
   if (CR.src === 'image') renderThumbs();
   if (CR.src === 'text') { const ta = $('#crText'); const up = () => { $('#cnt').textContent = t('chars', ta.value.length); CR.text = ta.value; autoHint(); crGlow(); }; ta.oninput = up; up(); }
   { const tp = $('#crTopic'); if (tp) tp.addEventListener('input', () => { CR.topic = tp.value; crGlow(); }); }
@@ -2866,6 +2892,134 @@ async function generate() {
     go('setView', set.id);
   } catch (e) { loading(false); sfx('no'); refund(tk); toast(aiError(e)); }
 }
+/* ===================== ذاكرلي للمعلم =====================
+   قسم خاص بالمعلم: يرفع درسه (صورة، ملف، نص، موضوع) ويضغط زراً فيحضّر له
+   خطة الحصة أو ورقة العمل أو الاختبار… كل زر = درس واحد من رصيده */
+let TMODE = false;
+const T_TOOLS = [
+  ['plan', '📋', 'خطة حصة كاملة', 'Full lesson plan'],
+  ['goals', '🎯', 'الأهداف ونواتج التعلّم', 'Objectives & outcomes'],
+  ['qs', '💬', 'أسئلة صفية ونقاش', 'Class questions'],
+  ['sheet', '📝', 'ورقة عمل + الحل', 'Worksheet + answers'],
+  ['quiz', '✅', 'اختبار قصير + الحل', 'Short quiz + answers'],
+  ['acts', '🎲', 'أنشطة وألعاب صفية', 'Class activities & games'],
+  ['board', '🧑‍🏫', 'ملخص السبورة', 'Board summary'],
+  ['diff', '🌱', 'تعليم متمايز', 'Differentiated tasks'],
+  ['hw', '🏠', 'واجب بيتي', 'Homework']
+];
+const tTool = k => T_TOOLS.find(x => x[0] === k);
+const tName = k => { const x = tTool(k); return x ? (LANG === 'ar' ? x[2] : x[3]) : ''; };
+const T_ASK = {
+  plan: 'خطة حصة صفية كاملة جاهزة للتنفيذ: بيانات الحصة (المبحث، الصف، عنوان الدرس، زمن الحصة)، الأهداف الخاصة بصياغة سلوكية قابلة للقياس، المفاهيم والمصطلحات، التعلّم القبلي، المواد والوسائل، ثم سير الحصة مقسّماً زمنياً (التمهيد/التهيئة، العرض والشرح خطوة بخطوة، أنشطة الطلاب، التقويم الختامي، الغلق) مع ذكر دور المعلم ودور الطالب والزمن بالدقائق لكل مرحلة بحيث يساوي المجموع زمن الحصة، ثم استراتيجيات التدريس والتقويم المستخدمة، ثم الواجب البيتي.',
+  goals: 'الأهداف ونواتج التعلّم للدرس: نتاجات عامة، ثم أهداف خاصة سلوكية قابلة للقياس مصنّفة حسب مستويات بلوم (تذكّر، فهم، تطبيق، تحليل، تقويم، إبداع)، ثم المفاهيم والمصطلحات الرئيسية مع تعريف قصير لكل منها، ثم المهارات والقيم والاتجاهات المستهدفة.',
+  qs: 'بنك أسئلة صفية يستخدمها المعلم أثناء الحصة: أسئلة تمهيدية لإثارة الاهتمام وربط الدرس بحياة الطالب، أسئلة أثناء الشرح للتحقق من الفهم، أسئلة نقاش وتفكير ناقد مفتوحة، أسئلة تفكير عليا، وأسئلة غلق سريعة (بطاقة خروج). اكتب تحت كل سؤال الإجابة المتوقعة باختصار.',
+  sheet: 'ورقة عمل للطلاب جاهزة للطباعة: رأس الورقة (الاسم، الصف، التاريخ، عنوان الدرس)، تعليمات قصيرة، ثم تمارين متنوعة ومتدرجة في الصعوبة (أكمل الفراغ، صح أو خطأ مع تصحيح الخطأ، اختيار من متعدد، صِل، أسئلة قصيرة، سؤال تطبيقي أو مسألة). بعد نهاية الورقة اكتب سطراً «— مفتاح الإجابة للمعلم —» ثم الإجابات كاملة مرقّمة.',
+  quiz: 'اختبار قصير (كويز) من 10 أسئلة جاهز للطباعة مع رأس الاختبار والعلامة الكلية وتوزيع العلامات: اختيار من متعدد (4 خيارات)، صح أو خطأ، وأسئلة إجابة قصيرة، متدرجة من السهل إلى الصعب. بعد نهاية الاختبار اكتب سطراً «— الإجابات النموذجية للمعلم —» ثم الإجابات مع العلامة لكل سؤال.',
+  acts: 'أنشطة وألعاب صفية تفاعلية للدرس (5 أنشطة على الأقل): لكل نشاط اكتب الاسم، الهدف، الزمن، المواد المطلوبة، عدد الطلاب أو طريقة التقسيم (فردي/أزواج/مجموعات)، خطوات التنفيذ، وطريقة التقويم. نوّع بين نشاط حركي، تعلّم تعاوني، لعبة تنافسية، لعب أدوار، ونشاط تفكير.',
+  board: 'ملخص السبورة: ما يكتبه المعلم على السبورة خلال الحصة، منظّماً وقصيراً وواضحاً: العنوان والتاريخ، النقاط الرئيسية المرقّمة، القواعد أو القوانين أو التعريفات المهمة، مثال محلول واحد أو أكثر، ومخطط بسيط يمكن رسمه بالنص إن أمكن. اجعله مختصراً بحيث يتسع لسبورة واحدة.',
+  diff: 'تعليم متمايز للدرس: ثلاثة مستويات من المهام والأنشطة (الطلاب الذين يحتاجون دعماً، الطلاب المتوسطون، الطلاب المتفوقون) لنفس الأهداف، مع أفكار علاجية للضعاف وإثرائية للمتفوقين، وأخطاء شائعة يقع فيها الطلاب في هذا الدرس وكيف يعالجها المعلم.',
+  hw: 'واجب بيتي للطلاب جاهز للطباعة أو الإرسال: من 5 إلى 8 أسئلة متنوعة ومتدرجة تثبّت أهداف الدرس، منها سؤال تطبيقي من حياة الطالب وسؤال إثرائي اختياري. بعد نهاية الواجب اكتب سطراً «— حلول الواجب للمعلم —» ثم الحلول.'
+};
+function tPrompt(kind) {
+  const grade = (S.tGrade || '').trim(), mins = S.tMins || 45, topic = CR.src === 'topic' ? CR.topic.trim() : '';
+  return `أنت مشرف تربوي ومعلم خبير في المنهاج الأردني، تحضّر للمعلم مادة جاهزة لحصته.
+${topic ? 'موضوع الدرس: ' + topic + '\n' : 'المادة المرفقة هي الدرس الذي سيشرحه المعلم.\n'}${grade ? 'الصف / المرحلة: ' + grade + '\n' : ''}زمن الحصة: ${mins} دقيقة.
+
+المطلوب: ${T_ASK[kind]}
+
+قواعد مهمة:
+- اعتمد على محتوى الدرس نفسه ولا تخرج عنه، وكن دقيقاً علمياً.
+- اكتب بلغة الدرس: إذا كان الدرس باللغة الإنجليزية (مادة اللغة الإنجليزية مثلاً) فاكتب كل شيء بالإنجليزية، وإلا فاكتب بالعربية الفصحى الواضحة.
+- التنسيق نص عادي فقط: عناوين الأقسام في سطر يبدأ بـ ## ، والنقاط في أسطر تبدأ بـ - ، والأسئلة مرقّمة 1. 2. 3. ، والتشديد بـ **نص**.
+- لا تستخدم جداول ولا HTML ولا رموز برمجية، ولا تكتب مقدمة أو خاتمة عن نفسك؛ ابدأ مباشرة بالمحتوى.`;
+}
+function teacherOpen() { sfx('tap'); TMODE = true; CR.lock = false; go('create'); }
+function teacherClose() { TMODE = false; CR.lock = false; go('home'); }
+function teacherPanel() {
+  const ar = LANG === 'ar', docs = (S.tdocs || []).slice(-6).reverse();
+  return `<div class="card col mt t-opts">
+    <div class="grid2" style="gap:10px">
+      <div><div class="label">${ar ? 'الصف / المرحلة' : 'Grade'}</div><input type="text" id="tGrade" dir="auto" placeholder="${ar ? 'مثال: السابع الأساسي' : 'e.g. Grade 7'}" value="${esc(S.tGrade || '')}" oninput="S.tGrade=this.value"></div>
+      <div><div class="label">${ar ? 'زمن الحصة' : 'Lesson time'}</div><div class="pills">${[40, 45, 90].map(m => `<button class="pill ${(S.tMins || 45) === m ? 'on' : ''}" onclick="crSave();S.tMins=${m};save();crRe()">${m} ${ar ? 'د' : 'min'}</button>`).join('')}</div></div>
+    </div>
+  </div>
+  <div class="label mt2" style="text-align:center">${ar ? 'اضغط ما تريد تحضيره 👇 (كل زر = درس واحد من رصيدك)' : 'Tap what you want prepared 👇 (each = 1 lesson)'}</div>
+  <div class="t-grid">${T_TOOLS.map(([k, e]) => `<button class="t-btn ${k === 'plan' ? 'main' : ''}" onclick="tGen('${k}')"><i>${e}</i><b>${tName(k)}</b></button>`).join('')}</div>
+  ${docs.length ? `<div class="h2 mt2">${ar ? '📂 تحضيراتي' : '📂 My preparations'}</div>
+  <div class="col">${docs.map(d => `<button class="t-doc-row" onclick="go('tdoc','${d.id}')"><i>${(tTool(d.kind) || [])[1] || '📄'}</i><span><b>${esc(d.title)}</b><small>${tName(d.kind)} · ${fmtDate(d.created)}</small></span></button>`).join('')}</div>` : ''}`;
+}
+async function tGen(kind) {
+  crSave();
+  if (isGuest()) guestGateSoft();
+  if (isGuest()) return;
+  const media = [];
+  if (CR.src === 'image') { if (!CR.images.length) return toast(t('needImg')); CR.images.forEach(d => media.push({ inline_data: { mime_type: 'image/jpeg', data: d } })); }
+  else if (CR.src === 'pdf' && CR.doc) media.push({ text: 'الدرس (من ملف Word):\n' + CR.doc.text.slice(0, 60000) });
+  else if (CR.src === 'pdf') { if (!CR.pdf) return toast(t('needPdf')); }
+  else if (CR.src === 'text') { if (CR.text.trim().length < 80) return toast(t('shortText')); media.push({ text: 'الدرس:\n' + CR.text.trim().slice(0, 60000) }); }
+  else if (CR.topic.trim().length < 3) return toast(t('needTopic'));
+  let tk;
+  try { tk = await getTicket('gen', CR.src === 'pdf' && !CR.doc ? lessonCost() : 1); } catch (e) { return toast(aiError(e)); }
+  if (CR.src === 'pdf' && !CR.doc) {
+    loading(true, t('ldUp'), { lesson: true });
+    try { media.push({ file_data: { mime_type: 'application/pdf', file_uri: await uploadPdf(CR.pdf) } }); }
+    catch (e) { loading(false); sfx('no'); refund(tk); return toast(aiError(e)); }
+  }
+  const ar = LANG === 'ar';
+  loading(true, ar ? ['أقرأ الدرس…', 'أحضّر ' + tName(kind) + '…', 'أرتّب المحتوى للطباعة…', 'لمسات أخيرة ✨'] : ['Reading the lesson…', 'Preparing ' + tName(kind) + '…', 'Formatting for print…', 'Final touches ✨']);
+  try {
+    const txt = String(await ai([{ role: 'user', parts: [...media, { text: tPrompt(kind) }] }], false, 16000)).trim();
+    if (txt.length < 80) throw new Error('JSON');
+    const base = CR.title.trim() || (CR.src === 'topic' ? CR.topic.trim() : '') || (txt.match(/^#+\s*(.{3,60})$/m) || [])[1] || (ar ? 'درس' : 'Lesson');
+    const d = { id: uid(), kind, title: base.replace(/\*+/g, '').trim(), grade: (S.tGrade || '').trim(), text: txt, created: Date.now() };
+    (S.tdocs ||= []).push(d); if (S.tdocs.length > 60) S.tdocs.shift();
+    loading(false); save(); sfx('win');
+    go('tdoc', d.id);
+  } catch (e) { loading(false); sfx('no'); refund(tk); toast(aiError(e)); }
+}
+function guestGateSoft() {
+  toast(LANG === 'ar' ? '👨‍🏫 ذاكرلي للمعلم يحتاج حساباً مجانياً – سجّل في 10 ثوانٍ' : '👨‍🏫 Teacher tools need a free account – sign up in 10 seconds');
+  ACC_TAB = 'reg'; ACC_NEXT = ['create']; go('account');
+}
+/* عرض التحضير: نص منسّق + طباعة/PDF + نسخ + واتساب */
+function tFmt(x) {
+  const lines = String(x).replace(/\r/g, '').split('\n'); let out = '', inList = false;
+  const il = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  for (let l of lines) {
+    const s = l.trim();
+    if (/^[-•*]\s+/.test(s)) { if (!inList) { out += '<ul>'; inList = true; } out += '<li>' + il(s.replace(/^[-•*]\s+/, '')) + '</li>'; continue; }
+    if (inList) { out += '</ul>'; inList = false; }
+    if (!s) continue;
+    if (/^#{1,6}\s/.test(s)) out += '<h3>' + il(s.replace(/^#+\s*/, '')) + '</h3>';
+    else if (/^[—–-]{1,3}\s.*\s[—–-]{1,3}$/.test(s)) out += '<div class="t-key">' + il(s) + '</div>';
+    else out += '<p>' + il(s) + '</p>';
+  }
+  return out + (inList ? '</ul>' : '');
+}
+function tdocView(id) {
+  const d = (S.tdocs || []).find(x => x.id === id), ar = LANG === 'ar';
+  if (!d) return go('create');
+  TMODE = true;
+  $('#app').innerHTML = `
+  <div class="top noprint"><button class="icon-btn" onclick="go('create')">${back()}</button><div class="h2">${(tTool(d.kind) || [])[1] || ''} ${tName(d.kind)}</div>${langBtn()}</div>
+  <div class="t-acts noprint">
+    <button class="btn btn-p" onclick="window.print()">🖨️ ${ar ? 'طباعة / PDF' : 'Print / PDF'}</button>
+    <button class="btn btn-o" onclick="tCopy('${d.id}')">📋 ${ar ? 'نسخ' : 'Copy'}</button>
+    <a class="btn btn-o" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent((d.title + '\n\n' + d.text.replace(/\*\*/g, '*').replace(/^#+\s*/gm, '▪️ ')).slice(0, 3500))}">💬 ${ar ? 'واتساب' : 'WhatsApp'}</a>
+  </div>
+  <article class="card t-paper mt" dir="auto">
+    <div class="t-head"><b>${esc(d.title)}</b><small>${tName(d.kind)}${d.grade ? ' · ' + esc(d.grade) : ''} · ${fmtDate(d.created)}</small></div>
+    ${tFmt(d.text)}
+    <div class="t-foot">${ar ? 'حُضّر بواسطة ذاكرلي للمعلم' : 'Prepared with Zakerlee for Teachers'} · zakerlee.com</div>
+  </article>
+  <div class="noprint" style="text-align:center;margin-top:12px"><button class="muted small" style="font-weight:800" onclick="if(confirmBox('${ar ? 'حذف هذا التحضير؟' : 'Delete this preparation?'}')){S.tdocs=S.tdocs.filter(x=>x.id!=='${d.id}');save();go('create')}">🗑️ ${ar ? 'حذف' : 'Delete'}</button></div>`;
+}
+async function tCopy(id) {
+  const d = (S.tdocs || []).find(x => x.id === id); if (!d) return;
+  const txt = d.title + '\n\n' + d.text.replace(/\*\*/g, '').replace(/^#+\s*/gm, '');
+  try { await navigator.clipboard.writeText(txt); toast(LANG === 'ar' ? '✅ تم النسخ' : '✅ Copied'); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('✅'); } catch (e2) {} ta.remove(); }
+}
 /* توليد الشرح والخريطة والأسئلة الكتابية لمجموعة قديمة */
 async function genExtras(id) {
   const s = getSet(id); if (!s) return;
@@ -2905,7 +3059,7 @@ function setView(id) {
     <div class="exam-row mt"><span>${t('examDate')}</span><input type="date" value="${esc(s.examDate || '')}" onchange="setExam('${s.id}',this.value)">${ei ? `<b>${ei}</b>` : ''}</div>
   </div>
   ${isGuest() && !s.demo ? `<button class="guest-bar mt" onclick="ACC_TAB='reg';ACC_NEXT=['setView','${s.id}'];go('account')">🎁 ${LANG === 'ar' ? 'احفظ درسك وخذ درسين هدية – سجّل مجاناً' : 'Save your lesson + 2 free lessons – sign up free'} <b>${back() === '→' ? '←' : '→'}</b></button>` : ''}
-  <button class="new-lesson-btn mt" onclick="sfx('tap');CR.lock=false;go('create')">✨ ${LANG === 'ar' ? 'درس جديد' : 'New lesson'}<small>${LANG === 'ar' ? 'صوّر صفحة أو ارفع ملفاً أو الصق نصاً' : 'Snap a page, upload a file or paste text'}</small></button>
+  <button class="new-lesson-btn mt" onclick="sfx('tap');TMODE=false;CR.lock=false;go('create')">✨ ${LANG === 'ar' ? 'درس جديد' : 'New lesson'}<small>${LANG === 'ar' ? 'صوّر صفحة أو ارفع ملفاً أو الصق نصاً' : 'Snap a page, upload a file or paste text'}</small></button>
   <div class="col mt">
     <div class="grid2">
       <button class="big-action vert" style="background:var(--ba-navy)" onclick="go('lessonView','${s.id}')"><div class="ic">📖</div><div><b>${t('lessonT')}</b><small>${t('lessonSub')}</small></div></button>

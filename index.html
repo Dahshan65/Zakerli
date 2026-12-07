@@ -1611,7 +1611,9 @@ function accountView() {
     ${reg ? `<div><div class="label">${t('phone')}</div><input type="tel" id="aPh" dir="ltr" inputmode="tel" placeholder="07XXXXXXXX" class="pw-in"><div class="muted small" style="margin-top:5px">${t('phoneHint')}</div></div>` : ''}
     <button class="btn btn-p" id="aBtn" onclick="doAccount()">${reg ? t('doReg') : t('doLog')}</button>
   </div>
+  <div id="googleSignIn" class="mt"></div>
   ${reg ? `<div class="tip mt">${t('trialLeft', CONFIG.FREE_USES, CONFIG.FREE_USES)}</div>` : ''}`;
+  void mountGoogleSignIn(false);
 }
 async function doAccount() {
   const reg = ACC_TAB === 'reg', u = $('#aU').value.trim().toLowerCase(), p = $('#aP').value;
@@ -1621,22 +1623,99 @@ async function doAccount() {
   const b = $('#aBtn'); b.disabled = true;
   try {
     const r = await callApi(reg ? { action: 'register', u, p, name: S.user ? S.user.name : '', phone: $('#aPh').value.trim(), device: S.deviceId, ref: getRef(), fp: devFp() } : { action: 'login', u, p, device: S.deviceId });
-    const carry = guestCarry();
-    S.auth = { u, token: r.token, me: r.me };
-    await enterUser(u); guestMerge(carry);
-    if (S.user && !S.user.name) S.user.name = (r.me && r.me.name) || u;
-    if (!S.user) { S.user = { name: (r.me && r.me.name) || u, stage: ONB.stage }; if (!S.sets.length) S.sets.push(LANG === 'ar' ? demoAr() : demoEn()); }
-    save(); sfx('win');
-    toast(reg ? t('regOk') : t('logOk'));
-    if (reg) { track('CompleteRegistration'); confetti(); setTimeout(welcomeTrial, 700); }
-    const nx = ACC_NEXT; ACC_NEXT = null;
-    if (nx && nx[0] && !['account', 'activate', 'onb'].includes(nx[0])) go(nx[0], nx[1]); else go('home');
+    await finishAccount(r, u, reg);
   } catch (e) {
     sfx('no'); b.disabled = false;
     const k = 'e_' + e.message;
     toast(TR.ar[k] ? t(k, (e.data && e.data.max) || 3) : aiError(e));
   }
 }
+async function finishAccount(r, u, reg) {
+  const carry = guestCarry();
+  S.auth = { u, token: r.token, me: r.me };
+  await enterUser(u); guestMerge(carry);
+  if (S.user && !S.user.name) S.user.name = (r.me && r.me.name) || u;
+  if (!S.user) { S.user = { name: (r.me && r.me.name) || u, stage: ONB.stage }; if (!S.sets.length) S.sets.push(LANG === 'ar' ? demoAr() : demoEn()); }
+  save(); sfx('win');
+  toast(reg ? t('regOk') : t('logOk'));
+  if (reg) { track('CompleteRegistration'); confetti(); setTimeout(welcomeTrial, 700); }
+  const nx = ACC_NEXT; ACC_NEXT = null;
+  if (nx && nx[0] && !['account', 'activate', 'onb'].includes(nx[0])) go(nx[0], nx[1]); else go('home');
+}
+
+let googleIdentityScript;
+function loadGoogleIdentity() {
+  if (window.google?.accounts?.id) return Promise.resolve(window.google.accounts.id);
+  if (!googleIdentityScript) googleIdentityScript = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://accounts.google.com/gsi/client';
+    script.async = true;
+    script.onload = () => resolve(window.google.accounts.id);
+    script.onerror = () => {
+      script.remove();
+      googleIdentityScript = null;
+      reject(new Error('google_unavailable'));
+    };
+    document.head.append(script);
+  });
+  return googleIdentityScript;
+}
+
+async function mountGoogleSignIn(link) {
+  const slot = $('#googleSignIn');
+  const session = S.auth?.token || '';
+  const register = !link && ACC_TAB === 'reg';
+  if (!slot || link !== Boolean(session)) return;
+  const current = () => slot.isConnected && (S.auth?.token || '') === session;
+  try {
+    const challenge = await callApi({ action: 'google_challenge', token: session });
+    if (!current() || !challenge.clientId || !challenge.nonce) return;
+    const identity = await loadGoogleIdentity();
+    if (!current()) return;
+    const button = document.createElement('div');
+    const hint = document.createElement('p');
+    hint.className = 'muted small';
+    hint.textContent = link
+      ? ppText('اربط Google بهذا الحساب لاستخدامه في الدخول لاحقًا.', 'Link Google to this account for future sign-ins.')
+      : ppText('لديك حساب؟ ادخل باسم المستخدم أولًا، ثم اربط Google من ملفك الشخصي.', 'Already have an account? Sign in with your username first, then link Google from your profile.');
+    slot.replaceChildren(hint, button);
+    identity.initialize({
+      client_id: challenge.clientId,
+      nonce: challenge.nonce,
+      callback: async ({ credential }) => {
+        if (!current() || slot.dataset.busy || !credential) return;
+        slot.dataset.busy = '1';
+        try {
+          const r = await callApi({ action: link ? 'google_link' : register ? 'google_register' : 'google_login',
+            credential, nonce: challenge.nonce, token: session,
+            device: S.deviceId, fp: devFp(), ref: getRef() });
+          if (!current()) return;
+          if (link) {
+            toast(ppText('تم ربط Google بحسابك.', 'Google was linked to your account.'));
+            await refreshMe(false);
+            if (current()) profileView();
+          } else {
+            await finishAccount(r, r.me.u, r.created === true);
+          }
+        } catch (e) {
+          if (!current()) return;
+          const message = e.message === 'google_unlinked'
+            ? ppText('حساب Google غير مرتبط. ادخل باسم المستخدم أولًا، أو اختر إنشاء حساب جديد.', 'This Google account is not linked. Sign in with your username first, or choose to create an account.')
+            : ppText('تعذّر إكمال الدخول باستخدام Google. حاول مجددًا.', 'Google sign-in could not complete. Please try again.');
+          toast(message);
+          slot.replaceChildren();
+          delete slot.dataset.busy;
+          void mountGoogleSignIn(link);
+        }
+      }
+    });
+    identity.renderButton(button, { theme: 'outline', size: 'large',
+      text: link ? 'continue_with' : register ? 'signup_with' : 'signin_with', locale: LANG });
+  } catch {
+    // Password sign-in remains available when Google sign-in is unavailable.
+  }
+}
+
 async function logout() {
   if (!confirmBox(t('logoutQ'))) return;
   await leaveUser();
@@ -3557,6 +3636,7 @@ function profileView() {
   const sw = (k, l) => `<div class="list-row"><span>${t(l)}</span><button class="switch ${S.settings[k] ? 'on' : ''}" onclick="S.settings['${k}']=!S.settings['${k}'];applyTheme();save();go('profileView')"></button></div>`;
   $('#app').innerHTML = `<div class="top"><div class="h1">${t('prof')}</div>${langBtn()}</div>
   ${accCard()}
+  ${S.auth?.token ? '<div id="googleSignIn" class="mt"></div>' : ''}
   <div class="card col mt">
     <div><div class="label">${t('langL')}</div>${langPills("go('profileView')")}</div>
     <div><div class="label">${t('name')}</div><input type="text" value="${esc(S.user.name)}" maxlength="25" onchange="S.user.name=this.value.trim()||S.user.name;save();toast(t('saved'))"></div>
@@ -3575,6 +3655,7 @@ function profileView() {
     <div class="mt"><a href="${CONFIG.INSTAGRAM}" target="_blank">${t('insta')}</a></div>
     <div class="mt small">${LANG === 'ar' ? '<a href="pricing.html">الأسعار</a> · <a href="terms.html">شروط الاستخدام</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="refund.html">سياسة الاسترجاع</a>' : '<a href="pricing.html">Pricing</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refund Policy</a>'}</div>
   </div>`;
+  if (S.auth?.token) void mountGoogleSignIn(true);
 }
 function accCard() {
   const m = meNow();

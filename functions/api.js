@@ -62,7 +62,10 @@ const googleAuth = googleAuthHandler({
 });
 
 export async function onRequestPost({ request, env }) {
-  const reply = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
+  const reply = (body, status = 200) => Response.json(
+    body.diagnostic ? { error: body.error + ':' + body.diagnostic } : body,
+    { status, headers: { 'Cache-Control': 'no-store' } }
+  );
   const origin = new URL(request.url).origin;
   if (origin !== 'https://zakerlee-google-preview.pages.dev' ||
       request.headers.get('Origin') !== origin || env.GOOGLE_AUTH_ORIGINS !== origin ||

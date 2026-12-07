@@ -67,6 +67,7 @@ export async function onRequestPost({ request, env }) {
   if (origin !== 'https://zakerlee-google-preview.pages.dev' ||
       request.headers.get('Origin') !== origin || env.GOOGLE_AUTH_ORIGINS !== origin ||
       !env.PAYMENTS_DB) return reply({ error: 'preview_origin' }, 403);
+  if (Number(request.headers.get('Content-Length')) > 12000) return reply({ error: 'preview_payload' }, 413);
   const raw = await request.text();
   if (raw.length > 12000) return reply({ error: 'preview_payload' }, 413);
   let body;

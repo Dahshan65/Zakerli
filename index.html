@@ -757,10 +757,6 @@ body.desk #app{padding-bottom:60px}
 .study-demo-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:10px 12px;border:0;border-radius:14px;background:#153c78;color:#fff;font:inherit;font-weight:800;text-align:center;cursor:pointer}
 .study-demo-button:hover{background:#102f60}
 #googleSignInLanding{width:100%;min-height:44px}
-@media(min-width:1024px){
-  #app.wide .lg-grid{grid-template-areas:"log log log" "vid pr faq"}
-  #app.wide .lg-grid .lg-auth-card{width:min(100%,620px);justify-self:center}
-}
 .study-demo-button:focus-visible,.study-signin:focus-visible{outline:3px solid #3877ce;outline-offset:3px}
 .study-preview .sp-ways{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.study-preview .sp-ways span{white-space:nowrap;font-size:13px;font-weight:700;color:#1e4f9c;background:#e3edfb;border-radius:99px;padding:4px 10px}
 .study-preview .sp-tag{margin:10px 0 0;text-align:center;font-weight:800;font-size:15px;color:#153c78}
@@ -785,6 +781,48 @@ body.desk #app{padding-bottom:60px}
 @media (max-width:340px){.study-benefits{grid-template-columns:1fr}}
 .study-preview .study-preview-note{margin:7px 0 0;text-align:center;font-size:12px}
 .study-signin{padding:8px;border:0;background:none;color:var(--p);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+
+/* مسافات صفحة الترحيب في متصفح الويب */
+body.v-onb #app.wide{padding:clamp(10px,2vw,22px) clamp(12px,2.6vw,22px) calc(24px + env(safe-area-inset-bottom))}
+#app.wide .lg{min-height:0;justify-content:flex-start}
+#app.wide .lg-banner-frame{max-width:1000px;padding-block-end:0}
+body.v-onb #app.wide .lg-grid{gap:clamp(12px,1.6vw,20px);margin-top:clamp(12px,1.6vw,20px)}
+#app.wide .lg-grid .lg-auth-card{margin:0;padding:clamp(14px,2vw,22px);gap:8px}
+#app.wide .lg-auth-card .study-preview{padding:clamp(14px,2.1vw,24px)}
+#app.wide .lg-auth-card .study-preview>p{margin:8px 0 0;font-size:clamp(14px,1.4vw,16px);line-height:1.7}
+#app.wide .lg-auth-card .lg-free-cta{margin-top:2px;font-size:clamp(15px,1.5vw,17px)}
+#app.wide .lg-auth-card .study-preview-note,#app.wide .lg-auth-card .lg-links{margin:0}
+#app.wide .lg-auth-card .study-signin{min-height:44px}
+#app.wide .lg-auth-card .lg-get{flex-wrap:wrap;justify-content:center}
+#app.wide .lg-box{min-width:0;padding:clamp(14px,1.8vw,20px)}
+#app.wide .lg-h{margin-bottom:10px}
+#app.wide .lg-cat-g{gap:clamp(8px,1.4vw,14px)}
+#app.wide .lg-cta{margin-top:clamp(18px,2.4vw,26px)}
+#app.wide .lg .lg-foot{margin:12px 0 4px}
+
+@media(max-width:640px){
+  #app.wide .lg-banner-frame .lg-gift{top:9px;width:clamp(60px,16vw,68px);padding-inline:6px;font-size:clamp(10px,2.8vw,12px);line-height:1.1}
+}
+
+@media(min-width:960px){
+  #app.wide .lg-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"log log" "vid pr" "faq faq"}
+  #app.wide .lg-grid .lg-auth-card{
+    display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+    grid-template-areas:"intro start" "intro note" "intro google" "intro signin";
+    column-gap:clamp(16px,2.6vw,32px);
+  }
+  #app.wide .lg-auth-card .study-preview{grid-area:intro;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+  #app.wide .lg-auth-card .study-preview h1{text-align:start;font-size:clamp(25px,2.4vw,32px)}
+  #app.wide .lg-auth-card .lg-free-cta{grid-area:start}
+  #app.wide .lg-auth-card .study-preview-note{grid-area:note;justify-self:center}
+  #googleSignInLanding{grid-area:google}
+  #app.wide .lg-auth-card .lg-links{grid-area:signin}
+  #app.wide .lg-vid,#app.wide .lg-pr{align-self:stretch}
+  #app.wide .lg-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+  #app.wide .lg-steps div{align-items:flex-start;padding:8px;gap:6px;font-size:13px}
+  #app.wide .lg-steps b{flex-basis:22px;height:22px;font-size:12px}
+  #app.wide .lg-faqbox .lg-faq{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 
 @media (max-width:600px) {
   body.v-home #app{width:100%;padding-inline:clamp(10px,3vw,16px);overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}

@@ -1713,8 +1713,15 @@ async function mountGoogleSignIn(link, overlayMode) {
         }
       }
     });
-    identity.renderButton(button, { theme: 'outline', size: 'large',
-      text: link ? 'continue_with' : register ? 'signup_with' : 'signin_with', locale: LANG });
+    const buttonWidth = Math.min(400, Math.floor(slot.clientWidth));
+    button.className = 'google-sign-in-button';
+    button.style.width = buttonWidth + 'px';
+    button.style.marginInline = 'auto';
+    identity.renderButton(button, {
+      type: 'standard', theme: 'outline', size: 'large', shape: 'rectangular',
+      logo_alignment: 'left', width: String(buttonWidth),
+      text: link ? 'continue_with' : register ? 'signup_with' : 'signin_with', locale: LANG
+    });
   } catch {
     // Password sign-in remains available when Google sign-in is unavailable.
   }

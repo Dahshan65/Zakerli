@@ -5,8 +5,6 @@ const keyUrls = [
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 let keyCache;
-// Temporary preview fallback from Google's public JWKS endpoint.
-const previewKeys = {"keys":[{"alg":"RS256","kid":"943a3a5d7d919625a454e489b75c29adab57acba","kty":"RSA","e":"AQAB","use":"sig","n":"pIpnzA2ezyEERJSxiqpLBmMeIqATH-V6iuBtKIibXEyYovujrx8niqTeO6RIyXT6uDUUv0V2kJ8V_iWYFxzXY1BqK9IfcAmjg0XUDoyTVkoyLsF0gj299LH-zw5vCvy8jmamFIZKAbKcQ5hpHvSittM1vl-6vVL-i2GxyGbMA9aY6Hq15NylS1t7ELTYfQimlnvxcb7_DM0cuS5U1SfbCZMCpKhh0nrSlYds240oxpCJOV2rBahs_Ea5c7tezS1nwVC9W_E-bR9TF6BHkC_fv-E8DcWfkI_6geaJzBhINNxBfjx-w1-WUp2Jz3YYFWEfeQjxMqu-Fg6cGxwk7V16uQ"},{"n":"7O_xgke58DhpSDJRmIMm-u4fcgxyybcqhkKLHesjVvRuhcxYWFUDkb4elTCgEZGH35JXHK0BDZzA1IDuNdum6wnHFC9emCtE0j781ZPVdpK40qBB_tCk05iJrBaeL92Ep4AznwgCUI0ETQkZHnRcHDn2u-XDlABu1a9nfi3ZNL-JYZEBioielRWvIST64Q7EADp8VglvLQTTNcIYXYSoySBlI4YLipMwJYlw49Skac2IunodvJB6z8Z8VcZKvM87uC00CZMfi6ZuIN7Qjval66BIgamM4sJ6W6aUHDFfCiDOuEQtsXo5ItWg70fItLeTpss1_pJdxkM0nzfx6ccmQQ","e":"AQAB","kty":"RSA","alg":"RS256","kid":"9e7b714e8bfb4ef03bac2570eb322bfb7d686ee9","use":"sig"}],"expires":1796626544000};
 
 function decode(value) {
   return Uint8Array.from(atob(value.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(value.length / 4) * 4, '=')), c => c.charCodeAt(0));
@@ -97,18 +95,7 @@ export function googleAuthHandler({ getAcc, makeToken, readToken, hmac, rand, me
       .bind(nonce, origin, sessionHash, now).first();
     if (!challenge) return reply({ error: 'google_challenge' }, 409);
     let invalidReason;
-    const loadKey = origin === 'https://zakerlee-google-preview.pages.dev' ? async kid => {
-      try {
-        const currentKey = await googleKey(kid);
-        if (currentKey) return currentKey;
-      } catch (error) {
-        if (previewKeys.expires <= Date.now() || !previewKeys.keys.some(key => key.kid === kid)) throw error;
-      }
-      if (previewKeys.expires <= Date.now()) return null;
-      const jwk = previewKeys.keys.find(key => key.kid === kid && key.kty === 'RSA' && key.use === 'sig');
-      return jwk ? crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']) : null;
-    } : googleKey;
-    const claims = await verifyGoogleCredential(body.credential, env.GOOGLE_CLIENT_ID, nonce, loadKey,
+    const claims = await verifyGoogleCredential(body.credential, env.GOOGLE_CLIENT_ID, nonce, undefined,
       reason => { invalidReason = reason; });
     if (!claims) return reply({ error: 'google_credential', ...(origin === 'https://zakerlee-google-preview.pages.dev' && { diagnostic: invalidReason }) }, 401);
     const consumed = await db.prepare('DELETE FROM google_sign_in_challenges WHERE nonce = ? AND origin = ? AND session_hash = ? AND expires > ?')

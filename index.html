@@ -2287,7 +2287,7 @@ function onboarding() {
         <button type="button" class="study-demo-button lg-free-cta" onclick="openGiftRegistration()">${LANG === 'ar' ? 'أنشئ حسابًا مجانيًا' : 'Create a free account'}</button>
         <p class="study-preview-note">${LANG === 'ar' ? 'سجّل باستخدام Google أو اسم المستخدم، وابدأ بثلاثة دروس مجانية.' : 'Sign up with Google or a username and start with three free lessons.'}</p>
         <div class="lg-links"><button type="button" class="study-signin" onclick="sfx('tap');openAuth('log')">${LANG === 'ar' ? 'تسجيل الدخول' : 'Sign in'}</button></div>
-        ${inApp ? '' : `<div class="lg-get"><span>${t('lgGet')}</span><a href="https://github.com/Dahshan65/Zakerli/releases/latest/download/zakerli.apk" target="_blank" rel="noopener">🤖 ${t('lgAnd')}</a><button type="button" onclick="iosHelp()">🍎 ${t('lgIos')}</button></div>`}
+        ${inApp ? '' : `<div class="lg-get"><span>${t('lgGet')}</span><a href="https://github.com/Dahshan65/Zakerli/releases/download/v1.0.5/zakerli.apk" target="_blank" rel="noopener">🤖 ${t('lgAnd')}</a><button type="button" onclick="iosHelp()">🍎 ${t('lgIos')}</button></div>`}
       </div>
 
       ${inApp ? '' : `<section class="lg-box lg-vid">
@@ -2301,7 +2301,7 @@ function onboarding() {
         <div class="lg-dl">
           <div class="lg-dl-t">📲 ${LANG === 'ar' ? 'حمّل تطبيق ذاكرلي على هاتفك' : 'Get the Zakerlee app on your phone'}</div>
           <div class="lg-dl-b">
-            <a class="dl-and" href="https://github.com/Dahshan65/Zakerli/releases/latest/download/zakerli.apk" target="_blank" rel="noopener"><i>🤖</i><span><small>${LANG === 'ar' ? 'حمّل للأندرويد' : 'Download for'}</small>${LANG === 'ar' ? 'أندرويد' : 'Android'}</span></a>
+            <a class="dl-and" href="https://github.com/Dahshan65/Zakerli/releases/download/v1.0.5/zakerli.apk" target="_blank" rel="noopener"><i>🤖</i><span><small>${LANG === 'ar' ? 'حمّل للأندرويد' : 'Download for'}</small>${LANG === 'ar' ? 'أندرويد' : 'Android'}</span></a>
             <button type="button" class="dl-ios" onclick="iosHelp()"><i>🍎</i><span><small>${LANG === 'ar' ? 'ثبّته على' : 'Install on'}</small>${LANG === 'ar' ? 'آيفون' : 'iPhone'}</span></button>
           </div>
         </div>
@@ -2351,7 +2351,7 @@ function onboarding() {
       <div class="lg-h big">${t('lgCtaT')}</div>
       <div class="lg-cta-b">
         <button class="btn lg-btn" onclick="lgToLogin()">${t('onbLogBtn')}</button>
-        ${/ZakerliApp/.test(navigator.userAgent) ? '' : `<a class="btn lg-btn2" href="https://github.com/Dahshan65/Zakerli/releases/latest/download/zakerli.apk" target="_blank" rel="noopener">🤖 ${t('lgApk')}</a>`}
+        ${/ZakerliApp/.test(navigator.userAgent) ? '' : `<a class="btn lg-btn2" href="https://github.com/Dahshan65/Zakerli/releases/download/v1.0.5/zakerli.apk" target="_blank" rel="noopener">🤖 ${t('lgApk')}</a>`}
         <button class="btn lg-btn2" onclick="iosHelp()">🍎 ${t('lgIosBtn')}</button>
         <a class="btn lg-wa" href="https://wa.me/${CONFIG.WHATSAPP}" target="_blank" rel="noopener">💬 ${t('lgWa')}</a>
       </div>

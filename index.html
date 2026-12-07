@@ -1719,7 +1719,8 @@ async function mountGoogleSignIn(link, overlayMode) {
     button.style.marginInline = 'auto';
     identity.renderButton(button, {
       type: 'standard', theme: 'outline', size: 'large', shape: 'rectangular',
-      logo_alignment: 'left', width: String(buttonWidth),
+      // The Google iframe adds 20px around its configured button width.
+      logo_alignment: 'left', width: String(Math.max(1, buttonWidth - 20)),
       text: link ? 'continue_with' : register ? 'signup_with' : 'signin_with', locale: LANG
     });
   } catch {

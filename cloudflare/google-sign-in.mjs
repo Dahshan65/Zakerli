@@ -4,7 +4,7 @@ const decoder = new TextDecoder();
 let keyCache;
 
 function decode(value) {
-  return Uint8Array.from(atob(value.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  return Uint8Array.from(atob(value.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(value.length / 4) * 4, '=')), c => c.charCodeAt(0));
 }
 
 async function googleKey(kid) {
@@ -20,27 +20,34 @@ async function googleKey(kid) {
   return crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
 }
 
-export async function verifyGoogleCredential(credential, clientId, nonce, loadKey = googleKey) {
+export async function verifyGoogleCredential(credential, clientId, nonce, loadKey = googleKey, diagnostic = () => {}) {
+  const reject = reason => { diagnostic(reason); return null; };
   if (typeof credential !== 'string' || credential.length > 8192 ||
-      !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(credential)) return null;
+      !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(credential)) return reject('format');
   const [header, payload, signature] = credential.split('.');
+  let phase = 'header';
   try {
     const { alg, kid } = JSON.parse(decoder.decode(decode(header)));
-    if (alg !== 'RS256' || typeof kid !== 'string' || !kid) return null;
+    if (alg !== 'RS256' || typeof kid !== 'string' || !kid) return reject('header');
+    phase = 'keys';
     const key = await loadKey(kid);
-    if (!key || !await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, decode(signature),
-      encoder.encode(header + '.' + payload))) return null;
+    if (!key) return reject('key_missing');
+    phase = 'signature';
+    if (!await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, decode(signature),
+      encoder.encode(header + '.' + payload))) return reject('signature');
+    phase = 'claims';
     const claims = JSON.parse(decoder.decode(decode(payload)));
     const now = Math.floor(Date.now() / 1000);
-    if (!['accounts.google.com', 'https://accounts.google.com'].includes(claims.iss) ||
-        claims.aud !== clientId || (claims.azp && claims.azp !== clientId) ||
-        !Number.isSafeInteger(claims.exp) || claims.exp <= now ||
-        !Number.isSafeInteger(claims.iat) || claims.iat > now + 60 ||
-        claims.nonce !== nonce || claims.email_verified !== true ||
-        typeof claims.sub !== 'string' || !/^[\w-]{1,255}$/.test(claims.sub)) return null;
+    if (!['accounts.google.com', 'https://accounts.google.com'].includes(claims.iss)) return reject('issuer');
+    if (claims.aud !== clientId || (claims.azp && claims.azp !== clientId)) return reject('audience');
+    if (!Number.isSafeInteger(claims.exp) || claims.exp <= now ||
+        !Number.isSafeInteger(claims.iat) || claims.iat > now + 60) return reject('time');
+    if (claims.nonce !== nonce) return reject('nonce');
+    if (claims.email_verified !== true) return reject('email_verified');
+    if (typeof claims.sub !== 'string' || !/^[\w-]{1,255}$/.test(claims.sub)) return reject('subject');
     return claims;
   } catch {
-    return null;
+    return reject(phase);
   }
 }
 
@@ -73,8 +80,10 @@ export function googleAuthHandler({ getAcc, makeToken, readToken, hmac, rand, me
     const challenge = await db.prepare('SELECT 1 AS valid FROM google_sign_in_challenges WHERE nonce = ? AND origin = ? AND session_hash = ? AND expires > ?')
       .bind(nonce, origin, sessionHash, now).first();
     if (!challenge) return reply({ error: 'google_challenge' }, 409);
-    const claims = await verifyGoogleCredential(body.credential, env.GOOGLE_CLIENT_ID, nonce);
-    if (!claims) return reply({ error: 'google_credential' }, 401);
+    let invalidReason;
+    const claims = await verifyGoogleCredential(body.credential, env.GOOGLE_CLIENT_ID, nonce, undefined,
+      reason => { invalidReason = reason; });
+    if (!claims) return reply({ error: 'google_credential', ...(origin === 'https://zakerlee-google-preview.pages.dev' && { diagnostic: invalidReason }) }, 401);
     const consumed = await db.prepare('DELETE FROM google_sign_in_challenges WHERE nonce = ? AND origin = ? AND session_hash = ? AND expires > ?')
       .bind(nonce, origin, sessionHash, Date.now()).run();
     if (consumed.meta.changes !== 1) return reply({ error: 'google_challenge' }, 409);

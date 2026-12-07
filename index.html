@@ -1661,10 +1661,10 @@ function loadGoogleIdentity() {
   return googleIdentityScript;
 }
 
-async function mountGoogleSignIn(link) {
-  const slot = $('#googleSignIn');
+async function mountGoogleSignIn(link, overlayMode) {
+  const slot = $(overlayMode ? '#googleSignInOverlay' : '#googleSignIn');
   const session = S.auth?.token || '';
-  const register = !link && ACC_TAB === 'reg';
+  const register = !link && (overlayMode || ACC_TAB) === 'reg';
   if (!slot || link !== Boolean(session)) return;
   const current = () => slot.isConnected && (S.auth?.token || '') === session;
   try {
@@ -1694,6 +1694,9 @@ async function mountGoogleSignIn(link) {
             toast(ppText('تم ربط Google بحسابك.', 'Google was linked to your account.'));
             await refreshMe(false);
             if (current()) profileView();
+          } else if (overlayMode) {
+            S.remember = register || $('#oRem')?.checked !== false;
+            await finishOverlayAccount(r, r.me.u, r.created === true);
           } else {
             await finishAccount(r, r.me.u, r.created === true);
           }
@@ -1705,7 +1708,7 @@ async function mountGoogleSignIn(link) {
           toast(message);
           slot.replaceChildren();
           delete slot.dataset.busy;
-          void mountGoogleSignIn(link);
+          void mountGoogleSignIn(link, overlayMode);
         }
       }
     });
@@ -2500,8 +2503,10 @@ function renderAuth() {
     <button type="button" class="auth-x" onclick="closeAuth()" aria-label="${t('close')}">✕</button>
     <div class="auth-tabs">${tabs.map(([k, i, l]) => `<button type="button" class="${m === k ? 'on' : ''}" onclick="authTab('${k}')"><i>${i}</i>${l}</button>`).join('')}</div>
     ${PI_NEXT ? `<div class="tip" style="text-align:center;line-height:1.8">💳 ${t('piBack', planName(SEL_PLAN))}<br><button type="button" class="onb-guest" style="margin-top:4px" onclick="PI_NEXT=false;closeAuth();go('payInfo')">${back()} ${t('piBackBtn')}</button></div>` : ''}
+    ${m === 'forgot' ? '' : '<div id="googleSignInOverlay" class="mt"></div>'}
     ${body}
   </div>`;
+  if (m !== 'forgot') void mountGoogleSignIn(false, m);
   setTimeout(() => { const f = $('#oU'); if (f && !f.value) f.focus({ preventScroll: true }); else if ($('#oP') && f) $('#oP').focus({ preventScroll: true }); }, 120);
 }
 function doForgot() {
@@ -2531,22 +2536,26 @@ async function doOnb(mode) {
   const btns = [$('#oLog'), $('#oReg')].filter(Boolean); btns.forEach(b => b.disabled = true);
   try {
     const r = await callApi(reg ? { action: 'register', u, p, name: u, phone, device: S.deviceId, ref: getRef(), fp: devFp() } : { action: 'login', u, p, device: S.deviceId });
-    ONB_MODE = 'log'; closeAuth();
-    const carry = guestCarry();
-    S.auth = { u, token: r.token, me: r.me }; S.lastU = u;
-    await enterUser(u); guestMerge(carry);
-    S.user = S.user && S.user.name ? S.user : { name: (r.me && r.me.name) || u, stage: ONB.stage }; S.lang = LANG;
-    if (!S.sets.length) S.sets.push(LANG === 'ar' ? demoAr() : demoEn());
-    save(); sfx('win');
-    toast(reg ? t('regOk') : t('logOk'));
-    if (PI_NEXT) { PI_NEXT = false; if (reg) confetti(); go('payInfo'); setTimeout(() => { const s2 = document.querySelectorAll('.pi-step')[1]; s2 && s2.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 400); return; }   // نكمل خطوات الدفع
-    if (reg) { track('CompleteRegistration'); confetti(); setTimeout(welcomeTrial, 700); }
-    if (PENDING_CH) { const c = PENDING_CH; PENDING_CH = null; openChallenge(c); } else go('home');
+    await finishOverlayAccount(r, u, reg);
   } catch (e) {
     sfx('no'); btns.forEach(b => b.disabled = false);
     const k = 'e_' + e.message;
     toast(TR.ar[k] ? t(k, (e.data && e.data.max) || 3) : aiError(e));
   }
+}
+
+async function finishOverlayAccount(r, u, reg) {
+  ONB_MODE = 'log'; closeAuth();
+  const carry = guestCarry();
+  S.auth = { u, token: r.token, me: r.me }; S.lastU = u;
+  await enterUser(u); guestMerge(carry);
+  S.user = S.user && S.user.name ? S.user : { name: (r.me && r.me.name) || u, stage: ONB.stage }; S.lang = LANG;
+  if (!S.sets.length) S.sets.push(LANG === 'ar' ? demoAr() : demoEn());
+  save(); sfx('win');
+  toast(reg ? t('regOk') : t('logOk'));
+  if (PI_NEXT) { PI_NEXT = false; if (reg) confetti(); go('payInfo'); setTimeout(() => { const s2 = document.querySelectorAll('.pi-step')[1]; s2 && s2.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 400); return; }   // نكمل خطوات الدفع
+  if (reg) { track('CompleteRegistration'); confetti(); setTimeout(welcomeTrial, 700); }
+  if (PENDING_CH) { const c = PENDING_CH; PENDING_CH = null; openChallenge(c); } else go('home');
 }
 
 /* ---------------- الرئيسية ---------------- */

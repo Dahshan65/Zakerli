@@ -1,4 +1,7 @@
-const keyUrl = 'https://www.googleapis.com/oauth2/v3/certs';
+const keyUrls = [
+  'https://www.googleapis.com/oauth2/v3/certs',
+  'https://www.googleapis.com/oauth2/v2/certs'
+];
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 let keyCache;
@@ -11,11 +14,21 @@ function decode(value) {
 
 async function googleKey(kid) {
   if (!keyCache || keyCache.expires <= Date.now()) {
-    const response = await fetch(keyUrl, { redirect: 'error', signal: AbortSignal.timeout(5000) });
-    if (!response.ok) throw new Error('google_keys');
-    const { keys } = await response.json();
-    const age = /(?:^|,\s*)max-age=(\d+)/i.exec(response.headers.get('cache-control') || '');
-    keyCache = { keys, expires: Date.now() + Math.min(Number(age?.[1] || 60), 3600) * 1000 };
+    let error;
+    for (const url of keyUrls) {
+      try {
+        const response = await fetch(url, { headers: { Accept: 'application/json' }, redirect: 'manual' });
+        if (!response.ok) throw new Error('keys_http_' + response.status);
+        const { keys } = await response.json();
+        if (!Array.isArray(keys) || !keys.length) throw new Error('keys_response');
+        const age = /(?:^|,\s*)max-age=(\d+)/i.exec(response.headers.get('cache-control') || '');
+        keyCache = { keys, expires: Date.now() + Math.min(Number(age?.[1] || 60), 3600) * 1000 };
+        break;
+      } catch (e) {
+        error = e;
+      }
+    }
+    if (!keyCache || keyCache.expires <= Date.now()) throw error || new Error('keys_unavailable');
   }
   const jwk = keyCache.keys.find(key => key.kid === kid && key.kty === 'RSA' && key.use === 'sig');
   if (!jwk) return null;
@@ -48,8 +61,9 @@ export async function verifyGoogleCredential(credential, clientId, nonce, loadKe
     if (claims.email_verified !== true) return reject('email_verified');
     if (typeof claims.sub !== 'string' || !/^[\w-]{1,255}$/.test(claims.sub)) return reject('subject');
     return claims;
-  } catch {
-    return reject(phase);
+  } catch (error) {
+    const safeReason = phase === 'keys' && /^keys_(?:http_\d{3}|response|unavailable)$/.test(error?.message);
+    return reject(safeReason ? error.message : phase);
   }
 }
 
@@ -88,7 +102,7 @@ export function googleAuthHandler({ getAcc, makeToken, readToken, hmac, rand, me
         const currentKey = await googleKey(kid);
         if (currentKey) return currentKey;
       } catch (error) {
-        if (previewKeys.expires <= Date.now()) throw error;
+        if (previewKeys.expires <= Date.now() || !previewKeys.keys.some(key => key.kid === kid)) throw error;
       }
       if (previewKeys.expires <= Date.now()) return null;
       const jwk = previewKeys.keys.find(key => key.kid === kid && key.kty === 'RSA' && key.use === 'sig');

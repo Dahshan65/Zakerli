@@ -1702,6 +1702,7 @@ async function mountGoogleSignIn(link, overlayMode) {
           }
         } catch (e) {
           if (!current()) return;
+          if (location.hostname === 'zakerlee-google-preview.pages.dev') console.warn('Google preview outcome:', e.message);
           const message = e.message === 'google_unlinked'
             ? ppText('حساب Google غير مرتبط. ادخل باسم المستخدم أولًا، أو اختر إنشاء حساب جديد.', 'This Google account is not linked. Sign in with your username first, or choose to create an account.')
             : ppText('تعذّر إكمال الدخول باستخدام Google. حاول مجددًا.', 'Google sign-in could not complete. Please try again.');

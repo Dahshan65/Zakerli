@@ -777,7 +777,10 @@ body.desk #app{padding-bottom:60px}
 .study-preview .sp-ways span{font-size:clamp(10px,2.9vw,13px);padding:4px 7px;flex:0 1 auto;min-width:0}
 .lg-card .study-demo-button.lg-free-cta{display:flex;justify-content:center;width:100%;margin-inline:auto}
 .lg-card .lg-free-cta+.study-preview-note{max-width:320px;margin-inline:auto}
-.lg-links{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:6px;color:var(--m);font-size:13px}
+.lg-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:2px 6px;margin-top:6px;color:var(--m);font-size:13px}
+.lg-cta-links{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin-top:4px}
+.lg-cta-links a,.lg-cta-links button{background:none;border:0;padding:6px 2px;color:#dbe4ff;font:inherit;font-size:14.5px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.aw-lang{margin-inline-start:auto}
 .lg-links .study-signin,.lg-links .onb-guest{padding:6px 4px;font-size:13.5px}
 .lg-get{flex-wrap:nowrap;gap:6px;font-size:13px}
 .lg-get a,.lg-get button{padding:5px 11px;font-size:13px;white-space:nowrap}
@@ -2397,7 +2400,6 @@ function onboarding() {
       ${langBtn()}
       ${inApp ? '' : `<div class="lg-banner-frame">
         <img class="lg-banner" src="${LANDING_BANNER}" alt="ذاكرلي Zakerlee">
-        ${giftButton}
       </div>`}
       <div class="lg-logo app-ic">${iconImg()}</div>
       <div class="lg-nm"><div class="lg-name">${appName()}</div>
@@ -2413,11 +2415,10 @@ function onboarding() {
           <h1 id="study-preview-title">${LANG === 'ar' ? 'حوّل موادك الدراسية إلى مذاكرة جاهزة للامتحان' : 'Turn your study material into exam-ready practice'}</h1>
           <p>${LANG === 'ar' ? 'صوّر صفحة من كتابك أو ارفع ملفك، واحصل على شرح كامل وملخص وبطاقات مراجعة وأسئلة مع التصحيح.' : 'Snap a page or upload a file to get a full explanation, a summary, flashcards, and practice questions with feedback.'}</p>
         </section>
-        <button type="button" class="study-demo-button lg-free-cta" onclick="tryDemo()">${LANG === 'ar' ? '👀 جرّب درساً كاملاً الآن – بلا تسجيل' : '👀 Try a full lesson now – no signup'}</button>
-        <button type="button" class="study-signin lg-first" onclick="openFirstLesson()">${LANG === 'ar' ? '📤 حوّل ملفك إلى درس – ٣ دروس مجانية' : '📤 Turn your file into a lesson – 3 free'}</button>
+        <button type="button" class="study-demo-button lg-free-cta" onclick="track('MainButton', { place: 'top' });openFirstLesson()">${LANG === 'ar' ? '📤 حوّل ملفك إلى درس – ٣ دروس مجانية' : '📤 Turn your file into a lesson – 3 free'}</button>
         <p class="study-preview-note">${LANG === 'ar' ? 'التسجيل خطوة واحدة باسمك أو رقم هاتفك' : 'Sign up in one step with your name or phone number'}</p>
         <div id="googleSignInLanding"></div>
-        <div class="lg-links"><button type="button" class="study-signin" onclick="sfx('tap');openAuth('log')">${LANG === 'ar' ? 'تسجيل الدخول' : 'Sign in'}</button></div>
+        <div class="lg-links"><button type="button" class="study-signin" onclick="tryDemo()">${LANG === 'ar' ? '👀 جرّب درساً جاهزاً بلا تسجيل' : '👀 Try a ready lesson, no signup'}</button><span>·</span><button type="button" class="study-signin" onclick="sfx('tap');openAuth('log')">${LANG === 'ar' ? 'عندك حساب؟ سجّل الدخول' : 'Have an account? Sign in'}</button></div>
         ${inApp ? '' : `<div class="lg-get"><span>${t('lgGet')}</span><a href="https://github.com/Dahshan65/Zakerli/releases/download/v1.0.5/zakerli.apk" target="_blank" rel="noopener">🤖 ${t('lgAnd')}</a><button type="button" onclick="iosHelp()">🍎 ${t('lgIos')}</button></div>`}
       </div>
 
@@ -2481,10 +2482,8 @@ function onboarding() {
     <section class="lg-cta">
       <div class="lg-h big">${t('lgCtaT')}</div>
       <div class="lg-cta-b">
-        <button class="btn lg-btn" onclick="lgToLogin()">${t('onbLogBtn')}</button>
-        ${/ZakerliApp/.test(navigator.userAgent) ? '' : `<a class="btn lg-btn2" href="https://github.com/Dahshan65/Zakerli/releases/download/v1.0.5/zakerli.apk" target="_blank" rel="noopener">🤖 ${t('lgApk')}</a>`}
-        <button class="btn lg-btn2" onclick="iosHelp()">🍎 ${t('lgIosBtn')}</button>
-        <a class="btn lg-wa" href="https://wa.me/${CONFIG.WHATSAPP}" target="_blank" rel="noopener">💬 ${t('lgWa')}</a>
+        <button class="btn lg-btn" onclick="track('MainButton', { place: 'bottom' });openFirstLesson()">${LANG === 'ar' ? '📤 حوّل ملفك إلى درس' : '📤 Turn your file into a lesson'}</button>
+        <div class="lg-cta-links">${/ZakerliApp/.test(navigator.userAgent) ? '' : `<a href="https://github.com/Dahshan65/Zakerli/releases/download/v1.0.5/zakerli.apk" target="_blank" rel="noopener">🤖 ${t('lgApk')}</a>`}<button type="button" onclick="iosHelp()">🍎 ${t('lgIosBtn')}</button><a href="https://wa.me/${CONFIG.WHATSAPP}" target="_blank" rel="noopener">💬 ${t('lgWa')}</a></div>
       </div>
     </section>`}
     <div class="visits" id="visits">${VISITS ? visitsHtml() : ''}</div>
@@ -2502,7 +2501,6 @@ function appWelcome() {
   return `<div class="aw">
     <div class="aw-orb o1"></div><div class="aw-orb o2"></div><div class="aw-orb o3"></div>
     <div class="aw-top">
-      <button type="button" class="aw-gift" onclick="openGiftRegistration()">🎁 ${ar ? '3 دروس مجانية' : '3 free lessons'}</button>
       <button type="button" class="aw-lang" onclick="toggleLang()">🌐 ${ar ? 'EN' : 'ع'}</button>
     </div>
     <div class="aw-brand">
@@ -2511,16 +2509,16 @@ function appWelcome() {
       <div class="aw-en">ZAKERLEE</div>
       <div class="aw-tag">${t('lgTag')}</div>
     </div>
-    <button type="button" class="aw-sq" onclick="sfx('tap');openAuth('log')">
+    <button type="button" class="aw-sq" onclick="track('MainButton', { place: 'app' });openFirstLesson()">
       <span class="aw-shine"></span>
-      <span class="aw-key">🔑</span>
-      <span class="aw-t">${ar ? 'تسجيل الدخول' : 'Sign in'}</span>
-      <span class="aw-s">${ar ? 'دخول · حساب جديد · استرجاع كلمة المرور' : 'Sign in · New account · Reset password'}</span>
+      <span class="aw-key">📤</span>
+      <span class="aw-t">${ar ? 'حوّل ملفك إلى درس' : 'Turn your file into a lesson'}</span>
+      <span class="aw-s">${ar ? '٣ دروس مجانية · التسجيل باسمك أو رقم هاتفك' : '3 free lessons · sign up with your name or phone'}</span>
       <span class="aw-go">${ar ? 'ابدأ الآن ←' : 'Start now →'}</span>
     </button>
     <div class="aw-feats">${feats.map(([i, x]) => `<div><i>${i}</i><span>${x}</span></div>`).join('')}</div>
-    <button type="button" class="aw-guest" onclick="tryDemo()">${ar ? '👀 جرّب درساً كاملاً – بلا تسجيل' : '👀 Try a full lesson – no signup'}</button>
-    <button type="button" class="aw-guest" onclick="openFirstLesson()">${ar ? 'جهّز درسك الأول' : 'Create your first lesson'}</button>
+    <button type="button" class="aw-guest" onclick="tryDemo()">${ar ? '👀 جرّب درساً جاهزاً بلا تسجيل' : '👀 Try a ready lesson, no signup'}</button>
+    <button type="button" class="aw-guest" onclick="sfx('tap');openAuth('log')">${ar ? 'عندك حساب؟ سجّل الدخول' : 'Have an account? Sign in'}</button>
     <div class="aw-foot">
       <a href="https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(ar ? 'مرحباً، عندي سؤال عن ذاكرلي' : 'Hi, I have a question about Zakerlee')}" target="_blank" rel="noopener">💬 ${ar ? 'الدعم' : 'Support'}</a>
       <span>·</span><a href="privacy.html">${ar ? 'الخصوصية' : 'Privacy'}</a>

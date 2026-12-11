@@ -915,6 +915,8 @@ html:has(#app.wide .lg),body:has(#app.wide .lg){background:#070B16}
   #app.wide .lg .lg-hero .lg-feats{display:none}
   #app.wide .lg .lg-hero .lang-btn{top:12px;left:12px}
 }
+.lg-howto{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--b)}
+#app.wide .lg .adm-btn{color:#94A3B8;border-color:rgba(148,163,184,.3)}
 /* شاشة الترحيب في تطبيق الهاتف بالألوان نفسها */
 .aw{background:radial-gradient(110% 55% at 50% 0%,#2A2F7A 0%,#111733 45%,#070B16 100%)}
 .aw:before{background-image:linear-gradient(rgba(148,163,184,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.06) 1px,transparent 1px);background-size:30px 30px}
@@ -2511,13 +2513,7 @@ function onboarding() {
       </div>
 
       ${inApp ? '' : `<section class="lg-box lg-vid">
-        <div class="lg-h">${LANG === 'ar' ? 'كيف يعمل ذاكرلي؟' : 'How does Zakerlee work?'}</div>
-        <video controls playsinline preload="none" poster="zakerli-poster.jpg"><source src="zakerli.mp4" type="video/mp4"></video>
-        <div class="lg-steps">
-          <div><b>1</b><span>${t('lgS1')}</span></div>
-          <div><b>2</b><span>${t('lgS2')}</span></div>
-          <div><b>3</b><span>${t('lgS3')}</span></div>
-        </div>
+        <img class="lg-howto" src="zakerli-howto.jpg" width="1080" height="1350" loading="lazy" alt="${LANG === 'ar' ? 'كيف تستخدم ذاكرلي: ارفع ملفك، اضغط حوّل ملفك إلى درس، ثم ذاكر واختبر نفسك' : 'How to use Zakerlee: upload your file, tap Turn your file into a lesson, then study and test yourself'}">
         <div class="lg-dl">
           <div class="lg-dl-t">📲 ${LANG === 'ar' ? 'حمّل تطبيق ذاكرلي على هاتفك' : 'Get the Zakerlee app on your phone'}</div>
           <div class="lg-dl-b">
@@ -2562,12 +2558,7 @@ function onboarding() {
       </section>`}
     </div>
 
-    ${inApp ? '' : `<section class="lg-cat">
-      <div class="lg-h big">📚 ${t('lgCatT')}</div>
-      <div class="lg-cat-g">${cat.map(([k, e]) => `<div class="lg-ci"><div class="lg-shot"><img src="shot-${k}.webp" alt="" loading="lazy"></div><b>${e} ${t('ct_' + k)}</b><span>${t('cd_' + k)}</span></div>`).join('')}</div>
-    </section>
-
-    <section class="lg-cta">
+    ${inApp ? '' : `<section class="lg-cta">
       <div class="lg-h big">${t('lgCtaT')}</div>
       <div class="lg-cta-b">
         <button class="btn lg-btn" onclick="track('MainButton', { place: 'bottom' });openFirstLesson()">${LANG === 'ar' ? '📤 حوّل ملفك إلى درس' : '📤 Turn your file into a lesson'}</button>
@@ -2577,6 +2568,7 @@ function onboarding() {
     <div class="visits" id="visits">${VISITS ? visitsHtml() : ''}</div>
     <div class="lg-foot">${t('dev')} <b>Zakerlee Apps</b></div>
     <div class="lg-foot">${LANG === 'ar' ? '<a href="pricing.html">الأسعار</a> · <a href="terms.html">شروط الاستخدام</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="refund.html">سياسة الاسترجاع</a>' : '<a href="pricing.html">Pricing</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refund Policy</a>'}</div>
+    ${inApp ? '' : `<div style="text-align:center;margin:4px 0 14px"><a class="adm-btn" href="https://zakerli-api.waeldahshan.workers.dev/?admin" target="_blank" rel="noopener">${LANG === 'ar' ? 'الإدارة' : 'Admin'}</a></div>`}
   </div>`;
   if (PI_NEXT || AUTH_OPEN) { AUTH_OPEN = false; openAuth(ONB_MODE); }
   else if (!$('#authOv')) void mountGoogleSignIn(false, null, true);

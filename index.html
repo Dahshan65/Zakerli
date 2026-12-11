@@ -1476,7 +1476,6 @@ function loading(on, msgs, { lesson = false } = {}) {
     <div class="brain">🧠</div>
     <div class="h2 mt" id="ldMsg">${msgs[0]}</div>
     <div class="dots mt"><span></span><span></span><span></span></div>
-    ${lesson ? `<div class="lesson-wait mt" role="status">${t('lessonWait')}</div>` : ''}
     <div class="muted small mt">${t('keepOpen')}</div>
     <div class="tip mt">${tips[Math.floor(Math.random() * tips.length)]}</div>
   </div>`;
@@ -2790,6 +2789,7 @@ function libList() {
 const CR = { src: 'image', text: '', topic: '', title: '', images: [], pdf: null, n: 'auto', diff: 'med', lang: 'auto' };
 const SRC_IC = { image: '📸', pdf: '📄', text: '📝', topic: '🔎' };
 function create() {
+  if (CR.diff === 'quick') CR.diff = 'med';   // خيار «مختصر جداً» أُزيل: كل الدروس مبسّطة الآن
   const tb = (k, e) => `<button class="src-btn ${CR.src === k ? 'on' : ''}" onclick="crSave();CR.src='${k}';go('create')"><span class="e">${e}</span><b>${(LANG === 'ar' ? { image: 'صورة', pdf: 'ملف', text: 'نص', topic: 'موضوع' } : { image: 'Photo', pdf: 'File', text: 'Text', topic: 'Topic' })[k]}</b><small>${t('sbs_' + k)}</small></button>`;
   let input = '';
   if (CR.src === 'image') input = `
@@ -2811,7 +2811,7 @@ function create() {
     <div><div class="label">${t('numQ')}</div><div class="pills"><button class="pill ${CR.n === 'auto' ? 'on' : ''}" onclick="crSave();CR.n='auto';CR.manual=false;crRe()">${t('autoL')}</button>${[10, 20, 30].map(n => `<button class="pill ${!CR.manual && CR.n === n ? 'on' : ''}" onclick="crSave();CR.n=${n};CR.manual=false;crRe()">${n}</button>`).join('')}<button class="pill ${CR.manual ? 'on' : ''}" onclick="crSave();CR.manual=true;CR.n=CR.n==='auto'?20:CR.n;crRe();setTimeout(()=>{const i=$('#crN');i&&i.focus();i&&i.select()},50)">✏️ ${t('manualN')}</button></div>
       ${CR.manual ? `<div class="row" style="gap:10px;align-items:center"><input type="number" id="crN" class="n-in" min="5" max="30" step="1" inputmode="numeric" value="${CR.n}" oninput="CR.n=Math.max(1,parseInt(this.value)||0);lesLimit()" onchange="CR.n=clamp(parseInt(this.value)||20,5,30);this.value=CR.n;lesLimit()"><span class="muted small" style="margin-top:10px">${t('manualHint')}</span></div>` : ''}
       ${CR.n === 'auto' ? `<div class="tip mt" id="autoHint"></div>` : ''}<div class="tip mt" id="lesLim"></div></div>
-    <div><div class="label">${t('diffL')}</div><div class="pills diff-pills">${[['quick', t('d_quick')], ['easy', t('d_easy')], ['med', t('d_med')], ['hard', t('d_hard')]].map(([k, l]) => `<button class="pill ${k === 'quick' ? 'quick ' : ''}${CR.diff === k ? 'on' : ''}" onclick="crSave();CR.diff='${k}';crRe(1)">${l}${k === 'quick' ? `<small class="q-sub">${LANG === 'ar' ? 'قبل دخول الامتحان' : 'Right before the exam'}</small>` : ''}</button>`).join('')}</div>${CR.diff === 'quick' ? `<div class="tip mt">${t('quickTip')}</div>` : ''}</div>
+    <div><div class="label">${t('diffL')}</div><div class="pills diff-pills">${[['easy', t('d_easy')], ['med', t('d_med')], ['hard', t('d_hard')]].map(([k, l]) => `<button class="pill ${k === 'quick' ? 'quick ' : ''}${CR.diff === k ? 'on' : ''}" onclick="crSave();CR.diff='${k}';crRe(1)">${l}${k === 'quick' ? `<small class="q-sub">${LANG === 'ar' ? 'قبل دخول الامتحان' : 'Right before the exam'}</small>` : ''}</button>`).join('')}</div>${CR.diff === 'quick' ? `<div class="tip mt">${t('quickTip')}</div>` : ''}</div>
   </div>
   <button class="btn btn-p mt2 ${crHasInput() ? 'go-pulse' : ''}" id="crGo" onclick="generate()">${t('make')}</button>
   <a class="share-wa" href="https://wa.me/?text=${encodeURIComponent(t('shareMsg'))}" target="_blank" rel="noopener">${t('shareBtn')}</a>`;

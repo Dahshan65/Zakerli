@@ -927,6 +927,8 @@ html:has(#app.wide .lg),body:has(#app.wide .lg){background:#070B16}
 @keyframes awGlowPro{0%,100%{box-shadow:inset 0 0 0 1.5px rgba(129,140,248,.7),0 24px 50px rgba(0,0,0,.45),0 0 0 0 rgba(99,102,241,.4)}50%{box-shadow:inset 0 0 0 1.5px rgba(129,140,248,.95),0 24px 50px rgba(0,0,0,.45),0 0 0 14px rgba(99,102,241,0)}}
 .aw-key{background:linear-gradient(135deg,#6366F1,#3B82F6);box-shadow:0 10px 24px rgba(79,70,229,.5),inset 0 1px 0 rgba(255,255,255,.3)}
 .aw-feats i{background:rgba(255,255,255,.05);border-color:rgba(148,163,184,.2)}
+/* نسخة Google Play: لا أزرار شراء ولا تحميل APK */
+.zk-play .chip-buy,.zk-play .buy-mini,.zk-play .lg-dl,.zk-play .lg-get,.zk-play .dl-and{display:none!important}
 </style>
 </head>
 <body>
@@ -942,6 +944,10 @@ html:has(#app.wide .lg),body:has(#app.wide .lg){background:#070B16}
    ذاكرلي / Zakerlee – تطوير: Zakerlee Apps
    ضع رابط خادم Cloudflare Worker في API_URL بعد إنشائه
    ========================================================= */
+/* نسخة Google Play: التطبيق يضيف ZakerliPlay لهوية المتصفح.
+   Google تمنع بيع الباقات داخل التطبيق بغير نظام الدفع الخاص بها، فتختفي الباقات والدفع داخل هذه النسخة فقط */
+const IS_PLAY = /ZakerliPlay/.test(navigator.userAgent);
+if (IS_PLAY) document.documentElement.classList.add('zk-play');
 const CONFIG = {
   APP_NAME: { ar: 'ذاكرلي', en: 'Zakerlee' },
   API_URL: 'https://zakerli-api.waeldahshan.workers.dev',
@@ -963,6 +969,7 @@ const CONFIG = {
 /* ===== تتبّع الإعلانات (Meta Pixel) – لا يعمل شيء إذا كان META_PIXEL فارغاً ===== */
 function track(ev, params) {
   try {
+    if (IS_PLAY) return;
     if (!/^\d{6,20}$/.test(CONFIG.META_PIXEL || '')) return;
     if (!window.fbq) {
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -1243,6 +1250,26 @@ Object.assign(TR.en, {
   welT: 'Welcome to Zakerli 🎉', welB: 'You have <b>{0} free lessons</b> valid for <b>7 days only</b> from today.', welS: 'Snap a page from your book now and try the explanation, quiz and cards before it ends ⏳', welOk: '📸 Start my first lesson',
   lgFree: 'Get three free lessons when you create an account', lgPay: 'Pay by card or CliQ – activated within minutes'
 });
+if (IS_PLAY) {
+  Object.assign(TR.ar, {
+    subT: '⭐ حالة الحساب', subscribe: 'حالة الحساب', choosePlan: 'رصيدك', renewT: 'رصيدك',
+    subDesc: 'هنا ترى رصيد دروسك وصلاحية حسابك. لا يمكن شراء الباقات من هذا التطبيق.',
+    lesTrialOne: 'والدرس المجاني بحجم درس واحد فقط: قسّم الملف أو قلّل الأسئلة.',
+    lesTrialToast: 'الدرس المجاني بحجم درس واحد فقط (20 صفحة و30 سؤالاً). قسّم الملف أو قلّل الأسئلة.',
+    planOver: 'انتهت دروس باقتك لهذا الشهر 📚 تتجدد بعد {0} يوم',
+    planNeed3: 'هذا ملف كبير ويحتاج 3 دروس، وبقي لك {0}. قسّمه إلى أجزاء أصغر',
+    trialDevice: 'استُخدمت الدروس المجانية على هذا الجهاز من قبل 🎁'
+  });
+  Object.assign(TR.en, {
+    subT: '⭐ Account status', subscribe: 'Account status', choosePlan: 'Your balance', renewT: 'Your balance',
+    subDesc: 'Here you can see your lesson balance and account validity. Plans cannot be purchased in this app.',
+    lesTrialOne: 'and the free lesson is one lesson in size: split the file or ask for fewer questions.',
+    lesTrialToast: 'The free lesson is one lesson in size (20 pages and 30 questions). Split the file or ask for fewer questions.',
+    planOver: 'Your plan lessons for this month are used up 📚 They renew in {0} days',
+    planNeed3: 'This is a big file that needs 3 lessons, and you have {0} left. Split it into smaller parts',
+    trialDevice: 'The free lessons were already used on this device 🎁'
+  });
+}
 function t(k, ...a) { let s = (TR[LANG][k] ?? TR.ar[k] ?? k); if (typeof s === 'string') a.forEach((v, i) => { s = s.split('{' + i + '}').join(v); }); return s; }
 const appName = () => CONFIG.APP_NAME[LANG];
 
@@ -2184,7 +2211,29 @@ function payBox() {
     ${noManualSteps(PAY_TAB) ? '' : `<a class="btn mt" style="background:#25D366;color:#fff;text-decoration:none" href="https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(msg)}" target="_blank">${t('sentPay')}</a><p class="muted small mt" style="text-align:center">${t('afterPay')}</p>`}
   </div>`;
 }
+/* نسخة Google Play: حالة الحساب ورصيده فقط، بلا باقات ولا دفع */
+function playStatusView() {
+  VIEW = 'activate'; renderNav();
+  const m = meNow();
+  if (!m) { ACC_NEXT = null; return accountView(); }
+  const head = m.active
+    ? `<div class="card" style="text-align:center;border-top:4px solid var(--gold)"><div style="font-size:46px">${planIcon(m.plan)}</div><div class="h1">${planName(m.plan)}</div>
+       <div class="mt" style="font-weight:600">${m.open ? '♾️ ' + t('unlim') + (m.bal ? ' · ' + t('balLeft', m.bal, m.bt) : '') : t('balLeft', m.bal, m.bt)}</div>
+       ${m.open ? '' : `<div class="bar mt"><div style="width:${m.bt ? Math.min(100, m.bal / m.bt * 100) : 0}%;background:linear-gradient(90deg,var(--a),var(--g))"></div></div>`}
+       ${m.next ? `<p class="small mt" style="font-weight:700">${t('nextGrant', m.mq, fmtDate(m.next))}</p>` : ''}
+       <p class="muted small mt">${m.until ? t('activeUntil', fmtDate(m.until)) : t('activeForever')}</p>
+       <div class="devid" style="font-size:20px;letter-spacing:1px">${esc(m.u)}</div></div>`
+    : `<div class="hero" style="text-align:center"><div style="font-size:46px;position:relative;z-index:1">${m.left && !m.expired && !m.tOver ? '🎁' : '🔒'}</div>
+       <div class="h1" style="position:relative;z-index:1">${trialTxt(m)}</div>
+       <div class="devid" style="font-size:20px;letter-spacing:1px;position:relative;z-index:1">${esc(m.u)}</div></div>`;
+  $('#app').innerHTML = `
+  <div class="top"><button class="icon-btn" onclick="go('home')">${back()}</button><div class="h2">${t('subT')}</div>${langBtn()}</div>
+  ${head}
+  <div class="tip mt">${t('subDesc')}</div>
+  <button class="btn btn-o mt" id="rfBtn" onclick="this.disabled=true;refreshMe(true).then(()=>playStatusView())">${t('refresh')}</button>`;
+}
 function activateView() {
+  if (IS_PLAY) return playStatusView();
   if (!paymentTabs().includes(PAY_TAB)) PAY_TAB = paymentTabs()[0];
   VIEW = 'activate'; renderNav();
   const m = meNow();
@@ -2326,6 +2375,7 @@ function resumePage() {
 }
 function go(v, arg) {
   if (v === 'tdoc') { v = 'home'; arg = undefined; }
+  if (IS_PLAY && v === 'payInfo') v = 'activate';
   if (TIMER) { clearInterval(TIMER); TIMER = null; }
   try { speechSynthesis.cancel(); } catch (e) {}
   VIEW = v; VARG = arg;
@@ -3700,6 +3750,7 @@ function profileView() {
     <div class="list-row" onclick="resetAll()" style="cursor:pointer;color:var(--r)"><span>${t('reset')}</span><span>${back() === '→' ? '←' : '→'}</span></div>
   </div>
   ${S.auth && S.auth.token ? `<button class="btn mt2" onclick="logout()" style="width:100%;background:#DC2626;color:#fff;font-size:18px;font-weight:800;padding:16px;border-radius:14px;box-shadow:0 8px 20px rgba(220,38,38,.3)">${t('logout')}</button>` : ''}
+  <a class="btn btn-o mt" href="delete-account.html" style="width:100%;display:block;text-align:center;text-decoration:none;color:var(--r,#B42318)">🗑️ ${LANG === 'ar' ? 'حذف حسابي' : 'Delete my account'}</a>
   <div class="credit">
     <div style="font-size:30px">🧠</div>
     <div class="h3" style="color:var(--t)">${appName()}</div>
@@ -3707,7 +3758,7 @@ function profileView() {
     <div class="mt">${t('dev')} <b>Zakerlee Apps</b></div>
     <a class="wa" href="https://wa.me/${CONFIG.WHATSAPP}" target="_blank">${t('wa')}</a>
     <div class="mt"><a href="${CONFIG.INSTAGRAM}" target="_blank">${t('insta')}</a></div>
-    <div class="mt small">${LANG === 'ar' ? '<a href="pricing.html">الأسعار</a> · <a href="terms.html">شروط الاستخدام</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="refund.html">سياسة الاسترجاع</a>' : '<a href="pricing.html">Pricing</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refund Policy</a>'}</div>
+    <div class="mt small">${LANG === 'ar' ? (IS_PLAY ? '' : '<a href="pricing.html">الأسعار</a> · ') + '<a href="terms.html">شروط الاستخدام</a> · <a href="privacy.html">سياسة الخصوصية</a> · <a href="refund.html">سياسة الاسترجاع</a>' : (IS_PLAY ? '' : '<a href="pricing.html">Pricing</a> · ') + '<a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refund Policy</a>'}</div>
   </div>`;
   if (S.auth?.token) void mountGoogleSignIn(true);
 }
